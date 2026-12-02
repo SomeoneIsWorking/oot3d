@@ -112,6 +112,29 @@ Measured in z3d-mods with the core's store journal around the call (USA build, K
   sets the model's red fog from it. Watched in Hyrule Field by the Stalchildren (z3d-mods `field`
   state): the timer 12, 11, 10 ... and the turn 0x20, 0x48, 0x70, 0x98, written at 0x4BF6CC.
 
+## Models
+
+How an actor's CMB becomes a drawn model, from `Bg_Spot01_Idomizu` (Kakariko's well water) and
+the functions it calls.
+
+- `FUN_00372f38(actor, play, &model, cmbIndex, ..., 0)` takes the ZAR of the actor's object
+  (`actor + 0x1E`, its bank, in `play->objectCtx`) and, for each pair, the CMB manager
+  `ZAR_GetCMBByIndex` (0x358EF8) gives, then `ModelFactory_Create` (0x3FF53C, the factory's
+  vtable entry 2) on it. It sets the factory's context word (+8) to `actor + 0x178` around the
+  calls. `FUN_00350F34` frees them (each model's vtable entry 1).
+- `ZAR_GetCMBByIndex` makes a manager once per CMB and keeps it in the ZAR: `CMB_MANAGER_SIZE`
+  bytes from `gResourceAllocator`, `CMBManager_Init` (0x320458) with the CMB's data, its owner
+  word (+0x38) set to `gModelSystem + 0x168`, then `CMBManager_Upload` (0x31FF64, second argument 1),
+  which allocates the GPU copies of the CMB's vertices, indices and textures. The CMB data stays
+  the manager's.
+- `ModelFactory_Create(factory, manager, shared)` builds the model (0xB0 bytes) and its parts.
+  With `shared` 0 it makes the model a light context (0x234 bytes) of its own; with 1 it uses the
+  factory's context word, the actor's.
+- Each frame an actor's draw sets the model's world matrix (`FUN_003721E0`: a MTX34 copied to
+  `MODEL_MATRIX`) and queues it (`FUN_00372170`), which adds it to the queue at
+  `gModelSystem + 0x180` (`ModelQueue_Add`, 0x330B98; its capacity, +0x14, read 0x200 in Kokiri Forest) and runs the model's update (`Model_Update`).
+- `Gameplay_Draw` calls `Actor_DrawAll` once, at `GAMEPLAY_DRAW_ACTORS_CALL`.
+
 ## Fades
 
 - A scene's fade-in is the transition's screen fill, not the scene's lights. `PlayState.transitionCtx`

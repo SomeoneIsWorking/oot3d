@@ -91,6 +91,11 @@ extern Minimap gMinimap; //0x004fda6c
 extern void* gMenuTextures[26]; //0x0055b490
 // The allocator of graphics objects (menu textures, models): its vtable[2] is alloc(self, size).
 extern void* gGfxAllocator; //0x0055a1f4
+// The allocator ZAR_GetCMBByIndex makes CMB managers with: its vtable[3] is
+// alloc(self, size, file, line).
+extern void* gResourceAllocator; //0x0055a1e0
+// The models' owner (docs/frame.md "Models"): its model factory and draw queue.
+extern u8 gModelSystem[]; //0x005be5b8
 extern MessageManager gMessageManager; //0x005c1878
 
 extern GameInfo* gGameInfo;
