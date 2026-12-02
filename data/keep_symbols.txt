@@ -6552,7 +6552,7 @@
 --keep=FUN_00340d00
 --keep=FUN_00340de8
 --keep=FUN_00340e14
---keep=FUN_00340f44
+--keep=Lights_DrawRoom
 --keep=FUN_003410a8
 --keep=FUN_00341188
 --keep=FUN_003411f8
@@ -7032,9 +7032,9 @@
 --keep=FUN_0035ba6c
 --keep=FUN_0035bad0
 --keep=FUN_0035bae4
---keep=FUN_0035bbe0
---keep=FUN_0035bf50
---keep=FUN_0035bfb4
+--keep=Lights_Draw
+--keep=Lights_BindAll
+--keep=LightContext_NewLights
 --keep=FUN_0035bff0
 --keep=SkelAnime_SetFaceAnimations
 --keep=FUN_0035c414
@@ -10707,7 +10707,7 @@
 --keep=FUN_0045dc14
 --keep=CollisionCheck_DestroyContext
 --keep=FUN_0045dd30
---keep=FUN_0045f064
+--keep=Room_LightAll
 --keep=BossRush_Destroy
 --keep=Inventory_SwapAgeEquipment
 --keep=FUN_0045f518
