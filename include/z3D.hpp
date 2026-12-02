@@ -842,6 +842,8 @@ extern PlayState* gPlayState; //0x0050AF34
 // A CMB manager: CMB_MANAGER_SIZE bytes, its owner at CMB_MANAGER_OWNER.
 #define CMB_MANAGER_SIZE 0x48
 #define CMB_MANAGER_OWNER 0x38
+// The GPU address of a CMB manager's uploaded vertex arrays, the positions first.
+#define CMB_MANAGER_VERTICES 0x2C
 // The model factory: its context for a model made with `shared` set, and its vtable's create.
 #define MODEL_FACTORY_SHARED_CONTEXT 0x8
 #define MODEL_FACTORY_CREATE_ENTRY 0x8
