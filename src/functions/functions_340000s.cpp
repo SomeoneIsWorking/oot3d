@@ -41,7 +41,7 @@ GLOBAL_ASM("asm/FUN_00340de8.s")
 
 GLOBAL_ASM("asm/FUN_00340e14.s")
 
-GLOBAL_ASM("asm/FUN_00340f44.s")
+GLOBAL_ASM("asm/Lights_DrawRoom.s")
 
 GLOBAL_ASM("asm/FUN_003410a8.s")
 

@@ -317,6 +317,16 @@ typedef struct TopHud {
 #define B_BUTTON_HORSEBACK_ARCHERY 4 // the bow with InterfaceContext.hbaAmmo
 #define B_BUTTON_MOUNTED 5 // the bow with the save's arrows; nothing without a bow
 
+// An arena block's header, the block's data after it (docs/notes/arena.md); gSystemArena's first
+// word is its first block.
+typedef struct ArenaNode {
+    /* 0x00 */ s16 magic;
+    /* 0x02 */ u16 isFree;
+    /* 0x04 */ u32 size; // without the header
+    /* 0x08 */ struct ArenaNode* next;
+    /* 0x0C */ struct ArenaNode* prev;
+} ArenaNode; // size 0x10
+
 // The minimap (gMinimap).
 typedef struct Minimap {
     /* 0x00 */ char unk_00[0x18];
@@ -698,8 +708,13 @@ typedef struct {
     /* 0x1F8 */ char unk_1F8[0x10];
 } TransitionContext; // size = 0x208
 
+// The loaded rooms: the current and the previous, each 0x3DC bytes, its number first and its
+// models' count at +0x6, the models 0x3C apart from +0xC (Room_LightAll).
 typedef struct {
-    /* 0x000 */ char unk_00[0x7C0];
+    /* 0x000 */ s8 curRoomNum;
+    /* 0x001 */ char unk_001[0x3DB];
+    /* 0x3DC */ s8 prevRoomNum; // -1 with none
+    /* 0x3DD */ char unk_3DD[0x3E3];
     /* 0x7C0 */ u16 unk_7C0;
     /* 0x7C2 */ char unk_7C2[0x796];
 } RoomContext; // size 0xF58
@@ -722,7 +737,9 @@ typedef struct PlayState {
     /* 0x0520 */ Camera subCameras[3];
     /* 0x0A54 */ Camera*               cameraPtrs[4];
     /* 0x0A64 */ s16                   activeCamera;
-    /* 0x0A66 */ char                  unk_A66[0x002A];
+    /* 0x0A66 */ char                  unk_A66[0x000A];
+    /* 0x0A70 */ void*                 lightCtx; // LightContext: its light list's head first (Actor_Draw)
+    /* 0x0A74 */ char                  unk_A74[0x001C];
     /* 0x0A90 */ FrameAdvanceContext   frameAdvCtx;
     /* 0x0A98 */ CollisionContext      colCtx;
     /* 0x208C */ ActorContext          actorCtx;
@@ -734,7 +751,9 @@ typedef struct PlayState {
     /* 0x2BA4 */ InterfaceContext      interfaceCtx;
     /* 0x2E36 */ char                  unk_2E36[0x000A];
     /* 0x2E40 */ u8                    fishingPoleOut; // not 0: Hud_UpdateStatusLayout sets B_BUTTON_FISHING
-    /* 0x2E41 */ char                  unk_2E41[0x0430];
+    /* 0x2E41 */ char                  unk_2E41[0x03DB];
+    /* 0x321C */ f32                   actorLightScale; // Actor_Draw scales its lights' colour bytes 8 to 10 by it
+    /* 0x3220 */ char                  unk_3220[0x0051];
     /* 0x3271 */ u8                    kankyoEffectCount; // the ObjectKankyo effects drawn (64 in Kokiri Forest)
     /* 0x3272 */ char                  unk_3272[0x038E];
     /* 0x3600 */ f32                   unk_3600;
@@ -759,7 +778,8 @@ typedef struct PlayState {
     /* 0x5C78 */ CollisionCheckContext colChkCtx;
     /* 0x5F14 */ char                  unk_5F14[0x0084];
     /* 0x5F98 */ u16                   envFlags[20];
-    /* 0x5FC0 */ char                  unk_5FC0[12];
+    /* 0x5FC0 */ char                  unk_5FC0[0x8];
+    /* 0x5FC8 */ void*                 modelEnv; // what Actor_Draw applies to an actor's model lights (FUN_00368704)
     /* 0x5FCC */ subPlayState_5FCC unk_5FCC;
     /* 0x600C */ char unk_600C[0x1CFC];
     /* 0x7D08 */ TransitionContext transitionCtx;
@@ -825,8 +845,15 @@ extern PlayState* gPlayState; //0x0050AF34
 // The model factory: its context for a model made with `shared` set, and its vtable's create.
 #define MODEL_FACTORY_SHARED_CONTEXT 0x8
 #define MODEL_FACTORY_CREATE_ENTRY 0x8
-// A model's world matrix, a MTX34.
+// A model's world matrix, a MTX34, and its drawn flag, which every draw sets to 1 before queueing.
 #define MODEL_MATRIX 0x7C
+#define MODEL_DRAWN 0xAC
+// A model's lights: MODEL_LIGHTS_SIZE bytes from gModelLightsAllocator, made by AutoClass1, their
+// first word the factory's word at MODEL_FACTORY_LIGHTS_OWNER; byte MODEL_LIGHTS_ENV_ON is set
+// before FUN_00368704 applies the scene's model environment.
+#define MODEL_LIGHTS_SIZE 0x234
+#define MODEL_FACTORY_LIGHTS_OWNER 0x4
+#define MODEL_LIGHTS_ENV_ON 0xA
 
 // nn::gx's command list (docs/frame.md): a buffer of PICA commands and the requests the frame end
 // hands the GSP in order.

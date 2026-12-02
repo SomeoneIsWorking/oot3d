@@ -26540,9 +26540,9 @@ text 0x00100000
 	{
 		* (i.FUN_00340e14)
 	}
-	FUN_00340f44 0x00340f44
+	Lights_DrawRoom 0x00340f44
 	{
-		* (i.FUN_00340f44)
+		* (i.Lights_DrawRoom)
 	}
 	FUN_003410a8 0x003410a8
 	{
@@ -28504,17 +28504,17 @@ text 0x00100000
 	{
 		* (i.FUN_0035bae4)
 	}
-	FUN_0035bbe0 0x0035bbe0
+	Lights_Draw 0x0035bbe0
 	{
-		* (i.FUN_0035bbe0)
+		* (i.Lights_Draw)
 	}
-	FUN_0035bf50 0x0035bf50
+	Lights_BindAll 0x0035bf50
 	{
-		* (i.FUN_0035bf50)
+		* (i.Lights_BindAll)
 	}
-	FUN_0035bfb4 0x0035bfb4
+	LightContext_NewLights 0x0035bfb4
 	{
-		* (i.FUN_0035bfb4)
+		* (i.LightContext_NewLights)
 	}
 	FUN_0035bff0 0x0035bff0
 	{
@@ -43400,9 +43400,9 @@ text 0x00100000
 	{
 		* (i.FUN_0045dd30)
 	}
-	FUN_0045f064 0x0045f064
+	Room_LightAll 0x0045f064
 	{
-		* (i.FUN_0045f064)
+		* (i.Room_LightAll)
 	}
 	BossRush_Destroy 0x0045f114
 	{

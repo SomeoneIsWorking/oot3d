@@ -398,11 +398,11 @@ GLOBAL_ASM("asm/FUN_0035bad0.s")
 
 GLOBAL_ASM("asm/FUN_0035bae4.s")
 
-GLOBAL_ASM("asm/FUN_0035bbe0.s")
+GLOBAL_ASM("asm/Lights_Draw.s")
 
-GLOBAL_ASM("asm/FUN_0035bf50.s")
+GLOBAL_ASM("asm/Lights_BindAll.s")
 
-GLOBAL_ASM("asm/FUN_0035bfb4.s")
+GLOBAL_ASM("asm/LightContext_NewLights.s")
 
 GLOBAL_ASM("asm/FUN_0035bff0.s")
 

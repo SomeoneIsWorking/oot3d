@@ -121,7 +121,9 @@ the functions it calls.
   (`actor + 0x1E`, its bank, in `play->objectCtx`) and, for each pair, the CMB manager
   `ZAR_GetCMBByIndex` (0x358EF8) gives, then `ModelFactory_Create` (0x3FF53C, the factory's
   vtable entry 2) on it. It sets the factory's context word (+8) to `actor + 0x178` around the
-  calls. `FUN_00350F34` frees them (each model's vtable entry 1).
+  calls. `FUN_00350F34` frees them: it lowers a live-model count `FUN_00372f38` raised and calls
+  each model's vtable entry 1 (0x3FEFC0), which destroys the model's parts and frees it. The lights
+  context goes with it only when the model owns one (`shared` 0, kept at +0x1C); a shared one stays.
 - `ZAR_GetCMBByIndex` makes a manager once per CMB and keeps it in the ZAR: `CMB_MANAGER_SIZE`
   bytes from `gResourceAllocator`, `CMBManager_Init` (0x320458) with the CMB's data, its owner
   word (+0x38) set to `gModelSystem + 0x168`, then `CMBManager_Upload` (0x31FF64, second argument 1),
@@ -133,6 +135,20 @@ the functions it calls.
 - Each frame an actor's draw sets the model's world matrix (`FUN_003721E0`: a MTX34 copied to
   `MODEL_MATRIX`) and queues it (`FUN_00372170`), which adds it to the queue at
   `gModelSystem + 0x180` (`ModelQueue_Add`, 0x330B98; its capacity, +0x14, read 0x200 in Kokiri Forest) and runs the model's update (`Model_Update`).
+- A model's lights (`MODEL_LIGHTS_SIZE` bytes) decide how it is lit; a context no one lights draws
+  the model black. `Actor_Draw` lights the actor's (`actor + 0x178`) each frame, as the N64's
+  does: `LightContext_NewLights(&play->lightCtx, play->state.gfxCtx)`, `Lights_BindAll(lights,
+  play->lightCtx's list head, &actor->world.pos)` (no position for actors with flag 0x400000), the
+  lights' colour bytes 8 to 10 scaled by `play->actorLightScale`, `Lights_Draw(lights, ctx)`, then
+  `ctx[MODEL_LIGHTS_ENV_ON] = 1` and `FUN_00368704(play->modelEnv, ctx)`.
+- The rooms' models are lit otherwise, in `Gameplay_Draw` before the actors: `LightContext_NewLights`,
+  `Lights_BindAll(lights, head, NULL)` (the scene's lights, no point lights) and `Room_LightAll`
+  (0x45F064), which for each loaded room (`roomCtx`, +0x4C36 count, rooms 0x3C apart from +0x4C3C)
+  calls `Lights_DrawRoom(lights, room model's lights)` (0x340F44; the model's lights are its +0x14,
+  then +0x10). No light scale, no `modelEnv` step. A model lit this way matches the ground under it
+  (z3d-mods' lawn grass, Kokiri Forest).
+- A model made but not drawn by an actor showed only once its `MODEL_DRAWN` byte was 1 (Kokiri
+  Forest, z3d-mods' lawn grass).
 - `Gameplay_Draw` calls `Actor_DrawAll` once, at `GAMEPLAY_DRAW_ACTORS_CALL`.
 
 ## Fades

@@ -3,8 +3,8 @@
 USA `code.bin`. Read from the disassembly and walked in live memory (z3d-mods `arena:` step,
 runs oot-k3, oot-k4).
 
-- The system arena is at 0x565500, the Zelda arena at 0x5A2E3C. An arena's first word is its
-  first block.
+- The system arena is at 0x565500 (`gSystemArena`), the Zelda arena at 0x5A2E3C. An arena's
+  first word is its first block (`ArenaNode`).
 - Block header, 16 bytes, the data after it: `+0x0 s16` magic 0x7373, `+0x2 u16` free flag,
   `+0x4 u32` size without the header, `+0x8` next, `+0xC` previous. The N64's `ArenaNode`
   without its debug fields.
