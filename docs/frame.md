@@ -128,7 +128,9 @@ the functions it calls.
   bytes from `gResourceAllocator`, `CMBManager_Init` (0x320458) with the CMB's data, its owner
   word (+0x38) set to `gModelSystem + 0x168`, then `CMBManager_Upload` (0x31FF64, second argument 1),
   which allocates the GPU copies of the CMB's vertices, indices and textures. The CMB data stays
-  the manager's.
+  the manager's. The vertex arrays' GPU address is kept at `CMB_MANAGER_VERTICES` (+0x2C): in
+  Kokiri Forest a model of the manager drew its positions from that address (0x1F147D28, physical
+  0x18147D28).
 - `ModelFactory_Create(factory, manager, shared)` builds the model (0xB0 bytes) and its parts.
   With `shared` 0 it makes the model a light context (0x234 bytes) of its own; with 1 it uses the
   factory's context word, the actor's.
