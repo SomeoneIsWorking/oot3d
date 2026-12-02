@@ -165,6 +165,13 @@ the functions it calls.
   transition's type is 0x38 or more, then `TransitionFade_Draw` on `transitionFadeFlash` (+0x7F14)
   every tick. `TransitionFade_Draw` reads only the fill's colour (alpha at +4, then blue, green,
   red) and draws nothing at alpha 0.
+- The fade primitive `FUN_003339e8`(queue, lane, rgba, order) queues a fill of a whole screen:
+  320x240 for lane 6 and up (the touch screen), 400x240 below. `TransitionFade_Draw` fills lane 4,
+  and lane 6 too while the transition's type (+0) is below 2.
+- `Gameplay_Draw` then fills the touch screen alone, black at the alpha in play +0x7F38: the whole
+  screen (lane 6, order 0, its call at +0x240) while +0x7F38 equals +0x7F3C, else rectangles of
+  it (`FUN_002e74c0`). After boot it fades the touch screen in with the title, its alpha
+  reaching 0.64 while the transition's is 0.52 (harness, title from boot, 3.9 s).
 - A place name's card fades by `ActorContext.titleCtx` (play +0x224C): `TitleCard_Update`
   (0x47953C) steps `alpha` (+0x12) and `intensity` (+0x14) with `Math_StepToS` in the update, up
   while `delayA` (+0x10) counts down and then down to 0, and the draw only reads them (Kakariko's
