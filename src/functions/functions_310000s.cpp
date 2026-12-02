@@ -415,4 +415,4 @@ GLOBAL_ASM("asm/FUN_0031fe84.s")
 
 GLOBAL_ASM("asm/FUN_0031ff30.s")
 
-GLOBAL_ASM("asm/FUN_0031ff64.s")
+GLOBAL_ASM("asm/CMBManager_Upload.s")

@@ -359,7 +359,7 @@ GLOBAL_ASM("asm/FUN_003308a4.s")
 GLOBAL_ASM("asm/FUN_00330988.s")
 
 
-GLOBAL_ASM("asm/FUN_00330b98.s")
+GLOBAL_ASM("asm/ModelQueue_Add.s")
 
 
 GLOBAL_ASM("asm/FUN_00330d3c.s")

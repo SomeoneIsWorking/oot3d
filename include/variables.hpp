@@ -43,7 +43,7 @@ extern s32 gItemMenuState; //0x0050672c
 extern s32 gItemMenuCursorNode; //0x00506760
 extern s32 gGearMenuState; //0x00504484
 extern s32 gMapMenuState; //0x00506ce8
-// The save screen ("Save your progress?"): its state word, the same way.
+// The save screen ("[quote removed]"): its state word, the same way.
 extern s32 gSaveMenuState; //0x0050a530
 // The pause screens' quad places, read when a screen opens: quad i is at quadPositions[i], two
 // floats in the touch screen's pixels from the top left (docs/pause.md).
@@ -91,6 +91,11 @@ extern Minimap gMinimap; //0x004fda6c
 extern void* gMenuTextures[26]; //0x0055b490
 // The allocator of graphics objects (menu textures, models): its vtable[2] is alloc(self, size).
 extern void* gGfxAllocator; //0x0055a1f4
+// The allocator ZAR_GetCMBByIndex makes CMB managers with: its vtable[3] is
+// alloc(self, size, file, line).
+extern void* gResourceAllocator; //0x0055a1e0
+// The models' owner (docs/frame.md "Models"): its model factory and draw queue.
+extern u8 gModelSystem[]; //0x005be5b8
 extern MessageManager gMessageManager; //0x005c1878
 
 extern GameInfo* gGameInfo;

@@ -811,6 +811,23 @@ extern PlayState* gPlayState; //0x0050AF34
 // SkelAnime_DrawOpa's call that queues the skeleton's model (r1 the SkelAnime), from its start.
 #define SKELANIME_DRAW_OPA_QUEUE_CALL 0x70
 
+// Gameplay_Draw's call of Actor_DrawAll(play, &play->actorCtx), from its start.
+#define GAMEPLAY_DRAW_ACTORS_CALL 0x6EC
+
+// Models (docs/frame.md "Models").
+// gModelSystem's model factory (a pointer), the CMB managers' owner and the model draw queue.
+#define MODEL_SYSTEM_FACTORY 0x17C
+#define MODEL_SYSTEM_CMB_OWNER 0x168
+#define MODEL_SYSTEM_QUEUE 0x180
+// A CMB manager: CMB_MANAGER_SIZE bytes, its owner at CMB_MANAGER_OWNER.
+#define CMB_MANAGER_SIZE 0x48
+#define CMB_MANAGER_OWNER 0x38
+// The model factory: its context for a model made with `shared` set, and its vtable's create.
+#define MODEL_FACTORY_SHARED_CONTEXT 0x8
+#define MODEL_FACTORY_CREATE_ENTRY 0x8
+// A model's world matrix, a MTX34.
+#define MODEL_MATRIX 0x7C
+
 // nn::gx's command list (docs/frame.md): a buffer of PICA commands and the requests the frame end
 // hands the GSP in order.
 typedef struct {
