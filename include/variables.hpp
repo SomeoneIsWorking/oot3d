@@ -93,9 +93,12 @@ extern void* gMenuTextures[26]; //0x0055b490
 extern void* gGfxAllocator; //0x0055a1f4
 // The allocator ZAR_GetCMBByIndex makes CMB managers with: its vtable[3] is
 // alloc(self, size, file, line).
+extern ArenaNode* gSystemArena; //0x00565500
 extern void* gResourceAllocator; //0x0055a1e0
 // The models' owner (docs/frame.md "Models"): its model factory and draw queue.
 extern u8 gModelSystem[]; //0x005be5b8
+// The allocator ModelFactory_Create makes a model's lights with: vtable[3] as gResourceAllocator's.
+extern void* gModelLightsAllocator; //0x0055a1a8
 extern MessageManager gMessageManager; //0x005c1878
 
 extern GameInfo* gGameInfo;

@@ -698,7 +698,7 @@ GLOBAL_ASM("asm/CollisionCheck_DestroyContext.s")
 
 GLOBAL_ASM("asm/FUN_0045dd30.s")
 
-GLOBAL_ASM("asm/FUN_0045f064.s")
+GLOBAL_ASM("asm/Room_LightAll.s")
 
 GLOBAL_ASM("asm/BossRush_Destroy.s")
 

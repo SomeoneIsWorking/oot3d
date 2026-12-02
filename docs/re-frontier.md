@@ -210,5 +210,11 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 - deps: 
 - evidence: Gameplay_Update (0x45238C), the frame end (0x3FD27C) and its list run (0x40C678) decompiled in Ghidra; the nngx names are the SDK's in data/oot3d.ld; Gameplay_Draw and Graph_DrawFrame (0x418B88) censused live with z3d-mods' store journal: their pages, SVCs and GSP requests, and the list buffer's writers by watchpoint; the section to the frame end call replayed at t = 1 with every request and PICA list byte-identical (180 of 180 ticks); 0x5BE20C's writers by watchpoint; the fade-in read live from PlayState.transitionCtx each tick and TransitionFade_Draw (0x45CD50) from the disassembly; Scene_Draw and AnimPlayer_Update from the disassembly, the waterfall's player watched live; ObjectKankyo's fairies read live tick by tick and their draw from the disassembly; Target_Draw (0x47B124) and its arrow turn from the disassembly, its models watched live and gameplayFrames (+0x5BF4) read stepping one a tick
 - where: docs/frame.md
+
+### frame.models — a CMB made into a model, lit, queued and freed
+- status: re-grounded
+- deps: frame.loop
+- evidence: ZAR_GetCMBByIndex, ModelFactory_Create (0x3FF53C), the model's vtable (0x4EC018) and destructor (0x3FEFEC), Actor_Draw's and Gameplay_Draw's lighting (Room_LightAll 0x45F064, Lights_DrawRoom 0x340F44) decompiled in Ghidra; z3d-mods' lawn grass made, lit as the rooms are and drawn by the patch in Kokiri Forest, Hyrule Field and Lon Lon Ranch, its models freed and remade across scene changes (lawn15, lawnr3)
+- where: docs/frame.md
 - gap: the touch screen's share of the list; which thread runs FUN_00308F0C (inferred from the replay, not observed); what the 0xCC-byte pool holds
 - notes: the draw section for z3d-mods' replay interpolation
