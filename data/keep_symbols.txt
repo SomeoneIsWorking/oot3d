@@ -6104,7 +6104,7 @@
 --keep=FUN_0031fd60
 --keep=FUN_0031fe84
 --keep=FUN_0031ff30
---keep=FUN_0031ff64
+--keep=CMBManager_Upload
 --keep=CMBManager_Init
 --keep=SkelAnime_GetFrameData
 --keep=SkelAnime_SetUpdate
@@ -6295,7 +6295,7 @@
 --keep=FUN_003308a4
 --keep=FUN_00330988
 --keep=FUN_003309e0
---keep=FUN_00330b98
+--keep=ModelQueue_Add
 --keep=FUN_00330c34
 --keep=FUN_00330d3c
 --keep=FUN_00330d5c
@@ -8987,7 +8987,7 @@
 --keep=FUN_003ff384
 --keep=FUN_003ff4ac
 --keep=FUN_003ff4d0
---keep=FUN_003ff53c
+--keep=ModelFactory_Create
 --keep=FUN_003ff714
 --keep=FUN_003ff718
 --keep=FUN_003ff758

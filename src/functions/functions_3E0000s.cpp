@@ -711,7 +711,7 @@ GLOBAL_ASM("asm/FUN_003ff4ac.s")
 
 GLOBAL_ASM("asm/FUN_003ff4d0.s")
 
-GLOBAL_ASM("asm/FUN_003ff53c.s")
+GLOBAL_ASM("asm/ModelFactory_Create.s")
 
 GLOBAL_ASM("asm/FUN_003ff714.s")
 

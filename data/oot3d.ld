@@ -24736,9 +24736,9 @@ text 0x00100000
 	{
 		* (i.FUN_0031ff30)
 	}
-	FUN_0031ff64 0x0031ff64
+	CMBManager_Upload 0x0031ff64
 	{
-		* (i.FUN_0031ff64)
+		* (i.CMBManager_Upload)
 	}
 	CMBManager_Init 0x00320458
 	{
@@ -25504,9 +25504,9 @@ text 0x00100000
 	{
 		* (i.FUN_003309e0)
 	}
-	FUN_00330b98 0x00330b98
+	ModelQueue_Add 0x00330b98
 	{
-		* (i.FUN_00330b98)
+		* (i.ModelQueue_Add)
 	}
 	FUN_00330c34 0x00330c34
 	{
@@ -36492,9 +36492,9 @@ text 0x00100000
 	{
 		* (i.FUN_003ff4d0)
 	}
-	FUN_003ff53c 0x003ff53c
+	ModelFactory_Create 0x003ff53c
 	{
-		* (i.FUN_003ff53c)
+		* (i.ModelFactory_Create)
 	}
 	FUN_003ff714 0x003ff714
 	{

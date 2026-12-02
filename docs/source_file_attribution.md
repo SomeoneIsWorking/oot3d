@@ -27,7 +27,7 @@ Functions oot3d-decomp attributed to a source file by the `__FILE__` strings the
 | 0x002F36F4 | `SaveDataMaintainer` | `FUN_002f36f4` |
 | 0x00317E30 | `z_room` | `FUN_00317e30` |
 | 0x0031B124 | `ObjectBankArchive` | `ZAR_SetupZARInfo` |
-| 0x0031FF64 | `CmbRes` | `FUN_0031ff64` |
+| 0x0031FF64 | `CmbRes` | `CMBManager_Upload` |
 | 0x0033AB60 | `z_eff_blure` | `FUN_0033ab60` |
 | 0x00340D00 | `BoardModelFactory` | `FUN_00340d00` |
 | 0x0034897C | `BoardModelFactory` | `FUN_0034897c` |
@@ -38,7 +38,7 @@ Functions oot3d-decomp attributed to a source file by the `__FILE__` strings the
 | 0x003738D0 | `z_actor` | `Actor_Spawn` |
 | 0x003FAF58 | `CmbRenderer` | `unk_draw_struct_14_constructor` |
 | 0x003FCD1C | `AnimatedMaterial` | `FUN_003fcd1c` |
-| 0x003FF53C | `SkeletonAnimationModelFactory` | `FUN_003ff53c` |
+| 0x003FF53C | `SkeletonAnimationModelFactory` | `ModelFactory_Create` |
 | 0x0040C9E0 | `Skeleton` | `unk_draw_struct_04_constructor` |
 | 0x0041724C | `ShaderProgram` | `FUN_0041724c` |
 | 0x004178B8 | `DisplayBoardManager` | `FUN_004178b8` |
