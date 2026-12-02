@@ -54,3 +54,10 @@ projection (x -40 to 360) that quad covers rows 40 to 360 only: the sides and BA
 z3d-mods grows that one viewport by 400 / 320 about its middle (rows -50 to 450) while file select
 is up, and the fade covers the whole screen (fade2, `inputtest file-fade`). The full touch-screen
 quads at (0, 0) to (320, 240) are not the fade: widening them changed nothing.
+
+Start on a file fades both screens from `FUN_0045d018` (called by `FUN_00450b40`): the touch
+screen (lane 6, its primitive call at +0xB64, The One Screen's `file_fade_producer_b`), then the
+top screen (lane 4, at +0xBB8), the same black at the same alpha. The One Screen draws its file
+select over the game's own top screen, which still shows through at x 108 to 240 of the top
+screen's 400 under z3d-mods' widening; there both fills land and the page is darker in a column
+(pagefade: the top fill skipped, the column goes).

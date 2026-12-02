@@ -836,6 +836,9 @@ extern PlayState* gPlayState; //0x0050AF34
 // Gameplay_Draw's call of the fade primitive (0x3339E8) that fills the whole touch screen, lane 6
 // (docs/frame.md "Fades"), from its start.
 #define GAMEPLAY_DRAW_TOUCH_FILL_CALL 0x240
+// FUN_0045d018's call of the fade primitive that fills the top screen, lane 4 (docs/file_select.md
+// "Its fades"), from its start.
+#define SCREEN_FILL_TOP_CALL 0xBB8
 
 // Models (docs/frame.md "Models").
 // gModelSystem's model factory (a pointer), the CMB managers' owner and the model draw queue.
