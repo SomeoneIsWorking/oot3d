@@ -330,7 +330,7 @@ GLOBAL_ASM("asm/FUN_0034a80c.s")
 
 GLOBAL_ASM("asm/FUN_0034a928.s")
 
-GLOBAL_ASM("asm/FUN_0034a944.s")
+GLOBAL_ASM("asm/ObjOshihiki_CheckWall.s")
 
 
 GLOBAL_ASM("asm/FUN_0034aaf0.s")

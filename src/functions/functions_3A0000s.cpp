@@ -435,7 +435,7 @@ GLOBAL_ASM("asm/FUN_003bd188.s")
 
 GLOBAL_ASM("asm/FUN_003bd1ec.s")
 
-GLOBAL_ASM("asm/FUN_003bd348.s")
+GLOBAL_ASM("asm/ObjOshihiki_Push.s")
 
 GLOBAL_ASM("asm/FUN_003bd528.s")
 

@@ -37,9 +37,9 @@ GLOBAL_ASM("asm/FUN_001423e0.s")
 
 GLOBAL_ASM("asm/FUN_00142894.s")
 
-GLOBAL_ASM("asm/FUN_00142ad8.s")
+GLOBAL_ASM("asm/Player_Action_PullBlock.s")
 
-GLOBAL_ASM("asm/FUN_00142ed4.s")
+GLOBAL_ASM("asm/Player_Action_PushBlock.s")
 
 GLOBAL_ASM("asm/FUN_00143158.s")
 
@@ -55,7 +55,7 @@ GLOBAL_ASM("asm/FUN_00143800.s")
 
 GLOBAL_ASM("asm/FUN_0014390c.s")
 
-GLOBAL_ASM("asm/FUN_00143a3c.s")
+GLOBAL_ASM("asm/ObjOshihiki_SetupFall.s")
 
 GLOBAL_ASM("asm/FUN_00143a8c.s")
 

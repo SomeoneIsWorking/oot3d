@@ -16,7 +16,7 @@ GLOBAL_ASM("asm/FUN_003603f8.s")
 
 GLOBAL_ASM("asm/FUN_003604f0.s")
 
-GLOBAL_ASM("asm/FUN_0036055c.s")
+GLOBAL_ASM("asm/Player_SetupAction.s")
 
 GLOBAL_ASM("asm/FUN_003609f4.s")
 

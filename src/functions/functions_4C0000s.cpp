@@ -141,9 +141,9 @@ GLOBAL_ASM("asm/FUN_004c6964.s")
 
 GLOBAL_ASM("asm/FUN_004c6a10.s")
 
-GLOBAL_ASM("asm/FUN_004c6ba8.s")
+GLOBAL_ASM("asm/Player_Action_ClimbOntoTop.s")
 
-GLOBAL_ASM("asm/FUN_004c6d34.s")
+GLOBAL_ASM("asm/Player_Action_HangFromLedge.s")
 
 GLOBAL_ASM("asm/FUN_004c6fc4.s")
 
@@ -183,7 +183,7 @@ GLOBAL_ASM("asm/FUN_004c8118.s")
 
 GLOBAL_ASM("asm/FUN_004c8138.s")
 
-GLOBAL_ASM("asm/FUN_004c87f0.s")
+GLOBAL_ASM("asm/Player_Action_ClimbOntoLedge.s")
 
 GLOBAL_ASM("asm/FUN_004c8994.s")
 

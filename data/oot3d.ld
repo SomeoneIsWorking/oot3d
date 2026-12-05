@@ -2536,13 +2536,13 @@ text 0x00100000
 	{
 		* (i.FUN_00142894)
 	}
-	FUN_00142ad8 0x00142ad8
+	Player_Action_PullBlock 0x00142ad8
 	{
-		* (i.FUN_00142ad8)
+		* (i.Player_Action_PullBlock)
 	}
-	FUN_00142ed4 0x00142ed4
+	Player_Action_PushBlock 0x00142ed4
 	{
-		* (i.FUN_00142ed4)
+		* (i.Player_Action_PushBlock)
 	}
 	FUN_00143158 0x00143158
 	{
@@ -2576,9 +2576,9 @@ text 0x00100000
 	{
 		* (i.FUN_0014390c)
 	}
-	FUN_00143a3c 0x00143a3c
+	ObjOshihiki_SetupFall 0x00143a3c
 	{
-		* (i.FUN_00143a3c)
+		* (i.ObjOshihiki_SetupFall)
 	}
 	FUN_00143a8c 0x00143a8c
 	{
@@ -11076,9 +11076,9 @@ text 0x00100000
 	{
 		* (i.FUN_0021e5c0)
 	}
-	FUN_0021e8e4 0x0021e8e4
+	ObjOshihiki_SetupOnScene 0x0021e8e4
 	{
-		* (i.FUN_0021e8e4)
+		* (i.ObjOshihiki_SetupOnScene)
 	}
 	EnMd_PostLimbDraw 0x0021e91c
 	{
@@ -24336,9 +24336,9 @@ text 0x00100000
 	{
 		* (i.FUN_00315fd8)
 	}
-	FUN_00316000 0x00316000
+	ObjOshihiki_SetupOnActor 0x00316000
 	{
-		* (i.FUN_00316000)
+		* (i.ObjOshihiki_SetupOnActor)
 	}
 	FUN_00316040 0x00316040
 	{
@@ -27184,9 +27184,9 @@ text 0x00100000
 	{
 		* (i.FUN_0034a928)
 	}
-	FUN_0034a944 0x0034a944
+	ObjOshihiki_CheckWall 0x0034a944
 	{
-		* (i.FUN_0034a944)
+		* (i.ObjOshihiki_CheckWall)
 	}
 	FUN_0034aae0 0x0034aae0
 	{
@@ -28320,13 +28320,13 @@ text 0x00100000
 	{
 		* (i.FUN_00359450)
 	}
-	FUN_00359464 0x00359464
+	ObjOshihiki_CheckFloor 0x00359464
 	{
-		* (i.FUN_00359464)
+		* (i.ObjOshihiki_CheckFloor)
 	}
-	FUN_00359678 0x00359678
+	DynaPolyActor_AddPush 0x00359678
 	{
-		* (i.FUN_00359678)
+		* (i.DynaPolyActor_AddPush)
 	}
 	DynaPoly_GetActor 0x00359690
 	{
@@ -28836,9 +28836,9 @@ text 0x00100000
 	{
 		* (i.FUN_003604f0)
 	}
-	FUN_0036055c 0x0036055c
+	Player_SetupAction 0x0036055c
 	{
-		* (i.FUN_0036055c)
+		* (i.Player_SetupAction)
 	}
 	FUN_003609f4 0x003609f4
 	{
@@ -33620,9 +33620,9 @@ text 0x00100000
 	{
 		* (i.FUN_003bd1ec)
 	}
-	FUN_003bd348 0x003bd348
+	ObjOshihiki_Push 0x003bd348
 	{
-		* (i.FUN_003bd348)
+		* (i.ObjOshihiki_Push)
 	}
 	FUN_003bd528 0x003bd528
 	{
@@ -47380,9 +47380,9 @@ text 0x00100000
 	{
 		* (i.FUN_004be050)
 	}
-	FUN_004be20c 0x004be20c
+	Player_Action_Climb 0x004be20c
 	{
-		* (i.FUN_004be20c)
+		* (i.Player_Action_Climb)
 	}
 	FUN_004beb58 0x004beb58
 	{
@@ -47700,13 +47700,13 @@ text 0x00100000
 	{
 		* (i.FUN_004c6a10)
 	}
-	FUN_004c6ba8 0x004c6ba8
+	Player_Action_ClimbOntoTop 0x004c6ba8
 	{
-		* (i.FUN_004c6ba8)
+		* (i.Player_Action_ClimbOntoTop)
 	}
-	FUN_004c6d34 0x004c6d34
+	Player_Action_HangFromLedge 0x004c6d34
 	{
-		* (i.FUN_004c6d34)
+		* (i.Player_Action_HangFromLedge)
 	}
 	FUN_004c6fc4 0x004c6fc4
 	{
@@ -47784,9 +47784,9 @@ text 0x00100000
 	{
 		* (i.FUN_004c8138)
 	}
-	FUN_004c87f0 0x004c87f0
+	Player_Action_ClimbOntoLedge 0x004c87f0
 	{
-		* (i.FUN_004c87f0)
+		* (i.Player_Action_ClimbOntoLedge)
 	}
 	FUN_004c8994 0x004c8994
 	{

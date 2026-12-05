@@ -68,6 +68,8 @@ typedef struct {
 #define BGCHECK_DYNA_NODES 1000
 #define BGCHECK_DYNA_POLYS 600
 #define BGCHECK_DYNA_VTX 600
+// The bg id of the scene's own collision; a dynapoly actor's is its index.
+#define BGCHECK_SCENE 50
 
 #define BGCHECK_SPOT_SCENE_COUNT 19
 #define BGCHECK_SCENE_MEM_COUNT 8

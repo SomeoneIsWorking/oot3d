@@ -474,7 +474,7 @@ GLOBAL_ASM("asm/FUN_004bdfd4.s")
 
 GLOBAL_ASM("asm/FUN_004be050.s")
 
-GLOBAL_ASM("asm/FUN_004be20c.s")
+GLOBAL_ASM("asm/Player_Action_Climb.s")
 
 GLOBAL_ASM("asm/FUN_004beb58.s")
 
