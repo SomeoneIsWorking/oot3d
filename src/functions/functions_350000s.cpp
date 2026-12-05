@@ -316,9 +316,9 @@ GLOBAL_ASM("asm/FUN_00359420.s")
 
 GLOBAL_ASM("asm/FUN_00359450.s")
 
-GLOBAL_ASM("asm/FUN_00359464.s")
+GLOBAL_ASM("asm/ObjOshihiki_CheckFloor.s")
 
-GLOBAL_ASM("asm/FUN_00359678.s")
+GLOBAL_ASM("asm/DynaPolyActor_AddPush.s")
 
 GLOBAL_ASM("asm/DynaPoly_GetActor.s")
 

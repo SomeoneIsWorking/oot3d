@@ -439,7 +439,7 @@ GLOBAL_ASM("asm/FUN_0021e4e8.s")
 
 GLOBAL_ASM("asm/FUN_0021e5c0.s")
 
-GLOBAL_ASM("asm/FUN_0021e8e4.s")
+GLOBAL_ASM("asm/ObjOshihiki_SetupOnScene.s")
 
 
 

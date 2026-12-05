@@ -183,6 +183,16 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 - gap: aimed items not run; zero play and zero drift read in the code and seen only in MM3D's same reader; what sets bit 1 of lookFlags
 - notes: 
 
+## player
+
+### player.push-climb — Obj_Oshihiki's push, Player_Action_PushBlock and the climbs' animations
+- status: re-partial
+- deps: 
+- evidence: ObjOshihiki_Push, its setups and checks, Player_Action_PushBlock/PullBlock, DynaPolyActor_AddPush, Player_Action_Climb, Player_Action_ClimbOntoTop, Player_Action_HangFromLedge and Player_Action_ClimbOntoLedge decompiled; climb speed and the actions read live on the Deku Tree's first vine wall (skelAnime.playSpeed, actionFunc, Link's height a tick); z3d-mods' ObjOshihiki_Push override moves blocks with the game's pace
+- where: docs/player.md, include/z3Dactor.hpp, src/game/actors/Obj_Oshihiki/z_obj_oshihiki.hpp
+- gap: ObjOshihiki +0x1C0 and +0x1DC..0x1EF unnamed; the other pushable actors (Bg_Spot15_Rrbox, Bg_Jya_Cobra, Bg_Haka) not read; FUN_00250AD0's use of Player_Action_ClimbOntoLedge not read
+- notes: 
+
 ## file-select
 
 ### file-select.layout — file select's quads, the touch screen's projection and The One Screen's fades on the top screen

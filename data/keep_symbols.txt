@@ -629,8 +629,8 @@
 --keep=EnFu_WaitAdult
 --keep=DemoKankyo_DoNothing
 --keep=FUN_00142894
---keep=FUN_00142ad8
---keep=FUN_00142ed4
+--keep=Player_Action_PullBlock
+--keep=Player_Action_PushBlock
 --keep=FUN_00143158
 --keep=FUN_00143374
 --keep=ObjLightswitch_DisappearDelay
@@ -639,7 +639,7 @@
 --keep=FUN_00143768
 --keep=FUN_00143800
 --keep=FUN_0014390c
---keep=FUN_00143a3c
+--keep=ObjOshihiki_SetupFall
 --keep=FUN_00143a8c
 --keep=EnHonotrap_FlameDrop
 --keep=EnHonotrap_FlameMove
@@ -2732,7 +2732,7 @@
 --keep=FUN_0021e388
 --keep=FUN_0021e4e8
 --keep=FUN_0021e5c0
---keep=FUN_0021e8e4
+--keep=ObjOshihiki_SetupOnScene
 --keep=EnMd_PostLimbDraw
 --keep=EnZl4_PostLimbDraw
 --keep=FUN_0021ea58
@@ -6004,7 +6004,7 @@
 --keep=FUN_00315d54
 --keep=FUN_00315edc
 --keep=FUN_00315fd8
---keep=FUN_00316000
+--keep=ObjOshihiki_SetupOnActor
 --keep=FUN_00316040
 --keep=ObjKibako_WaterBreak
 --keep=ObjKibako_AirBreak
@@ -6712,7 +6712,7 @@
 --keep=FUN_0034a804
 --keep=FUN_0034a80c
 --keep=FUN_0034a928
---keep=FUN_0034a944
+--keep=ObjOshihiki_CheckWall
 --keep=FUN_0034aae0
 --keep=FUN_0034aaf0
 --keep=FUN_0034ab00
@@ -6987,8 +6987,8 @@
 --keep=EnOwl_CheckInitTalk
 --keep=FUN_00359420
 --keep=FUN_00359450
---keep=FUN_00359464
---keep=FUN_00359678
+--keep=ObjOshihiki_CheckFloor
+--keep=DynaPolyActor_AddPush
 --keep=DynaPoly_GetActor
 --keep=FUN_003596d0
 --keep=FUN_0035976c
@@ -7115,7 +7115,7 @@
 --keep=FUN_003603f0
 --keep=FUN_003603f8
 --keep=FUN_003604f0
---keep=FUN_0036055c
+--keep=Player_SetupAction
 --keep=FUN_003609f4
 --keep=FUN_00360a1c
 --keep=EnGe1_SetTalkAction
@@ -8277,7 +8277,7 @@
 --keep=FUN_003bcf7c
 --keep=FUN_003bd188
 --keep=FUN_003bd1ec
---keep=FUN_003bd348
+--keep=ObjOshihiki_Push
 --keep=FUN_003bd528
 --keep=EnFish_Unique_SwimIdle
 --keep=EnIshi_Wait
@@ -11701,7 +11701,7 @@
 --keep=FUN_004bdf54
 --keep=FUN_004bdfd4
 --keep=FUN_004be050
---keep=FUN_004be20c
+--keep=Player_Action_Climb
 --keep=FUN_004beb58
 --keep=FUN_004bebf4
 --keep=FUN_004bee00
@@ -11781,8 +11781,8 @@
 --keep=FUN_004c68cc
 --keep=FUN_004c6964
 --keep=FUN_004c6a10
---keep=FUN_004c6ba8
---keep=FUN_004c6d34
+--keep=Player_Action_ClimbOntoTop
+--keep=Player_Action_HangFromLedge
 --keep=FUN_004c6fc4
 --keep=FUN_004c7010
 --keep=FUN_004c70c4
@@ -11802,7 +11802,7 @@
 --keep=FUN_004c7f58
 --keep=FUN_004c8118
 --keep=FUN_004c8138
---keep=FUN_004c87f0
+--keep=Player_Action_ClimbOntoLedge
 --keep=FUN_004c8994
 --keep=Math3D_GetSphVsTriIntersectPoint
 --keep=FUN_004c8ab0

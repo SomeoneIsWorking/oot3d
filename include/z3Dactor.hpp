@@ -3,6 +3,7 @@
 
 #include "z3Dvec.hpp"
 #include "graphics.hpp"
+#include "z3Danimation.hpp"
 
 #define MASS_IMMOVABLE 0xFF // Cannot be pushed by OC collisions
 #define MASS_HEAVY 0xFE // Can only be pushed by OC collisions with IMMOVABLE and HEAVY objects.
@@ -20,6 +21,12 @@ struct LightMapper;
 #define PLAYER_STATE1_GETTING_ITEM 0x400 // from a chest's opening until the item is put away
 #define PLAYER_STATE1_FIRST_PERSON 0x100000 // first person, aimed or not
 #define PLAYER_STATE1_IN_CUTSCENE 0x20000000 // N64's PLAYER_STATE1_29: held in a chest's opening or a door
+
+// Player.stateFlags2
+#define PLAYER_STATE2_MOVING_DYNAPOLY 0x10 // pushing or pulling a block that moves; the block clears it
+
+// Player_Action_PushBlock's xzSpeed while the block moves: the block's top speed.
+#define PLAYER_PUSH_SPEED 2.0f
 
 // Player.lookFlags
 #define PLAYER_VIEW_FIRST_PERSON 1 // Player.viewMode in the first-person look: the view icon reads BACK
@@ -214,9 +221,9 @@ typedef struct {
 typedef struct DynaPolyActor {
     /* 0x000 */ struct Actor actor;
     /* 0x1A4 */ s32 bgId;
-    /* 0x1A8 */ f32 unk_1A8;
+    /* 0x1A8 */ f32 pushForce; // DynaPolyActor_AddPush: +2 a push, -2 a pull; the actor clears it
     /* 0x1AC */ f32 unk_1AC;
-    /* 0x1B0 */ s16 unk_1B0;
+    /* 0x1B0 */ s16 pushYaw; // the player's yaw when it last pushed
     /* 0x1B2 */ u16 unk_1B2;
     /* 0x1B4 */ u32 unk_1B4;
     /* 0x1B8 */ u8 unk_1B8;
@@ -245,7 +252,9 @@ typedef struct {
     /* 0x01AC */ s8     heldItemAction;
     /* 0x01AD */ char   unk_1AD[0x009F];
     /* 0x024C */ void*  giDrawSpace;
-    /* 0x0250 */ char   unk_250[0x105C];
+    /* 0x0250 */ char   unk_250[0x0004];
+    /* 0x0254 */ SkelAnime skelAnime;
+    /* 0x02D8 */ char   unk_2D8[0x0FD4];
     /* 0x12AC */ u8     getItemId;
     /* 0x12AD */ char   unk_12AD[0x0001];
     /* 0x12AE */ u16    getItemDirection;
@@ -253,7 +262,9 @@ typedef struct {
     /* 0x12B4 */ s8     mountSide;
     /* 0x12B8 */ Actor* rideActor;
     /* 0x12BC */ u8     csMode; // N64's csAction: an actor or a camera look holds the player while not 0 (Player_InBlockingCsMode)
-    /* 0x12BD */ char   unk_12BD[0x0453];
+    /* 0x12BD */ char   unk_12BD[0x044B];
+    /* 0x1708 */ void*  actionFunc; // Player_SetupAction; Player_Action_* run from it
+    /* 0x170C */ char   unk_170C[0x0004];
     /* 0x1710 */ u32    stateFlags1;
     /* 0x1714 */ u32    stateFlags2;
     /* 0x1718 */ char   unk_1718[0x0013];
@@ -261,7 +272,7 @@ typedef struct {
     /* 0x172C */ char   unk_172C[0x001D];
     /* 0x1749 */ u8     viewMode; // PLAYER_VIEW_*
     /* 0x174A */ char   unk_174A[0x0AD2];
-    /* 0x221C */ float  xzSpeed; //probably
+    /* 0x221C */ float  xzSpeed; // Player_Action_PushBlock holds it at 2 while the block moves
     /* 0x2220 */ char   unk_2220[0x0007];
     /* 0x2227 */ u8     isg;
     /* 0x2228 */ char   unk_2228[0x0053];
