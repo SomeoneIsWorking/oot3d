@@ -22,6 +22,7 @@
 // Indices into sCameraFunctions, in the N64 order.
 #define CAM_FUNC_NORM1 2
 #define CAM_FUNC_NORM3 4
+#define CAM_FUNC_SUBJ4 20 // Camera_Subj4, the crawlspace camera
 #define CAM_FUNC_JUMP1 22
 #define CAM_FUNC_UNIQ1 42 // Camera_Unique1, hanging from a ledge and pulling up onto it
 #define CAM_FUNC_SPEC9 0x46 // Camera_Special9, the room door camera
@@ -52,7 +53,9 @@ typedef struct {
 } CamColChk; // size = 0x28
 
 typedef struct Camera {
-    /* 0x000 */ char unk_0[0x080];
+    /* 0x000 */ char unk_0[0x030];
+    /* 0x030 */ s16 subj4Phase; // Camera_Subj4's sway, 3000 on each run in the draw
+    /* 0x032 */ char unk_32[0x04E];
     /* 0x080 */ Vec3f at;
     /* 0x08C */ Vec3f eye;
     /* 0x098 */ Vec3f up;
