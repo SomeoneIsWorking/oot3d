@@ -218,3 +218,13 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 - where: docs/frame.md
 - gap: the touch screen's share of the list; which thread runs FUN_00308F0C (inferred from the replay, not observed); what the 0xCC-byte pool holds
 - notes: the draw section for z3d-mods' replay interpolation
+
+## actors
+
+### actors.chest — a chest's opening, from A to the item's text
+- status: re-partial
+- deps: frame.loop
+- evidence: EnBox_Init (0x1899EC), EnBox_WaitOpen (0x3F0EF0) and EnBox_Open (0x3EBF3C) from the disassembly; openStep, the player's stateFlags1 and gMessageManager.boxMode read every 6 ticks through the Kokiri Sword chest's slow opening and kick (chest-obs8, chest-obs9)
+- where: docs/chest.md
+- gap: the player's chest action and its animations not located; the kick's choice read only from its effect
+- notes: z3d-mods' chest opening skip
