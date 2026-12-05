@@ -16,6 +16,7 @@ struct LightMapper;
 
 // Player.stateFlags1
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the Slingshot); clear in the plain look
+#define PLAYER_STATE1_GETTING_ITEM 0x400 // from a chest's opening until the item is put away
 #define PLAYER_STATE1_FIRST_PERSON 0x100000 // first person, aimed or not
 
 // Player.lookFlags
