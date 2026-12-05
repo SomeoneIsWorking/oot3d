@@ -106,7 +106,7 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 - deps: camera.update
 - evidence: table dumped from the binary (0x516FF0, 78 entries; function table 0x517260); settings read live in 14 scenes (docs/camera.md)
 - where: docs/camera.md, include/z3Dcamera.hpp
-- gap: settings are numbered, not named: only 0x01-0x06, 0x19, 0x1A and 0x1E are matched to their N64 names by function and scene; the horse (0x06) and the crawlspace (0x1E) are read from the table, not seen live; each mode's values are not decoded
+- gap: settings are numbered, not named: only 0x01-0x06, 0x19, 0x1A and 0x1E are matched to their N64 names by function and scene; the horse (0x06) is read from the table, not seen live; the crawlspace (0x1E) runs Camera_Subj4, seen live in Kokiri Forest (docs/camera.md); each mode's values are not decoded
 - notes: 
 
 ## items

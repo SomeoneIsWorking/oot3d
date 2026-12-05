@@ -79,6 +79,19 @@ D-pad Left), 16 falling, 3 talking.
   spline command 0x97 hands its pose to the cutscene camera through 0x33CB1C instead
   (docs/cutscene.md "The camera's shots").
 
+## The crawlspace camera
+Setting 0x1E's mode 0 runs function 20, `Camera_Subj4` (0x25CD80). Read live in Kokiri Forest's
+crawlspace to the Kokiri Sword (entrance 0xEE; its camera data, index 9 of the static collision's
+list, holds the line (-784, 132, 1037) to (-784, 132, 1401)).
+- Run from `Play_Update`, it finds `View.updateCamera` clear, sets it to the camera's index | 0x50
+  and returns, so the camera's whole work happens in `Gameplay_Draw`'s second update.
+- There it puts `eyeNext` on the line nearest Link, moves Link onto it (his `world.pos` and yaw),
+  adds 3000 to `subj4Phase` (+0x30, the store at 0x25D22C) and sways the eye and at by its sine
+  times the camera's speed (+0x28, copied from +0x120 in the update). A write watch while Link
+  crawls: +0x30 goes 0x4820, 0x53D8, 0x5F90 ... once a tick.
+- `animState` (+0x1A6) 0 reads the line from the camera data under Link; for the next 10 runs
+  (+0x36 counting down) the at and eye ease onto the line.
+
 ## The C-stick
 The game never opens `ir:rst`. z3d-mods' patch reads the C-stick from that service's shared
 memory itself.
