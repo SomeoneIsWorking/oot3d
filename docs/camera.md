@@ -103,3 +103,29 @@ the game's `at` after the game's update. In Kokiri Forest the C-stick turns the 
 and tilts it; L, first person and talking hand the view back on the same frame; the Market
 and a running cutscene do not react; in Dodongo's Cavern's entrance corridor the eye stays inside
 the walls.
+
+## Camera looks that hold the player, and their end
+Read from the disassembly and live in the z3d-mods harness (Dodongo's Cavern, entrance 0x0004,
+the floor switch 0x012A at (955, 81, -919) that opens the shutter at (-840, 0, -1520); runs
+`skip-watch`, `skip-switch-watch`).
+- Stepping on the switch starts a look at the door: a write watch on `Player.csMode` (+0x12BC)
+  shows 1 written at 0x200F94 (a `Camera_Demo*` function), `stateFlags1` gains
+  `PLAYER_STATE1_IN_CUTSCENE`, and the look runs about 206 ticks.
+- The look ends in `Camera_Finish` (0x46FB8C, N64's of the same name), which `Gameplay_Draw`
+  tail-calls on the active camera (0x2E2E50). With the camera's timer (+0x1A8) at 0 it clears
+  `PLAYER_STATE1_IN_CUTSCENE`, sets `csMode` 7 (0x46FC04, through 0x36E980) and hands the view
+  back; the player's own code then sets `csMode` 0 (0x3344B4). Running `Play_Update` alone never
+  ends a look: `Gameplay_Draw`'s second camera update (above) and `Camera_Finish` must run after
+  each tick.
+- While such a look holds the player, `GameState.buttonsPressed` (+0x18) never shows Start, though
+  `buttonsHeld` (+0x14) does; in a locked door's or a chest's opening it shows in both.
+- `Player_InBlockingCsMode` (0x35DB20): `stateFlags1 & 0x20000080` (`PLAYER_STATE1_DEAD |
+  PLAYER_STATE1_IN_CUTSCENE`), `csMode`, `transitionTrigger` 20, `stateFlags1 & 1`, the byte at
+  +0x172A & 0x80, and a spell's item action while magic is in use. `Gameplay_InCsMode` (0x37577C)
+  is `csCtx.state` or `Player_InCsMode` (0x36A7A0), the same player terms.
+
+## Held scenes timed (run `skip-door-watch`, `skip-switch-watch`, decomp/oot3d `docs/chest.md`)
+- A small-key door (Bottom of the Well, `En_Door` params 0x109C at (-410, 0, -900)): A to the
+  player free on the far side, 327 ticks held (`stateFlags1` 0x20000000, `csMode` 0).
+- The switch's look above: 206 ticks (`csMode` 1, then 7).
+- The Kokiri Sword's chest: about 246 ticks to the item's text.

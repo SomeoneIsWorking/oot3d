@@ -644,7 +644,7 @@ GLOBAL_ASM("asm/FUN_00458aa0.s")
 
 GLOBAL_ASM("asm/FUN_004590f8.s")
 
-GLOBAL_ASM("asm/FUN_004592d0.s")
+GLOBAL_ASM("asm/View_Apply.s")
 
 GLOBAL_ASM("asm/FUN_0045943c.s")
 

@@ -10680,7 +10680,7 @@
 --keep=FUN_00458a74
 --keep=FUN_00458aa0
 --keep=FUN_004590f8
---keep=FUN_004592d0
+--keep=View_Apply
 --keep=FUN_0045943c
 --keep=FUN_004594c0
 --keep=FUN_004596b0
@@ -10882,7 +10882,7 @@
 --keep=__fbv_validateFBValidator
 --keep=__shv_partialValidateShaderValidator
 --keep=__txv_validateTextureValidator
---keep=FUN_0046fb8c
+--keep=Camera_Finish
 --keep=FUN_0046fcf8
 --keep=FUN_00470030
 --keep=FUN_00470048
