@@ -324,7 +324,7 @@ GLOBAL_ASM("asm/__shv_partialValidateShaderValidator.s")
 
 GLOBAL_ASM("asm/__txv_validateTextureValidator.s")
 
-GLOBAL_ASM("asm/FUN_0046fb8c.s")
+GLOBAL_ASM("asm/Camera_Finish.s")
 
 GLOBAL_ASM("asm/FUN_0046fcf8.s")
 

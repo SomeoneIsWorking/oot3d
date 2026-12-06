@@ -16,8 +16,10 @@ struct LightMapper;
 
 // Player.stateFlags1
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the Slingshot); clear in the plain look
+#define PLAYER_STATE1_DEAD 0x80 // Player_InBlockingCsMode (0x35DB20) tests 0x20000080 with csMode
 #define PLAYER_STATE1_GETTING_ITEM 0x400 // from a chest's opening until the item is put away
 #define PLAYER_STATE1_FIRST_PERSON 0x100000 // first person, aimed or not
+#define PLAYER_STATE1_IN_CUTSCENE 0x20000000 // N64's PLAYER_STATE1_29: held in a chest's opening or a door
 
 // Player.lookFlags
 #define PLAYER_VIEW_FIRST_PERSON 1 // Player.viewMode in the first-person look: the view icon reads BACK
@@ -250,7 +252,8 @@ typedef struct {
     /* 0x12B0 */ Actor* interactRangeActor;
     /* 0x12B4 */ s8     mountSide;
     /* 0x12B8 */ Actor* rideActor;
-    /* 0x12BC */ char   unk_12BC[0x0454];
+    /* 0x12BC */ u8     csMode; // N64's csAction: an actor or a camera look holds the player while not 0 (Player_InBlockingCsMode)
+    /* 0x12BD */ char   unk_12BD[0x0453];
     /* 0x1710 */ u32    stateFlags1;
     /* 0x1714 */ u32    stateFlags2;
     /* 0x1718 */ char   unk_1718[0x0013];

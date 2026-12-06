@@ -43292,9 +43292,9 @@ text 0x00100000
 	{
 		* (i.FUN_004590f8)
 	}
-	FUN_004592d0 0x004592d0
+	View_Apply 0x004592d0
 	{
-		* (i.FUN_004592d0)
+		* (i.View_Apply)
 	}
 	FUN_0045943c 0x0045943c
 	{
@@ -44100,9 +44100,9 @@ text 0x00100000
 	{
 		* (i.__txv_validateTextureValidator)
 	}
-	FUN_0046fb8c 0x0046fb8c
+	Camera_Finish 0x0046fb8c
 	{
-		* (i.FUN_0046fb8c)
+		* (i.Camera_Finish)
 	}
 	FUN_0046fcf8 0x0046fcf8
 	{
