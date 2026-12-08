@@ -16,12 +16,12 @@ struct DAT_0054ac24_struct {
 
 extern DAT_0054ac24_struct DAT_0054ac24;
 
-extern u32 gBitFlags[32];
-extern u16 gEquipMasks[4];
+extern u32 gBitFlags[32]; //0x0053cb24
+extern u16 gEquipMasks[4]; //0x0053cb0c
 extern u16 gEquipNegMasks[4];
 extern u32 gUpgradeMasks[8]; //0x0053cbc4
 extern u32 gUpgradeNegMasks[8];
-extern u8 gEquipShifts[4];
+extern u8 gEquipShifts[4]; //0x0053cb08
 extern u8 gUpgradeShifts[8]; //0x0053cb1c
 extern u16 gUpgradeCapacities[8][4]; //0x0053cbe4
 extern u32 gGsFlagsMask[4];
@@ -31,6 +31,7 @@ extern u8 gItemSlots[56];
 extern CameraSetting sCameraSettings[78]; //0x00516ff0
 
 extern Hud gHud; //0x0050af34
+extern MenuPad gMenuPad; //0x0050af0c
 extern FileChoose gFileChoose; //0x00504fa0
 // The items, gear and map screens' state words: MENU_SCREEN_CLOSED, or MENU_SCREEN_UP while theirs is up.
 extern struct ItemMenu gItemMenu; //0x005066f8
@@ -56,6 +57,12 @@ extern f32 gItemMenuQuadUvSizes[37][2]; //0x00506a08
 extern f32 gGearMenuQuadPositions[41][2]; //0x005044dc
 extern f32 gGearMenuQuadSizes[41][2]; //0x0050463c
 extern struct GearMenu gGearMenu; //0x0050446c
+// Each gear cell's item (GEAR_MENU_CELL_*); the bag, bomb bag, strength and scale cells name their
+// first level's, the ocarina cell the Fairy Ocarina's.
+extern s32 gGearMenuCellItems[27]; //0x00504e5c
+// Each equip kind's equipped index (swords, shields, tunics), -1 none, which GearMenu_Update
+// writes from SaveContext.equips.equipment each frame.
+extern s32 gGearMenuEquipped[3]; //0x0055b518
 extern struct Touch gTouch; //0x0050bb38
 // Audio_PlaySoundGeneral's usual frequency and volume scale (1.0) and reverb (0).
 extern f32 gSfxDefaultFreqAndVolScale; //0x0054ac20

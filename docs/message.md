@@ -125,3 +125,14 @@ put into a message).
 A message can be shown on demand by writing its number to a sign's `Actor.textId` (+0x116)
 before reading it: Kokiri Forest's sign at (49, -80, 966), by Link's house, read from the
 south (`txt-oot-k23`).
+
+## The message manager's file
+`gMessageManager` (0x5C1878) holds the language's message file as a `QmFile` at +0x1C (+4 the
+file, +8 its entries, +0xC its size) and its text font, a `QbfFont` of ltn16, at +0x2C.
+`QmFile_Find(file, number)` (0x2DF4C4) is a binary search of the entries by number, so a file
+the tools add messages to keeps them sorted; it returns the entry or null. `QmFile_At(file,
+offset)` (0x2DF4B0) is the file's start plus an offset, null for 0. The manager's +0xF3C is the
+language the game reads, as an index of the entry's text pairs from +0x10: the USA file's
+English is pair 1 (the `qm.py` language 0), French 5 and Spanish 7. Messages up to 0x8125 are
+the game's; z3d-mods adds its own from 0x9000 (`patch/oot3d/menu_text.toml`), drawn by its
+single-screen pause menus.

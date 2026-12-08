@@ -20,6 +20,15 @@ typedef struct {
 #define TEXT_CTRL_NEW_LINE 0x1C
 #define TEXT_CTRL_COLOR 0x1D
 #define TEXT_CTRL_ICON 0x24
+// A prompt icon (TEXT_CTRL_ICON's argument) is a 16 by 16 cell of rom:/message/parts.ctxb
+// (256 by 128; docs/message.md "Prompt icons"): the face buttons and the shoulders along row 32.
+#define MESSAGE_ICON_SHEET_WIDTH 256
+#define MESSAGE_ICON_SHEET_HEIGHT 128
+#define MESSAGE_ICON_CELL 16
+#define MESSAGE_ICON_A 0x06 // to MESSAGE_ICON_R: A, B, X, Y, L, R from x 128, 16 apart, at y 32
+#define MESSAGE_ICON_R 0x0B
+#define MESSAGE_ICON_BUTTONS_X 128
+#define MESSAGE_ICON_BUTTONS_Y 32
 
 // message/<language>/ltn16.qbf and message/sys8.qbf (docs/message.md, "The font files").
 #define QBF_MAGIC 0x31464251 // "QBF1"

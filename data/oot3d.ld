@@ -20460,13 +20460,13 @@ text 0x00100000
 	{
 		* (i.FUN_002df3f4)
 	}
-	FUN_002df4b0 0x002df4b0
+	QmFile_At 0x002df4b0
 	{
-		* (i.FUN_002df4b0)
+		* (i.QmFile_At)
 	}
-	FUN_002df4c4 0x002df4c4
+	QmFile_Find 0x002df4c4
 	{
-		* (i.FUN_002df4c4)
+		* (i.QmFile_Find)
 	}
 	FUN_002df528 0x002df528
 	{
@@ -20968,13 +20968,13 @@ text 0x00100000
 	{
 		* (i.FUN_002e9b00)
 	}
-	FUN_002e9b4c 0x002e9b4c
+	GearMenu_Equip 0x002e9b4c
 	{
-		* (i.FUN_002e9b4c)
+		* (i.GearMenu_Equip)
 	}
-	FUN_002e9d78 0x002e9d78
+	GearMenu_CellOwned 0x002e9d78
 	{
-		* (i.FUN_002e9d78)
+		* (i.GearMenu_CellOwned)
 	}
 	FUN_002ea028 0x002ea028
 	{
@@ -21268,9 +21268,9 @@ text 0x00100000
 	{
 		* (i.FUN_002f01cc)
 	}
-	FUN_002f0444 0x002f0444
+	GearMenu_Open 0x002f0444
 	{
-		* (i.FUN_002f0444)
+		* (i.GearMenu_Open)
 	}
 	FUN_002f0618 0x002f0618
 	{
@@ -21564,9 +21564,9 @@ text 0x00100000
 	{
 		* (i.HudItemButtons_UpdateAmmo)
 	}
-	FUN_002f8708 0x002f8708
+	MapMenu_Open 0x002f8708
 	{
-		* (i.FUN_002f8708)
+		* (i.MapMenu_Open)
 	}
 	FUN_002f87ec 0x002f87ec
 	{
@@ -21576,9 +21576,9 @@ text 0x00100000
 	{
 		* (i.FUN_002f88e0)
 	}
-	FUN_002f8a34 0x002f8a34
+	ItemMenu_Open 0x002f8a34
 	{
-		* (i.FUN_002f8a34)
+		* (i.ItemMenu_Open)
 	}
 	FUN_002f8af4 0x002f8af4
 	{
@@ -41196,9 +41196,9 @@ text 0x00100000
 	{
 		* (i.GearMenu_Update)
 	}
-	FUN_00424bfc 0x00424bfc
+	GearMenu_Draw 0x00424bfc
 	{
-		* (i.FUN_00424bfc)
+		* (i.GearMenu_Draw)
 	}
 	FUN_00424cb4 0x00424cb4
 	{
@@ -41460,9 +41460,9 @@ text 0x00100000
 	{
 		* (i.MapMenu_Update)
 	}
-	FUN_0042d9f0 0x0042d9f0
+	MapMenu_Draw 0x0042d9f0
 	{
-		* (i.FUN_0042d9f0)
+		* (i.MapMenu_Draw)
 	}
 	FUN_0042dab0 0x0042dab0
 	{
