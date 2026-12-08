@@ -21,6 +21,7 @@
 
 // Indices into sCameraFunctions, in the N64 order.
 #define CAM_FUNC_NORM1 2
+#define CAM_FUNC_NORM2 3 // Camera_Normal2, the follow camera of settings 0x12 and 0x13
 #define CAM_FUNC_NORM3 4
 #define CAM_FUNC_SUBJ4 20 // Camera_Subj4, the crawlspace camera
 #define CAM_FUNC_JUMP1 22
