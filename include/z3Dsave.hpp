@@ -178,7 +178,9 @@ typedef struct {
     /* 0x1596 */ char         unk_1596[0x000A];
     /* 0x15A0 */ u16          nextCutsceneIndex;
     /* 0x15A2 */ u8           cutsceneTrigger;
-    /* 0x15A3 */ char         unk_15A3[0x000F];
+    /* 0x15A3 */ char         unk_15A3[0x0005];
+    /* 0x15A8 */ u16          skyboxTime; // the time the sky and the scene's lights show (the N64's at 0x141A); dayTime is the clock (docs/notes/ram_map.md)
+    /* 0x15AA */ char         unk_15AA[0x0008];
     /* 0x15B2 */ s16          healthAccumulator;
     /* 0x15B4 */ char         unk_15B4[0x0010];
 } SaveContext; // size = 0x15C4
