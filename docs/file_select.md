@@ -29,7 +29,14 @@ Graph_DrawFrame draws the touch screen in four 2D layers, `TouchScreen2D_BeginLa
 (0x41EC2C, 0x41D184, 0x41C4DC, 0x41AF88). Each builds the same projection and hands it to
 `Camera2D_SetMatrices` (0x3246EC; r0 the camera, r1 the projection, r2 the view), at +0x1CC,
 +0x1C4, +0x1F0 and +0x1B8, always on `gTouchCamera2D` (0x5C58D8), as `TouchScreen2D_Begin` and
-`FUN_0042a300` do; the game's other calls pass other cameras. The projection's rows, for the screen turned on its side: clip x = 1 - y / 120 and clip y
+`FUN_0042a300` do. That camera is not the touch screen's alone: it is the renderer's one 2D
+camera (+0x7320 of the object at 0x5BE5B8), and the top screen's draws set it too, through
+`FUN_002fc258` and `FUN_002fc300` (calls at 0x2FC2A8 and 0x2FC34C), each handing it a projection
+kept from frame to frame (+0 of the matrices in r1): the top screen's 2D one (clip y = 1 - x / 200)
+and its 3D perspective, several times a frame (a ring of every call's camera, matrix, caller and
+clip y scale, z3d-mods pauseframe 2026-12-08). Only the four layers' (and those two functions')
+projection maps x 0 to 320; a patch that changes the projection it is handed in place compounds
+on the top screen's kept matrices. The projection's rows, for the screen turned on its side: clip x = 1 - y / 120 and clip y
 = 1 - x / 160, so x 0 to 320 fills the viewport. At file select layers 0, 1 and 3 run every frame
 (a write watch on the view `Camera2D_SetMatrices` copies to 0x5B5018, by return address);
 `TouchScreen2D_Begin` (0x3243A8, the same projection, from FUN_0032b770) does not.
