@@ -10,10 +10,10 @@ acceptable resting state. It marks a shortcut standing in for absent RE and MUST
 be removed as its real mechanism lands. `re_frontier.py hacks` is the debt list;
 `re_frontier.py next` tells you the next RE-ready step.
 
-**`re-verified` MEANS FAITHFUL to the real target — not "[quote removed]"** A
+**`re-verified` MEANS FAITHFUL to the real target — not "the mechanism runs."** A
 step is `re-verified` only when its OUTPUT matches the real game/binary (look /
-sound / behavior) on real data. An internal trace ("[quote removed]"
-, "N rows attached") is a mechanism check, NOT faithfulness — if it runs but
+sound / behavior) on real data. An internal trace ("bytecode reached the call
+site", "N rows attached") is a mechanism check, NOT faithfulness — if it runs but
 the result doesn't match the real target, it is `re-partial` with the
 faithfulness gap named. The user observes the running system; that observation
 overrides any internal trace.
@@ -198,7 +198,7 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 ### file-select.layout — file select's quads, the touch screen's projection and The One Screen's fades on the top screen
 - status: re-verified
 - deps: 
-- evidence: quad tables at 0x5055B8 and +0x58 moved by an executable patch (BACK in the corner, fs-check); gTouchCamera2D's projection widened in Camera2D_SetMatrices (the four layers and TouchScreen2D_Begin); Presentation_DrawQueued's fade viewport (0x616CC4) grown 400 / 320 fades the whole screen (fade2, inputtest file-fade)
+- evidence: quad tables at 0x5055B8 and +0x58 moved by an executable patch (BACK in the corner, fs-check); gTouchCamera2D's projection widened in Camera2D_SetMatrices only where it is the touch screen's (clip y = 1 - x / 160), into a copy: the top screen's draws pass the same camera with kept matrices (pauseframe); Presentation_DrawQueued's fade viewport (0x616CC4) grown 400 / 320 fades the whole screen (fade2, inputtest file-fade)
 - where: docs/file_select.md
 - gap: the fade primitive's own vertices (0x3339E8) not read
 - notes: 

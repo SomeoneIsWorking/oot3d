@@ -165,3 +165,13 @@ the backdrop drawn with x scale 1.25 and x offset -40, and each BACK above moved
 into the corner. The screens' own panels stay 4:3 in the middle, the book around them (pages2,
 `inputtest pause-wide`). Closing the save prompt and switching tabs show no 4:3 frame (close,
 tabs: every frame for half a second).
+
+Closing a screen hands the top screen back to the game before its state word reaches 0: B sets
+The One Screen's `closing` (`Frontend_RequestClose`), which ends its swap, while the item screen's
+state is 14 for five ticks (the state words read 13 for seven ticks while it opens, then 1 and 2;
+`gHud.state` 13, 1, 2 and back to 12 after it closes). Those frames are the game's own top screen:
+the scene dimmed by the top fill and the screen's name (ITEMS, GEAR, SAVE) over it. They are drawn
+with the renderer's 2D camera that the touch screen's layers use too (docs/file_select.md), so a
+widening of that camera's projection must leave the top screen's matrices alone (pauseframe,
+z3d-mods 2026-12-08: the dim and name squeezed into x 94 to 258 and the scene's view narrowed when
+it did not).
