@@ -335,10 +335,29 @@ typedef struct Minimap {
     /* 0x30 */ s32 sceneNum;
 } Minimap;
 
+// The message file as the message manager holds it (QmFile_Find, QmFile_At; docs/message.md).
+typedef struct QmFile {
+    /* 0x00 */ char unk_00[0x04];
+    /* 0x04 */ u8* data; // the file: "QM", version 4, the message count, then the entries
+    /* 0x08 */ u8* entries; // QM_ENTRY_SIZE each, sorted by number
+    /* 0x0C */ u32 size;
+} QmFile; // size = 0x10
+
+// A message's entry in the file: its number, three words, then each language's text as an
+// offset from the file's start and a length, MessageManager.language's pair.
+#define QM_ENTRY_SIZE 0x60
+#define QM_ENTRY_TEXTS 0x10
+#define QM_ENTRY_TEXT_SIZE 8
+
 // The message manager (gMessageManager), the object Message_GetState reads.
 typedef struct MessageManager {
-    /* 0x000 */ char unk_000[0xF38];
+    /* 0x000 */ char unk_000[0x1C];
+    /* 0x01C */ QmFile messages; // message/<language>/<language>.qm (MessageManager_Init, 0x2F41F8)
+    /* 0x02C */ u8 font[0x0C]; // a QbfFont: ltn16.qbf, every renderer's font
+    /* 0x038 */ char unk_038[0xF00];
     /* 0xF38 */ u8 boxMode; // 0 with no text box up
+    /* 0xF39 */ char unk_F39[0x03];
+    /* 0xF3C */ s32 language; // the text pair of a QM entry each message is read from
 } MessageManager;
 
 // File select (gFileChoose, docs/file_select.md). Its quads are made once when the screen opens:
@@ -443,7 +462,47 @@ typedef struct SaveMenu {
 typedef struct GearMenu {
     /* 0x00 */ char unk_00[0x0C];
     /* 0x0C */ QuadBatch* quads; // from gGearMenuQuadPositions and gGearMenuQuadSizes
+    /* 0x10 */ void* icons; // a HudItemButtons of GEAR_MENU_CELLS - 1 icons
+    /* 0x14 */ char unk_14[0x04];
+    /* 0x18 */ s32 state; // gGearMenuState: 2 up, 3 and 4 an equip's flight, 10 closing
+    /* 0x1C */ s32 closeTimer; // 0 as B closes the screen
+    /* 0x20 */ s32 cursor; // the cursor's cell (GEAR_MENU_CELL_*), moved by the pad through a table of neighbours
+    /* 0x24 */ s32 shownCell; // the cell whose name the message box shows; a new cursor shows 0x700 + its item
+    /* 0x28 */ s32 pressedCell; // the cell the stylus went down on; -1 none
 } GearMenu;
+
+// The gear screen's cells, as GearMenu_CellOwned and the cursor number them; gGearMenuCellItems
+// holds each one's item. Swords, shields and tunics three each (GearMenu_Equip's categories 0 to 2),
+// the medallions, the stones, the ocarina, the Stone of Agony, the Gerudo's Card, the skulltula
+// token (owned with any), the bullet bag or quiver by age, the bomb bag, the strength upgrade, the
+// scale (each owned as its level's item) and the heart pieces (owned as their count).
+#define GEAR_MENU_CELL_SWORDS 0
+#define GEAR_MENU_CELL_SHIELDS 3
+#define GEAR_MENU_CELL_TUNICS 6
+#define GEAR_MENU_CELL_MEDALLIONS 9
+#define GEAR_MENU_CELL_STONES 15
+#define GEAR_MENU_CELL_OCARINA 18
+#define GEAR_MENU_CELL_AGONY 19
+#define GEAR_MENU_CELL_CARD 20
+#define GEAR_MENU_CELL_TOKEN 21
+#define GEAR_MENU_CELL_BAG 22
+#define GEAR_MENU_CELL_BOMB_BAG 23
+#define GEAR_MENU_CELL_STRENGTH 24
+#define GEAR_MENU_CELL_SCALE 25
+#define GEAR_MENU_CELL_HEART_PIECES 26
+#define GEAR_MENU_CELLS 27
+#define GEAR_MENU_EQUIP_KINDS 3
+
+// The pad as the menus read it (Pad_Pressed, Pad_Repeated): each word the second of its pair when
+// the first is 0.
+typedef struct MenuPad {
+    /* 0x00 */ char unk_00[0x08];
+    /* 0x08 */ u32 pressed;
+    /* 0x0C */ u32 pressedFirst;
+    /* 0x10 */ char unk_10[0x10];
+    /* 0x20 */ u32 repeated;
+    /* 0x24 */ u32 repeatedFirst;
+} MenuPad;
 
 // The map screen (gMapMenu): built once with the pause menus (PauseMenus_Init calls MapMenu_Init),
 // not again when it opens.

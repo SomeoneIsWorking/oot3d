@@ -14,6 +14,34 @@ its state: 0x4392A8 while up, 0x43AE94 while closing; 0x43AC88 opens it. The One
 same four words (`RETAIL_ITEMS`, `RETAIL_GEAR`, `RETAIL_MAP`, `RETAIL_SYSTEM`) to draw the touch
 screen on the top screen while one is not 0.
 
+## Between the screens
+The item, gear and map screens step to one another on L and R, each in its update (read through
+`Pad_Pressed`, 0x33B5EC, which reads `gMenuPad` +0xC, else +0x8; `Pad_Repeated`, 0x33B5D0, +0x24
+else +0x20): `ItemMenu_Update` (0x433A90) opens the gear screen on R (`GearMenu_Open`, 0x2F0444)
+and the map on L (`MapMenu_Open`, 0x2F8708); `GearMenu_Update` (0x424300) the item screen on L
+(`ItemMenu_Open`, 0x2F8A34) and the map on R; `MapMenu_Update` (0x42D0C0) the gear screen on L
+and the item screen on R. Clearing a button's bit in `gMenuPad`'s four words before an update
+keeps that screen from seeing it.
+
+## The gear screen
+`gGearMenu` (0x50446C): +0x10 a HudItemButtons of its icons, +0x18 its state (2 up; 3 and 4 an
+equip's icon flying to its button; 10 closing), +0x1C the close timer, +0x20 the cursor's cell,
++0x24 the cell whose name the message box shows (0x700 + its item, through 0x2E9A3C, whenever it
+differs from the cursor: 0x438964), +0x28 the cell the stylus went down on. `GearMenu_Draw`
+(0x424BFC) draws its model while the state is not 0, then, unless closing, its icons, its two
+cursors and its other layouts.
+
+Its 27 cells (`GEAR_MENU_CELL_*`): the swords, shields and tunics three each, the six medallions,
+the three stones, the ocarina, the Stone of Agony, the Gerudo's Card, the skulltula token, the
+bullet bag or quiver by age, the bomb bag, the strength upgrade, the scale and the heart pieces.
+`gGearMenuCellItems` (0x504E5C) is each one's item. `GearMenu_CellOwned(cell)` (0x2E9D78) says
+whether the save holds it: for the four upgrades it returns the level's item, for the ocarina
+the ocarina's, for the heart pieces their count. The pad moves the cursor through a table of
+each cell's eight neighbours (0x438720, the table at 0x504A74); A on cells 0 to 8 calls
+`GearMenu_Equip(kind, index)` (0x2E9B4C) when the cell is owned, which equips it when the age
+allows and it is not already worn, and starts the icon's flight. `gGearMenuEquipped`
+(0x55B518) is each kind's worn index, -1 none, written from the save's equipment each update.
+
 ## Their quads
 
 Each screen's quads get their corners when it opens, as file select's do (docs/file_select.md):
