@@ -36,7 +36,11 @@ Findings from z3d-mods (its right-stick free camera), checked on the USA build i
 Mode 0 (`CAM_MODE_NORMAL`) of a setting runs `Camera_Normal1` for settings 0x01-0x04, 0x07-0x11
 (the boss rooms), 0x2C, 0x2D, 0x34-0x37, 0x3A, 0x3B, 0x3D-0x3F, 0x41-0x43 and 0x47-0x4C. Setting
 0x05 runs function 24 (`Jump3`), 0x06 (the horse) `Camera_Normal3`, 0x1E (the crawlspace)
-function 20; 0x12-0x4D otherwise run fixed, pivoting, door, start or scripted functions. In a
+function 20, and 0x12 and 0x13 function 3, `Camera_Normal2` (0x23AC98), in modes 0 and 13 (the
+rest of their modes are a normal setting's); 0x14-0x4D otherwise run fixed, pivoting, door, start or
+scripted functions. The table read whole from RAM: z3d-mods `scratch/lanes/openissues/runs/camtable`.
+Kokiri Forest's camera data gives setting 0x12 on the boardwalk against a house's trunk: Link at
+(639.5, 46, 883.8) runs `Camera_Normal2` with `at` (639.5, 90, 883.8). In a
 normal setting, mode 1 (Z-targeting without a target, `CAM_MODE_Z_PARALLEL`) runs function 7,
 modes 2-4 (targets and talking) 12, 14 and 27, first person and the aimed items (6-11) 19 and 66,
 climbing 23, jumping and falling (13, 16) `Camera_Jump1`, hanging and pulling up onto a ledge (14)
@@ -98,7 +102,7 @@ memory itself.
 
 ## Checking it
 z3d-mods' free camera replaces both `bl Camera_Update` calls for the active camera and, while the
-selected function is `Camera_Normal1`, `Camera_Jump1` or `Camera_Unique1`, places the eye on its own orbit around
+selected function is `Camera_Normal1`, `Camera_Normal2`, `Camera_Jump1` or `Camera_Unique1`, places the eye on its own orbit around
 the game's `at` after the game's update. In Kokiri Forest the C-stick turns the view around Link
 and tilts it; L, first person and talking hand the view back on the same frame; the Market
 and a running cutscene do not react; in Dodongo's Cavern's entrance corridor the eye stays inside
