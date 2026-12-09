@@ -40,11 +40,14 @@ typedef struct {
     /* 0x03C */ Vec3f  lookAt;
     /* 0x048 */ Vec3f  up;
     /* 0x054 */ char   unk_54[0x150];
-    /* 0x1A4 */ Vec3f  unk_1A4;
-    /* 0x1B0 */ Vec3f  unk_1B0;
-    /* 0x1BC */ Vec3f  unk_1BC;
-    /* 0x1C8 */ Vec3f  unk_1C8;
-    /* 0x1D4 */ f32    unk_1D4;
+    // The view's distortion (hot rooms, under water; docs/camera.md "The view's distortion"): the
+    // camera's update sets the target, View_StepDistortion steps the current one toward it in
+    // the draw.
+    /* 0x1A4 */ Vec3f  distortionOrientation;
+    /* 0x1B0 */ Vec3f  distortionScale;
+    /* 0x1BC */ Vec3f  curDistortionOrientation;
+    /* 0x1C8 */ Vec3f  curDistortionScale;
+    /* 0x1D4 */ f32    distortionSpeed; // 0: none
     /* 0x1D8 */ s8     flags;
     /* 0x1D9 */ s8     updateCamera; // set: Gameplay_Draw updates the active camera again (first person, aimed items)
     /* 0x1DA */ char   unk_1DA[0x002];

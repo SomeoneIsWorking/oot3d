@@ -358,7 +358,7 @@ GLOBAL_ASM("asm/ShrinkWindow_SetCurrentVal.s")
 
 GLOBAL_ASM("asm/FUN_002cf684.s")
 
-GLOBAL_ASM("asm/FUN_002cf9e0.s")
+GLOBAL_ASM("asm/View_StepDistortion.s")
 
 GLOBAL_ASM("asm/Math_SinS.s")
 
