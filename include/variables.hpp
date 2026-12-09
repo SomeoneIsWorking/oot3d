@@ -5,6 +5,12 @@
 
 extern SaveContext gSaveContext; //0x00587958
 extern MotionState gMotionState; //0x0055B240
+// The soft sprite lists' sentinel records (EffectSs_Spawn, 0x342C10): those in use run from the
+// active head's next to the active tail, the free ones likewise.
+extern EffectSs gEffectSsActiveHead; //0x00598B10
+extern EffectSs gEffectSsFreeHead; //0x00598B98
+extern EffectSs gEffectSsActiveTail; //0x00598CA8
+extern EffectSs gEffectSsFreeTail; //0x00598D30
 
 extern f32 FLOAT_0054ac20;
 

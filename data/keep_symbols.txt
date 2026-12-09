@@ -10928,7 +10928,7 @@
 --keep=FUN_004796f8
 --keep=FUN_0047974c
 --keep=FUN_00479cd8
---keep=FUN_00479e70
+--keep=EffectSs_DrawAll
 --keep=FUN_0047a2e8
 --keep=FUN_0047a5cc
 --keep=FUN_0047a8fc

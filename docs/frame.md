@@ -208,6 +208,29 @@ the functions it calls.
   `timer`; `base` stayed put while Link stood still. The draw steps `alpha` itself (up or down by
   10, 20 or 100 a tick by `state` and `timer`) and pushes each fairy into a billboard batch
   (0x371F1C, then 0x332A14 into the batch's arrays at +0x1E4), which its draw (0x3FC2F8) empties.
+- Soft sprites (`EffectSs`, include/z3D.hpp), the N64 game's: 0x88-byte records with the N64
+  types (`EffectSsType`, 0x25 none). `EffectSs_Spawn` (0x342C10) takes a record off the free list
+  (`gEffectSsFreeHead` +0x80 up to `gEffectSsFreeTail`), or the lowest priority one in use, links
+  it after `gEffectSsActiveHead` and calls its type's init. Those in use run from
+  `gEffectSsActiveHead.next` to `gEffectSsActiveTail`. Each tick `life` counts down and the
+  type's update runs, which works out the
+  regs its draw reads: a ripple's (`EFFECT_SS_G_RIPPLE`, update 0x385DFC) radius eased from its
+  start to its end by life and its alpha from life over lifespan, after a delay (regs[5]); a
+  bubble (`EFFECT_SS_BUBBLE`, update 0x2AF890) sets `pos` x and z at random round `vec` each tick
+  and rises until it meets the water's surface, where it spawns a ripple. `EffectSs_DrawAll`
+  (0x479E70, from the play draw) binds the light list, then draws each record in use. In the Water Temple (entrance 0x10) the ripples and bubbles round Link
+  are these, types 9 and 7.
+
+## Lights
+
+- The play state's light list (`PlayState.lightCtx.listHead`) is a chain of `LightNode`s from a
+  pool of 32 (`LightContext_InsertLight`, 0x34FAA8, puts the new one first), each pointing at a
+  `LightInfo` an actor owns. `Actor_Draw` and `EffectSs_DrawAll` bind the list for their models.
+- The Fire Temple lobby's three torch flames over the stairs (entrance 0x165) are `En_Light`s
+  (actor 0x0008, at (105, 260, -145), (0, 280, -140), (-105, 260, -145)). Each owns a `LightInfo`
+  at +0x1B4 and `EnLight_Update` (0x211C30) sets its colour and radius again each tick from
+  `Rand_ZeroOne` (`Lights_PointSetColorAndRadius`), so the flames' glow and the light on the
+  stairs flicker at the tick rate.
 
 ## The target arrow
 

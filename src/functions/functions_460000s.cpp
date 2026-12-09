@@ -416,7 +416,7 @@ GLOBAL_ASM("asm/FUN_0047974c.s")
 
 GLOBAL_ASM("asm/FUN_00479cd8.s")
 
-GLOBAL_ASM("asm/FUN_00479e70.s")
+GLOBAL_ASM("asm/EffectSs_DrawAll.s")
 
 GLOBAL_ASM("asm/FUN_0047a2e8.s")
 
