@@ -68,3 +68,19 @@ top screen (lane 4, at +0xBB8), the same black at the same alpha. The One Screen
 select over the game's own top screen, which still shows through at x 108 to 240 of the top
 screen's 400 under z3d-mods' widening; there both fills land and the page is darker in a column
 (pagefade: the top fill skipped, the column goes).
+
+## The hand-over to play
+
+`FUN_0045D018` is file select's main (the state's function pointer, set by its init 0x450B40): it
+draws the sky and queues both fades with the alpha at `gFileChoose` +0x44 (read by 0x4814DC). The
+touch screen's update, `FUN_0042F984` (from 0x41E9B0), steps the screen's state at `active`: in
+states 10 and 11 (a file started, or left) a counter at +0x28 counts ticks and sets the alpha to
+0.035 a tick, held at exactly 1.0; once the counter passes 30 it writes `active` 0 (0x431040) and
+calls `FUN_0044735C`, which sets `SaveContext.gameMode` 0 and play as the next state. A write
+watch on the fade queue's count (0x5C0BB0), `gameMode`, `active` and the renderer's command word
+(0x5BE5DC) orders each tick (z3d-mods flashmenu fs-watch2, fs-watch3): the main's queued fade,
+then the touch update, then the top pass's target (0x400), then the touch screen's (0x401), where
+The One Screen's `FileSelect_Active` decides whether file select is drawn over the top screen.
+So on the hand-over tick the fades were queued while file select was up, and The One Screen
+already sees it gone: it shows the top screen's own pass alone, the sky under the top fill. By
+then the alpha has been 1.0 for two ticks.
