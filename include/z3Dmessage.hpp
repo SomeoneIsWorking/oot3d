@@ -66,6 +66,12 @@ typedef struct {
 #define GLYPH_TEXTURE_CACHE 2  // each character copied in as text first uses it (what the game uses)
 #define GLYPH_TEXTURE_COLUMNS 16
 #define GLYPH_TEXTURE_CHARS 256
+// TextRenderer_AddGlyph's static branch: its call of QbfFont_GetDefaultChar for the cell of a
+// character past GLYPH_TEXTURE_CHARS (the cell is the default character's), from its start.
+#define TEXT_RENDERER_ADD_GLYPH_STATIC_CELL_CALL 0x160
+// TextRenderer_FillStaticGlyphTexture's call of QbfFont_FindGlyph for each cell's character (the
+// cell's number), from its start.
+#define TEXT_RENDERER_FILL_STATIC_FIND_GLYPH_CALL 0x80
 
 // Lays text out as quads over one glyph texture (docs/message.md, "Drawing glyphs").
 typedef struct {
