@@ -319,6 +319,11 @@ typedef struct TopHud {
 #define B_BUTTON_FISHING 3 // ITEM_FISHING_POLE, no count
 #define B_BUTTON_HORSEBACK_ARCHERY 4 // the bow with InterfaceContext.hbaAmmo
 #define B_BUTTON_MOUNTED 5 // the bow with the save's arrows; nothing without a bow
+// TopHud.quads' B button ring and the offset TopHud_UpdateButtons gives it with no B button, off
+// the screen (QuadBatch_SetOffsets).
+#define TOP_HUD_QUAD_B_RING 7
+#define TOP_HUD_B_RING_HIDDEN_X 420.0f
+#define TOP_HUD_B_RING_HIDDEN_Y 240.0f
 
 // An arena block's header, the block's data after it (docs/notes/arena.md); gSystemArena's first
 // word is its first block.

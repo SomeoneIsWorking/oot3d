@@ -21604,9 +21604,9 @@ text 0x00100000
 	{
 		* (i.HudItemButtons_Init)
 	}
-	FUN_002f9430 0x002f9430
+	QuadBatch_SetOffsets 0x002f9430
 	{
-		* (i.FUN_002f9430)
+		* (i.QuadBatch_SetOffsets)
 	}
 	TouchPoint_Get 0x002f9484
 	{
