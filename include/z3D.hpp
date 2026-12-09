@@ -786,6 +786,101 @@ typedef struct {
 } MessageContext;
 
 // Play State (ram start: 0871E840)
+// A light's settings (the N64 game's LightInfo with a point light's params; positions are floats
+// here). Lights_PointNoGlowSetInfo (0x3591E4) sets them all, Lights_PointSetColorAndRadius
+// (0x36E140) the colour, radius and glow (docs/frame.md "Lights").
+typedef struct {
+    /* 0x00 */ u8 type; // 0 a point light without glow
+    /* 0x04 */ Vec3f pos;
+    /* 0x10 */ u8 color[3];
+    /* 0x14 */ s16 radius;
+    /* 0x16 */ u8 drawGlow;
+} LightInfo; // size = 0x18
+
+// A node of the play state's light list, from a pool of 32 (LightContext_InsertLight, 0x34FAA8).
+typedef struct LightNode {
+    /* 0x00 */ LightInfo* info;
+    /* 0x04 */ struct LightNode* prev;
+    /* 0x08 */ struct LightNode* next;
+} LightNode; // size = 0xC
+
+typedef struct {
+    /* 0x00 */ LightNode* listHead; // the newest light first (LightContext_InsertLight)
+} LightContext;
+
+// A soft sprite effect (the N64 game's EffectSs): dust, bubbles, ripples and the like, kept in a
+// list of those in use between sentinel records (gEffectSsActiveHead, gEffectSsActiveTail) and a
+// free list (docs/frame.md "Effects"). Its update moves pos by velocity and accel and works out
+// its regs for its draw; life counts down a tick.
+typedef struct EffectSs {
+    /* 0x00 */ Vec3f pos;
+    /* 0x0C */ Vec3f velocity;
+    /* 0x18 */ Vec3f accel;
+    /* 0x24 */ void* update;
+    /* 0x28 */ void* draw;
+    /* 0x2C */ Vec3f vec; // the spawn point a bubble jitters round
+    /* 0x38 */ char unk_38[0xC];
+    /* 0x44 */ s16 regs[13]; // as each type's N64 rXxx names
+    /* 0x5E */ u16 flags;
+    /* 0x60 */ s16 life; // -1: free
+    /* 0x62 */ u8 priority;
+    /* 0x63 */ u8 type; // EffectSsType
+    /* 0x64 */ void* model;
+    /* 0x68 */ void* models;
+    /* 0x6C */ char unk_6C[0x10];
+    /* 0x7C */ struct EffectSs* prev;
+    /* 0x80 */ struct EffectSs* next;
+    /* 0x84 */ s32 index;
+} EffectSs; // size = 0x88
+
+// The soft sprite types, as the N64 game's.
+typedef enum {
+    /* 0x00 */ EFFECT_SS_DUST,
+    /* 0x01 */ EFFECT_SS_KIRAKIRA,
+    /* 0x02 */ EFFECT_SS_BOMB,
+    /* 0x03 */ EFFECT_SS_BOMB2,
+    /* 0x04 */ EFFECT_SS_BLAST,
+    /* 0x05 */ EFFECT_SS_G_SPK,
+    /* 0x06 */ EFFECT_SS_D_FIRE,
+    /* 0x07 */ EFFECT_SS_BUBBLE,
+    /* 0x08 */ EFFECT_SS_UNSET,
+    /* 0x09 */ EFFECT_SS_G_RIPPLE,
+    /* 0x0A */ EFFECT_SS_G_SPLASH,
+    /* 0x0B */ EFFECT_SS_G_MAGMA,
+    /* 0x0C */ EFFECT_SS_G_FIRE,
+    /* 0x0D */ EFFECT_SS_LIGHTNING,
+    /* 0x0E */ EFFECT_SS_DT_BUBBLE,
+    /* 0x0F */ EFFECT_SS_HAHEN,
+    /* 0x10 */ EFFECT_SS_STICK,
+    /* 0x11 */ EFFECT_SS_SIBUKI,
+    /* 0x12 */ EFFECT_SS_SIBUKI2,
+    /* 0x13 */ EFFECT_SS_G_MAGMA2,
+    /* 0x14 */ EFFECT_SS_STONE1,
+    /* 0x15 */ EFFECT_SS_HITMARK,
+    /* 0x16 */ EFFECT_SS_FHG_FLASH,
+    /* 0x17 */ EFFECT_SS_K_FIRE,
+    /* 0x18 */ EFFECT_SS_SOLDER_SRCH_BALL,
+    /* 0x19 */ EFFECT_SS_KAKERA,
+    /* 0x1A */ EFFECT_SS_ICE_PIECE,
+    /* 0x1B */ EFFECT_SS_EN_ICE,
+    /* 0x1C */ EFFECT_SS_FIRE_TAIL,
+    /* 0x1D */ EFFECT_SS_EN_FIRE,
+    /* 0x1E */ EFFECT_SS_EXTRA,
+    /* 0x1F */ EFFECT_SS_FCIRCLE,
+    /* 0x20 */ EFFECT_SS_DEAD_DB,
+    /* 0x21 */ EFFECT_SS_DEAD_DD,
+    /* 0x22 */ EFFECT_SS_DEAD_DS,
+    /* 0x23 */ EFFECT_SS_DEAD_SOUND,
+    /* 0x24 */ EFFECT_SS_ICE_SMOKE,
+    /* 0x25 */ EFFECT_SS_TYPE_MAX
+} EffectSsType;
+
+// The regs a type's update works out for its draw, in bytes into EffectSs.regs.
+#define EFFECT_SS_DUST_ALPHA (3 * 2) // rPrimColorA
+#define EFFECT_SS_DUST_SCALE (9 * 2) // rScale, grown by rScaleStep a tick
+#define EFFECT_SS_G_RIPPLE_RADIUS (1 * 2) // eased from its start to its end over its life (0x385DFC)
+#define EFFECT_SS_G_RIPPLE_ALPHA (4 * 2) // life over lifespan
+
 typedef struct PlayState {
     /* 0x0000 */ GameState state;
     /* 0x0104 */ s16 sceneNum;
@@ -800,7 +895,7 @@ typedef struct PlayState {
     /* 0x0A54 */ Camera*               cameraPtrs[4];
     /* 0x0A64 */ s16                   activeCamera;
     /* 0x0A66 */ char                  unk_A66[0x000A];
-    /* 0x0A70 */ void*                 lightCtx; // LightContext: its light list's head first (Actor_Draw)
+    /* 0x0A70 */ LightContext          lightCtx; // its light list's head first (Actor_Draw)
     /* 0x0A74 */ char                  unk_A74[0x001C];
     /* 0x0A90 */ FrameAdvanceContext   frameAdvCtx;
     /* 0x0A98 */ CollisionContext      colCtx;

@@ -5,6 +5,12 @@
 
 extern SaveContext gSaveContext; //0x00587958
 extern MotionState gMotionState; //0x0055B240
+// The soft sprite lists' sentinel records (EffectSs_Spawn, 0x342C10): those in use run from the
+// active head's next to the active tail, the free ones likewise.
+extern EffectSs gEffectSsActiveHead; //0x00598B10
+extern EffectSs gEffectSsFreeHead; //0x00598B98
+extern EffectSs gEffectSsActiveTail; //0x00598CA8
+extern EffectSs gEffectSsFreeTail; //0x00598D30
 
 extern f32 FLOAT_0054ac20;
 
@@ -44,7 +50,7 @@ extern s32 gItemMenuState; //0x0050672c
 extern s32 gItemMenuCursorNode; //0x00506760
 extern s32 gGearMenuState; //0x00504484
 extern s32 gMapMenuState; //0x00506ce8
-// The save screen ("[quote removed]"): its state word, the same way.
+// The save screen ("Save your progress?"): its state word, the same way.
 extern s32 gSaveMenuState; //0x0050a530
 // The pause screens' quad places, read when a screen opens: quad i is at quadPositions[i], two
 // floats in the touch screen's pixels from the top left (docs/pause.md).

@@ -44284,9 +44284,9 @@ text 0x00100000
 	{
 		* (i.FUN_00479cd8)
 	}
-	FUN_00479e70 0x00479e70
+	EffectSs_DrawAll 0x00479e70
 	{
-		* (i.FUN_00479e70)
+		* (i.EffectSs_DrawAll)
 	}
 	FUN_0047a2e8 0x0047a2e8
 	{
