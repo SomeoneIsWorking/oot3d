@@ -32,6 +32,22 @@ Findings from z3d-mods (its right-stick free camera), checked on the USA build i
   `pos` becomes the hit point plus the polygon's normal, `poly` and `bgId` name the polygon and
   the result is `bgId + 1`. Otherwise `pos` moves one unit back toward `from` and the result is 0.
 
+## The view's distortion
+- The N64 game's view distortion (hot rooms, under water) keeps its fields in `View` +0x1A4 to
+  +0x1D7: `distortionOrientation` and `distortionScale` (the target), `curDistortionOrientation`
+  and `curDistortionScale`, and `distortionSpeed` (0: none). The camera's update writes the target
+  and the speed each tick (the writes at 0x2D9204 and 0x2D9228 in `Camera_Update`).
+- `View_StepDistortion(view, projection)` (0x2CF9E0) does nothing at speed 0; at speed 1 it copies
+  the target to the current one and sets the speed to 0; otherwise it moves the current one
+  `speed` of the way to the target. It then rotates the projection by fixed unit turns about X,
+  Y and Z, scales it by `curDistortionScale`, and turns it back. The draw's `View_Apply` path
+  (0x478DEC) calls it on each of the view's three projections (+0x54, +0x94, +0xD4), so the
+  current distortion moves three steps a draw: it is stepped in the draw.
+- Dodongo's Cavern's first room (entrance 0x4, z3d-mods state `dd`): speed 0.4, orientation 0,
+  the target scale's x and y between about 0.994 and 1.006 from tick to tick, so the whole picture
+  shimmers by a few pixels at the screen's edges; the current scale lags it (a target 1.0025 after
+  0.9951 drawn: 1.0009, 1.0046 ...). Seen by peeks a tick apart and a write watch on the view.
+
 ## Which settings follow Link
 Mode 0 (`CAM_MODE_NORMAL`) of a setting runs `Camera_Normal1` for settings 0x01-0x04, 0x07-0x11
 (the boss rooms), 0x2C, 0x2D, 0x34-0x37, 0x3A, 0x3B, 0x3D-0x3F, 0x41-0x43 and 0x47-0x4C. Setting

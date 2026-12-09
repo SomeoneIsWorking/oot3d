@@ -19512,9 +19512,9 @@ text 0x00100000
 	{
 		* (i.FUN_002cf684)
 	}
-	FUN_002cf9e0 0x002cf9e0
+	View_StepDistortion 0x002cf9e0
 	{
-		* (i.FUN_002cf9e0)
+		* (i.View_StepDistortion)
 	}
 	Math_SinS 0x002cfca0
 	{

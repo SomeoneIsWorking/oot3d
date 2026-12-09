@@ -4806,7 +4806,7 @@
 --keep=FUN_002cf63c
 --keep=ShrinkWindow_SetCurrentVal
 --keep=FUN_002cf684
---keep=FUN_002cf9e0
+--keep=View_StepDistortion
 --keep=Math_SinS
 --keep=FUN_002cfca8
 --keep=FUN_002cfce0
