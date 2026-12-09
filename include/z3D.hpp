@@ -983,10 +983,9 @@ extern PlayState* gPlayState; //0x0050AF34
 // player, the model's +0xC), from its start (docs/frame.md "Material animations").
 #define MODEL_UPDATE_MATERIAL_CALL 0x4C
 
-// Target_Draw's turn of the arrow (docs/frame.md "The target arrow"), from its start: the angle
-// moved to s0, then made a float.
-#define TARGET_DRAW_ARROW_TURN_MOVE 0xA58
-#define TARGET_DRAW_ARROW_TURN_CONVERT 0xA64
+// Target_Draw's turn of the arrow (docs/frame.md "The target arrow"), from its start: its call of
+// Matrix_RotateY with the angle in radians.
+#define TARGET_DRAW_ARROW_TURN_CALL 0xA6C
 // The arrow's turn each tick, in binary angles.
 #define TARGET_ARROW_TURN_STEP 3000
 
