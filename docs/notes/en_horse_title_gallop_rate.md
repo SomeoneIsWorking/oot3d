@@ -45,8 +45,8 @@ either engine's absolute multiplier at all when phase-locked — it samples
 `csab_frame = (n64CurFrame / n64AnimLength) * csab_duration`, a **fraction-of-cycle** mapping that
 is multiplier-and-frame-count-agnostic by construction. So even though the SoH3D port drives the
 N64-side SkelAnime with the N64/gameplay 0.3 constant (not the 3DS's native 0.45), the resulting
-OoT3D-CSAB playback tempo already matches the real 3DS title demo exactly. **The "gait looks off"
-report is NOT explained by an animation-rate/tempo mismatch** — this hypothesis was tested with
+OoT3D-CSAB playback tempo already matches the real 3DS title demo exactly. **The report that the
+gait looks off is NOT explained by an animation-rate/tempo mismatch** — this hypothesis was tested with
 real numbers from both binaries and ruled out, not assumed.
 
 ## What WAS an approximation (fixed, but not a tempo fix)

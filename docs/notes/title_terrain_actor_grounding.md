@@ -57,7 +57,7 @@ is enabled.
   the mounted-rider case — Link's world position during the ride is a literal copy
   (`this->actor.world.pos = rideActor->actor.world.pos + rideActor->riderPos`) with no
   raycast/grounding step, and traces a *separate* SoH3D-only bug (an over-applied
-  `Zelda3D_PosedGroundOffset` heuristic) to a "floats above Epona" symptom — i.e. SoH3D already has
+  `Zelda3D_PosedGroundOffset` heuristic) to Link floating above Epona — i.e. SoH3D already has
   precedent for a grounding heuristic causing a bug rather than fixing one. No `En_Wood02` update
   function or any floor-raycast routine has been located/decompiled in the ROM for the title-cs
   static props.
