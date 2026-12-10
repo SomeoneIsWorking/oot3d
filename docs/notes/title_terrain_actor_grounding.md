@@ -1,7 +1,7 @@
 # Title-cs actor grounding (tree/dust vs. hill occlusion) — HONEST STATUS: engineering approximation, not decomp-confirmed
 
-Quality-bar backfill for SoH3D commit `36525326` ("[quote removed]"
-), which extended `Zelda3D_TerrainWarpEnabled()`
+Quality-bar backfill for SoH3D commit `36525326` ("title: ground scripted title-cs actors onto
+OoT3D terrain (fixes tree/hill occlusion)"), which extended `Zelda3D_TerrainWarpEnabled()`
 (`Shipwright/soh/src/zelda3d/zelda3d.c`) to unconditionally ground title-cs actors (rider/horse and
 static props like `En_Wood02` trees) onto the OoT3D render mesh via a per-actor render Y-offset,
 independent of the global OoT3D-collision toggle. Per the project rule that behavioral divergences
@@ -57,7 +57,7 @@ is enabled.
   the mounted-rider case — Link's world position during the ride is a literal copy
   (`this->actor.world.pos = rideActor->actor.world.pos + rideActor->riderPos`) with no
   raycast/grounding step, and traces a *separate* SoH3D-only bug (an over-applied
-  `Zelda3D_PosedGroundOffset` heuristic) to a "[quote removed]" symptom — i.e. SoH3D already has
+  `Zelda3D_PosedGroundOffset` heuristic) to Link floating above Epona — i.e. SoH3D already has
   precedent for a grounding heuristic causing a bug rather than fixing one. No `En_Wood02` update
   function or any floor-raycast routine has been located/decompiled in the ROM for the title-cs
   static props.

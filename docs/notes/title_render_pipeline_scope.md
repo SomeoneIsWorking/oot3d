@@ -18,7 +18,7 @@
   env-driven sun/moon path (dayTime=0x0000 → alpha 255, world
   position `eye - sunPos`).
 
-**Unsolved** — the "[quote removed]" the user reported:
+**Unsolved** — the lack of parity the user reported:
 
 ## Gap 1: moon halo / aura
 
