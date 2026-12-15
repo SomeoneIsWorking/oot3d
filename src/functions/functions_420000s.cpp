@@ -134,7 +134,7 @@ GLOBAL_ASM("asm/FUN_00424efc.s")
 
 GLOBAL_ASM("asm/FUN_00425140.s")
 
-GLOBAL_ASM("asm/FUN_00425298.s")
+GLOBAL_ASM("asm/SaveMenu_Draw.s")
 
 GLOBAL_ASM("asm/FUN_00425300.s")
 

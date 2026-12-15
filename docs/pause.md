@@ -10,7 +10,8 @@ Each screen has a state word: `MENU_SCREEN_CLOSED` (0), 1 while it opens, `MENU_
 3 while it closes. `gItemMenuState` (0x50672C), `gGearMenuState` (0x504484), `gMapMenuState`
 (0x506CE8, at +0x38 of the map screen's object at 0x506CB0) and `gSaveMenuState` (0x50A530, at
 +0x28 of the save screen's object at 0x50A508). The function at 0x425140 runs the save screen by
-its state: 0x4392A8 while up, 0x43AE94 while closing; 0x43AC88 opens it. The One Screen reads the
+its state: 0x4392A8 while up, 0x43AE94 while closing; 0x43AC88 opens it. `SaveMenu_Draw` (0x425298) draws it while its state is not 0, from the
+pause screens' draw list (0x41EE80, after `ItemMenu_Draw`, `GearMenu_Draw` and `MapMenu_Draw`). The One Screen reads the
 same four words (`RETAIL_ITEMS`, `RETAIL_GEAR`, `RETAIL_MAP`, `RETAIL_SYSTEM`) to draw the touch
 screen on the top screen while one is not 0.
 

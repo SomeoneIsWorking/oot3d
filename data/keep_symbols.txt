@@ -10166,7 +10166,7 @@
 --keep=FUN_00424cb4
 --keep=FUN_00424efc
 --keep=FUN_00425140
---keep=FUN_00425298
+--keep=SaveMenu_Draw
 --keep=FUN_00425300
 --keep=FUN_004258ec
 --keep=FUN_004258fc
