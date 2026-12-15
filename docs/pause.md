@@ -203,3 +203,12 @@ with the renderer's 2D camera that the touch screen's layers use too (docs/file_
 widening of that camera's projection must leave the top screen's matrices alone (pauseframe,
 z3d-mods 2026-12-08: the dim and name squeezed into x 94 to 258 and the scene's view narrowed when
 it did not).
+
+The One Screen's statics (891b60e, `code.bin` after its patch): `closing` (`frontend/owner.c`) at
+0x635A5C; `foregroundFrame` (`presentation.c`) at 0x64B828, which set to 1 draws the touch pass
+over the top screen's own pass, as for file select; the bridge's `physical` pad
+(`input/bridge.c`) at 0x64B650, its held, pressed and released words first. `Bridge_Update`
+(0x614D00) runs from `Gameplay_Update` before `Play_Update`; in the pause screens it clears START
+and SELECT from the play input and turns their press into B and `Frontend_RequestClose`.
+Read each tick, a screen's state word opening is 13 13 13 13 1 2 (13 while the top screen dims)
+and closing 14 14 14 14 0 (z3d-mods run st1).

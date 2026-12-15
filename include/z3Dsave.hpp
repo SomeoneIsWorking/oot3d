@@ -77,6 +77,31 @@ typedef struct {
 #define LINK_AGE_ADULT 0
 #define LINK_AGE_CHILD 1
 #define SAVE_UNUSED_6C_SIZE 0x12
+// After fw, the N64's unk_E8C: saved and summed with the file, zeroed by a new file (0x2E244C), no
+// instruction reads or writes it (docs/save.md "Unused bytes").
+#define SAVE_UNUSED_EA4_SIZE 0x10
+
+// The scenes (z3Dscene.hpp) Sram_OpenSave tells apart (docs/save.md "Loading a file"): the
+// dungeons, SCENE_YDAN to SCENE_GANONTIKA, go to a table of their entrances; a boss room,
+// SCENE_YDAN_BOSS to SCENE_HAKADAN_BS, to its dungeon's; SCENE_GANON_SONOGO,
+// SCENE_GANONTIKA_SONOGO, SCENE_GANON_BOSS, SCENE_GANON_FINAL and SCENE_GANON_DEMO to Ganon's
+// castle's; any other to Link's house (SCENE_LINK_HOME) for the child and the Temple of Time for
+// the adult. Gameplay_SetupRespawnPoint sets no point in SCENE_YOUSEI_IZUMI_TATE and
+// SCENE_KAKUSIANA, whose exits go back by the return point.
+
+// RespawnData.playerParams of the point Link's room changes set (Gameplay_SetupRespawnPoint's
+// callers with RESPAWN_MODE_DOWN): Player_Init stands him there.
+#define RESPAWN_PLAYER_PARAMS_DOWN 0x0DFF
+// SaveContext.respawnFlag: above 0, the next play starts Link at respawn[respawnFlag - 1] in its
+// room (Player_Init 0x191844, the room's load 0x44F36C). RESPAWN_FLAG_DOWN is a void out's and
+// costs a heart (Player_Init sets Player +0x249e, the N64's unk_A86, to -2; 0x132AD0 then takes
+// 0x10 health); RESPAWN_FLAG_RETURN, a grotto's exit, costs nothing and leaves the down point as
+// it is (Player_Init calls Gameplay_SetupRespawnPoint for any other flag).
+#define RESPAWN_FLAG_DOWN 1
+#define RESPAWN_FLAG_RETURN 2
+// FileSelect_LoadGame's return (pop {r4-r6, pc}), after it has cleared respawnFlag and the down
+// point's entrance.
+#define FILE_SELECT_LOAD_GAME_RETURN 0x114
 
 typedef struct {
     /* 0x0000 */ s32          entranceIndex;
@@ -115,7 +140,7 @@ typedef struct {
     /* 0x008C */ Inventory    inventory;
     /* 0x00EC */ SaveSceneFlags sceneFlags[124];
     /* 0x0E7C */ FaroresWindData fw;
-    /* 0x0EA4 */ char         unk_EA4[0x0010];
+    /* 0x0EA4 */ char         unused_EA4[SAVE_UNUSED_EA4_SIZE];
     /* 0x0EB4 */ u8           gsFlags[22]; //due to reordering, array is smaller
     /* 0x0ECA */ char         unk_ECA[0x0006]; //the extra two bytes move here
     /* 0x0ED0 */ u32          unk_ED0; //horseback archery highscore?
@@ -186,9 +211,9 @@ typedef struct {
 } SaveContext; // size = 0x15C4
 
 typedef enum {
-    /* 0x00 */ RESPAWN_MODE_DOWN,   /* Normal Void Outs */
-    /* 0x01 */ RESPAWN_MODE_RETURN, /* Grotto Returnpoints */
-    /* 0x02 */ RESPAWN_MODE_TOP     /* Farore's Wind */
+    /* 0x00 */ RESPAWN_MODE_DOWN,   // Normal Void Outs
+    /* 0x01 */ RESPAWN_MODE_RETURN, // Grotto Returnpoints
+    /* 0x02 */ RESPAWN_MODE_TOP     // Farore's Wind
 } RespawnMode;
 
 typedef enum {

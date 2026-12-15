@@ -731,10 +731,13 @@ typedef struct GameState {
     /* 0x0D4 */ TwoHeadArena tha;
     /* 0x0E4 */ GameAlloc alloc;
     /* 0x0F8 */ u32 frames;
-    /* 0x0FC */ char unk_FC[0x5];
+    /* 0x0FC */ char unk_FC[0x4];
+    /* 0x100 */ u8 type; // GAME_STATE_TYPE_PLAY in play (Sram_WriteSave tests it, docs/save.md)
     /* 0x101 */ u8 running;
     /* 0x102 */ char unk_102[0x2];
 } GameState; // size = 0x104
+
+#define GAME_STATE_TYPE_PLAY 3
 
 typedef struct {
     /* 0x000 */ GameState state;

@@ -10451,7 +10451,7 @@
 --keep=FUN_004499b0
 --keep=Sram_InitDebugSave
 --keep=FUN_00449dbc
---keep=FUN_00449dec
+--keep=FileSelect_LoadGame
 --keep=Opening_Null
 --keep=TryWriteFile
 --keep=TrySetFileSize

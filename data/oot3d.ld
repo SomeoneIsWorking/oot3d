@@ -42360,9 +42360,9 @@ text 0x00100000
 	{
 		* (i.FUN_00449dbc)
 	}
-	FUN_00449dec 0x00449dec
+	FileSelect_LoadGame 0x00449dec
 	{
-		* (i.FUN_00449dec)
+		* (i.FileSelect_LoadGame)
 	}
 	Opening_Null 0x00449f14
 	{

@@ -186,7 +186,7 @@ GLOBAL_ASM("asm/Sram_InitDebugSave.s")
 
 GLOBAL_ASM("asm/FUN_00449dbc.s")
 
-GLOBAL_ASM("asm/FUN_00449dec.s")
+GLOBAL_ASM("asm/FileSelect_LoadGame.s")
 
 GLOBAL_ASM("asm/Opening_Null.s")
 

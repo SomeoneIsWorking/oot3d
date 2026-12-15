@@ -22,6 +22,9 @@ struct LightMapper;
 #define PLAYER_STATE1_FIRST_PERSON 0x100000 // first person, aimed or not
 #define PLAYER_STATE1_IN_CUTSCENE 0x20000000 // N64's PLAYER_STATE1_29: held in a chest's opening or a door
 
+// Actor.bgCheckFlags: the N64's bit for standing on a floor (docs/save.md "Recording a resume point").
+#define BGCHECKFLAG_GROUND 0x1
+
 // Player.stateFlags2
 #define PLAYER_STATE2_MOVING_DYNAPOLY 0x10 // pushing or pulling a block that moves; the block clears it
 
