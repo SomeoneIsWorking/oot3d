@@ -42,6 +42,28 @@ Findings from z3d-mods (its Start cutscene skip), checked on the USA build in Az
   `CsCmdText.type` is `CS_TEXT_CHOICE` (1), with `altTextId1`/`altTextId2` shown after the answer
   (`include/z3Dcutscene.hpp`). The text command is inlined in `Cutscene_ProcessCommands` (0x2C79A4).
 
+## Where scripts come from
+- `FUN_00460a70(play, &play->csCtx)` (N64 `Cutscene_UpdateScripted`), called from `Play_Update`
+  (0x2E4078): while `SaveContext.cutsceneTrigger` (+0x15A2, 0x588EFA) is set and `csCtx.state` is
+  0 it writes `cutsceneIndex` (+0x08) 0xFFFD and sets the trigger to 1 (the store at 0x460AB4),
+  then runs the scripted handler `state` picks from its table (`CutsceneHandler_RunScript` at 2).
+- `FUN_0044EFEC(play)` (N64 `Cutscene_HandleEntranceTriggers`): 0x23 entries of 8 bytes {u16
+  entrance, u8 age, u8 eventChkInf flag, script}; for the entrance, age and an unset flag it sets
+  the flag, puts the script in `csCtx` (+0x04) and sets `cutsceneTrigger` 2 (the store at
+  0x44F084). Inside the Deku Tree (entrance 0x0000) runs its first-visit pan this way: 3 commands,
+  end frame 1905, misc stop at 247 (seen live: trigger 2, 1, 0 written at 0x44F084, 0x460AB4,
+  0x479E50).
+- `Bg_Treemouth` (src/game/actors/Bg_Treemouth): the Deku Tree's first speech is its object's
+  script 0 (`FUN_003f48c4`, which sets eventChkInf 0xC): 9 commands, end 4500, text 0x107D at
+  60-90 and 0x1015 (the speech, its boxes chained in the message) at 210-225, misc stop at
+  270-300. At `csCtx.state` 3 `FUN_0016e7f8` reads the choice index (0x369F3C): 0 starts script 2
+  (the mouth opening, stop at 150) and sets eventChkInf 5, otherwise script 3 tells it again.
+- Both are plain scripts in `CutsceneHandler_RunScript`, the skip's own case. Neither is
+  different for the skip: what kept Start from them was the app's pad (z3d-mods
+  `patch/oot3d/game.hpp` `kButtonsSkip`): `gHud.state` stays `HUD_STATE_GAMEPLAY` in every
+  cutscene (read live in the speech, the pan and the Kakariko intro), so the patch tells the app it
+  is in play and the pad's Start presses the item screen's button, the D-pad's Up.
+
 ## Play state
 - `GameState.buttonsPressed` (+0x18) holds the buttons pressed this frame; bit 3 is Start.
 - `PlayState.sceneLoadFlag` (+0x5C2D) is 20 when a scene transition is requested, -20 during the
