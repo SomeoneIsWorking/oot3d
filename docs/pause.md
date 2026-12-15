@@ -212,4 +212,5 @@ over the top screen's own pass, as for file select; the bridge's `physical` pad
 (0x614D00) runs from `Gameplay_Update` before `Play_Update`; in the pause screens it clears START
 and SELECT from the play input and turns their press into B and `Frontend_RequestClose`.
 Read each tick, a screen's state word opening is 13 13 13 13 1 2 (13 while the top screen dims)
-and closing 14 14 14 14 0 (z3d-mods run st1).
+and closing 14 14 14 14 0 (z3d-mods run st1); the gear and map screens' words read 10 while they
+close, 10 10 10 10 0 (runs gst, mst).
