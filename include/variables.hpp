@@ -35,6 +35,8 @@ extern u32 gGsFlagsShift[4];
 extern u8 gItemSlots[56];
 
 extern CameraSetting sCameraSettings[78]; //0x00516ff0
+// By Actor.targetMode (N64 sTargetRanges).
+extern TargetRangeParams sTargetRanges[10]; //0x0050ca34
 
 extern Hud gHud; //0x0050af34
 extern MenuPad gMenuPad; //0x0050af0c

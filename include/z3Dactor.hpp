@@ -198,6 +198,13 @@ typedef struct Actor {
    /* From here on, the structure and size varies for each actor */
 } Actor; // size = 0x1A4
 
+// How far an actor of a targetMode can be targeted from: Target_FindTargetableActorInCategory
+// (FUN_002CF684) takes an actor whose xyzDistToPlayerSq is below rangeSq (N64 TargetRangeParams).
+typedef struct TargetRangeParams {
+    /* 0x00 */ f32 rangeSq;
+    /* 0x04 */ f32 leashScale;
+} TargetRangeParams; // size = 0x8
+
 // ObjectKankyo's params that draw the floating fairies (ObjectKankyo_Draw's case 0, 0x159B2C).
 #define OBJECT_KANKYO_FAIRIES 0
 
@@ -265,7 +272,12 @@ typedef struct {
     /* 0x12B4 */ s8     mountSide;
     /* 0x12B8 */ Actor* rideActor;
     /* 0x12BC */ u8     csMode; // N64's csAction: an actor or a camera look holds the player while not 0 (Player_InBlockingCsMode)
-    /* 0x12BD */ char   unk_12BD[0x044B];
+    /* 0x12BD */ char   unk_12BD[0x043B];
+    // The actor Z-targeting holds (N64 focusActor): Player_UpdateCommon sets it on a press of L,
+    // to the arrow's actor, or to TargetContext.nextTargetActor when that is already held
+    // (docs/player.md "Z-targeting").
+    /* 0x16F8 */ Actor* focusActor;
+    /* 0x16FC */ char   unk_16FC[0x000C];
     /* 0x1708 */ void*  actionFunc; // Player_SetupAction; Player_Action_* run from it
     /* 0x170C */ char   unk_170C[0x0004];
     /* 0x1710 */ u32    stateFlags1;

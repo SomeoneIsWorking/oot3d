@@ -77,6 +77,19 @@ typedef struct {
     /* 0x04 */ Actor* head;  // pointer to first actor of this type
 } ActorListEntry; // size = 0x08
 
+// Z-targeting's state, kept by Target_Update (FUN_0047974C, N64 func_8002C7BC) once a tick
+// after the actors' updates (docs/player.md "Z-targeting").
+typedef struct TargetContext {
+    /* 0x00 */ char   unk_00[0x38];
+    /* 0x38 */ Actor* arrowPointedActor; // the actor the arrow and Navi are over
+    /* 0x3C */ Actor* targetedActor; // Player.focusActor once its lock is held
+    /* 0x40 */ char   unk_40[0x64];
+    /* 0xA4 */ Actor* forcedTargetActor; // taken for one tick over the others
+    /* 0xA8 */ Actor* bgmEnemy;
+    /* 0xAC */ Actor* nextTargetActor; // the nearest targetable actor but the held one: L's next
+    /* 0xB0 */ char   unk_B0[0x80];
+} TargetContext; // size = 0x130
+
 typedef struct {
     /* 0x0000 */ u8     unk_00;
     /* 0x0001 */ char   unk_01[0x01];
@@ -86,8 +99,7 @@ typedef struct {
     /* 0x0008 */ u8     total; // total number of actors loaded
     /* 0x0009 */ char   unk_09[0x03];
     /* 0x000C */ ActorListEntry actorLists[12];
-    // /* 0x006C */ TargetContext targetCtx;
-    /* 0x006C */ char   unk_6C[0x130];
+    /* 0x006C */ TargetContext targetCtx;
     struct {
         /* 0x019C */ u32    swch;
         /* 0x01A0 */ u32    tempSwch;

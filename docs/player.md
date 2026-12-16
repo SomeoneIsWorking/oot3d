@@ -50,3 +50,29 @@ once-played animation ends. How fast a climb goes is its `playSpeed`.
 - `Player_Action_HangFromLedge` (0x4C6D34) hangs from a ledge; up on the stick sets
   `Player_Action_ClimbOntoLedge` (0x4C87F0), which plays the pull-up once and ends in the walk.
   `Player_Action_Climb` and FUN_00250AD0 set it too.
+
+## Z-targeting
+
+Found by write watches on `TargetContext.targetedActor` (`PlayState` +0x2134) and
+`Player.focusActor` (+0x16F8) while L locked onto a Kokiri in Kokiri Forest, then the writers
+decompiled in Ghidra.
+
+- `Player_UpdateCommon` (0x250AD0, N64 `Player_UpdateCommon`, its Z-target step
+  `func_80836BEC` inlined) keeps `Player.pad` (+0x29C8, `&GameState.buttonsHeld`: held, then
+  pressed) and, on a press of L (`PAD_L` in the pressed word, +4), takes
+  `TargetContext.arrowPointedActor`. When that is the actor already held and
+  `TargetContext.nextTargetActor` is set, it takes that one instead: the game's switch to the next
+  target. A new actor goes to `Player.focusActor` with +0x1700 set to 0x12; the same one again lets
+  go in Switch mode. The write is at 0x250E34.
+- `Target_Update` (0x47974C, N64 `func_8002C7BC`) runs after the actors' updates in the actor
+  context's update (its call at 0x4618A8), with the player and `Player.focusActor` once +0x1700
+  reaches 8. Unless the held lock blocks it, it fills `nextTargetActor` from
+  `Target_FindTargetableActorInCategory` over every category, holds the lock in
+  `targetedActor`, and plays the lock sound when that changes.
+- `Target_FindTargetableActorInCategory` (0x2CF684, N64 `func_80032AF0`) takes an actor with an
+  update, `Actor.flags` bit 0 (targetable) and not the player or the held actor. Its
+  `xyzDistToPlayerSq` has to be below `sTargetRanges[targetMode].rangeSq` (0x50CA34, angle
+  weighted). Its `focus.pos`, projected by `FUN_00368CC0` (N64 `func_8002BE04`: play, the
+  position, the projected position and its 1 / w), has to be on screen, and the line to it from
+  the player's focus has to be clear (`FUN_003723C0`, N64 `BgCheck_CameraLineTest1`, or a hit
+  that `FUN_0035FE90`, N64 `SurfaceType_IsIgnoredByProjectiles`, lets through).
