@@ -830,4 +830,17 @@ typedef enum {
     /* 0x01DB */ ACTOR_ID_MAX // originally "ACTOR_DLF_MAX"
 } ActorID;
 
+// En_Ko (ACTOR_EN_KO), the Kokiri. In Kokiri Forest and the Lost Woods (SCENE_SPOT04,
+// SCENE_SPOT10) EnKo_Update (0x1B5F14) steps modelAlpha to 255 while the player is nearer than
+// appearDist (xzDistToPlayer; in a cutscene a quarter of the camera eye's distance), else to 0, and
+// draws nothing at 0; elsewhere both are 255. appearDist is 400 for every Kokiri in Kokiri Forest
+// (z3d-mods run kids7).
+typedef struct EnKo {
+    /* 0x000 */ Actor actor;
+    /* 0x1A4 */ char unk_1A4[0x118];
+    /* 0x2BC */ f32 appearDist;
+    /* 0x2C0 */ f32 unk_2C0;
+    /* 0x2C4 */ f32 modelAlpha;
+} EnKo;
+
 #endif
