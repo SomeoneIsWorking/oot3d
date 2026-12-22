@@ -20,3 +20,13 @@ runs oot-k3, oot-k4).
 - A room is one system arena block of three times its file's size: Kokiri Forest's room 0
   (0xA0C64 bytes in the ROM) takes 0x1E2550, z3d-mods' stepped Kakariko room (0x1664D0 bytes)
   0x432E70; the block starts with the file (`ZSI\x01`).
+- Main_Init (0x416608) takes 0x500000 bytes of the system arena for an expanded heap (CTR's
+  `EXPH`, its head at 0x800012C in every state read), the size an immediate at +0x198 and +0x1D0.
+  `gGfxAllocator`, `gResourceAllocator`, `gModelLightsAllocator` and the word at 0x55A1CC, which a
+  material's command buffer comes from (0x454760), are all this one: models, materials, lights and
+  textures' objects. The head's +0x24 is its free list and +0x2C its used one; a block is `u16`
+  kind, `u16`, `u32` size, previous, next.
+- Its free space in states of one session (File 1, a child, with z3d-mods): 1130 KB in scene 0x1B,
+  970 in 0x4A, 469 in 0x20, 242 in 0x5F (Hyrule Castle's grounds). The system arena's largest free
+  block was 3812 to 6041 KB in the same states. When it is full 0x454760 does not check the null it
+  gets and writes the command buffer from address 0.

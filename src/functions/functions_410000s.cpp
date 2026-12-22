@@ -581,7 +581,7 @@ GLOBAL_ASM("asm/InitializeMemoryBlock.s")
 
 GLOBAL_ASM("asm/InitializeAllocator.s")
 
-GLOBAL_ASM("asm/FUN_00416608.s")
+GLOBAL_ASM("asm/Main_Init.s")
 
 GLOBAL_ASM("asm/nninitSetupDefaultWithoutSettingExitHandler.s")
 

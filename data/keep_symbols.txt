@@ -9956,7 +9956,7 @@
 --keep=GetUsingMemorySize
 --keep=InitializeMemoryBlock
 --keep=InitializeAllocator
---keep=FUN_00416608
+--keep=Main_Init
 --keep=nninitSetupDefaultWithoutSettingExitHandler
 --keep=_get_lc_numeric
 --keep=_ZN2nn3svc16GetResourceLimitEPNS_6HandleES1_

@@ -40368,9 +40368,9 @@ text 0x00100000
 	{
 		* (i.InitializeAllocator)
 	}
-	FUN_00416608 0x00416608
+	Main_Init 0x00416608
 	{
-		* (i.FUN_00416608)
+		* (i.Main_Init)
 	}
 	nninitSetupDefaultWithoutSettingExitHandler 0x00416c50
 	{

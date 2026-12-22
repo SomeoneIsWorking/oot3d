@@ -347,6 +347,11 @@ typedef struct ArenaNode {
     /* 0x0C */ struct ArenaNode* prev;
 } ArenaNode; // size 0x10
 
+// Main_Init (0x416608) makes gGfxAllocator's heap, and names its size twice (docs/notes/arena.md).
+#define MODEL_HEAP_SIZE 0x500000
+#define MAIN_INIT_MODEL_HEAP_ALLOC 0x198 // mov r0, the size asked of the system arena
+#define MAIN_INIT_MODEL_HEAP_MAKE 0x1D0 // mov r2, the size the heap is made with
+
 // The minimap (gMinimap).
 typedef struct Minimap {
     /* 0x00 */ char unk_00[0x18];
