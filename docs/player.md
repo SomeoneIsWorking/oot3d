@@ -59,6 +59,18 @@ once-played animation ends. How fast a climb goes is its `playSpeed`.
   `Player_Action_ClimbOntoLedge` (0x4C87F0), which plays the pull-up once and ends in the walk.
   `Player_Action_Climb` and FUN_00250AD0 set it too.
 
+## Crawling
+
+- `Player_Action_Crawl` (0x12AB7C; N64 `Player_Action_8084C760`) runs in a crawlspace. It first plays
+  the way in, an animation played once that moves Link (`SkelAnime_Update` on `skelAnime`, `playSpeed`
+  1); from its end on, `xzSpeed` (+0x221C) is the stick's y times 0.03 each tick, 0 below 0.5, so
+  1.86 at a full stick. Seen live in Kokiri Forest's crawlspace. It does not write `xzSpeed` while
+  the animation plays or `stateFlags1` has bit 0 (loading).
+- At a wall behind or ahead of the crawl it sets `Player_Action_CrawlExit` (0x1A13A8; N64
+  `Player_Action_8084C81C`), both ways out: forwards with its own animation, backwards with the
+  way in's played at `playSpeed` -1. As it ends Link stands, and `stateFlags2`'s 0x40000 is cleared.
+- Both actions set `stateFlags2`'s 0x40 each tick.
+
 ## Z-targeting
 
 Found by write watches on `TargetContext.targetedActor` (`PlayState` +0x2134) and

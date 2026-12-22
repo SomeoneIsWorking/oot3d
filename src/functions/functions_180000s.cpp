@@ -509,7 +509,7 @@ GLOBAL_ASM("asm/FUN_001a10a8.s")
 GLOBAL_ASM("asm/FUN_001a11e4.s")
 
 
-GLOBAL_ASM("asm/FUN_001a13a8.s")
+GLOBAL_ASM("asm/Player_Action_CrawlExit.s")
 
 GLOBAL_ASM("asm/FUN_001a1438.s")
 

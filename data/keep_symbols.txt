@@ -433,7 +433,7 @@
 --keep=EnGe1_GetReaction_ValleyFloor
 --keep=FUN_0012aacc
 --keep=FUN_0012aad0
---keep=FUN_0012ab7c
+--keep=Player_Action_Crawl
 --keep=FUN_0012adb4
 --keep=EnIceHono_DropFlame
 --keep=ObjSwitch_FloorUp
@@ -1543,7 +1543,7 @@
 --keep=FUN_001a10a8
 --keep=FUN_001a11e4
 --keep=EnBlkobj_SpawnDarkLink
---keep=FUN_001a13a8
+--keep=Player_Action_CrawlExit
 --keep=FUN_001a1438
 --keep=EnBox_AppearInit
 --keep=FUN_001a167c

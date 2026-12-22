@@ -185,7 +185,7 @@ GLOBAL_ASM("asm/FUN_0012aacc.s")
 
 GLOBAL_ASM("asm/FUN_0012aad0.s")
 
-GLOBAL_ASM("asm/FUN_0012ab7c.s")
+GLOBAL_ASM("asm/Player_Action_Crawl.s")
 
 GLOBAL_ASM("asm/FUN_0012adb4.s")
 

@@ -1748,9 +1748,9 @@ text 0x00100000
 	{
 		* (i.FUN_0012aad0)
 	}
-	FUN_0012ab7c 0x0012ab7c
+	Player_Action_Crawl 0x0012ab7c
 	{
-		* (i.FUN_0012ab7c)
+		* (i.Player_Action_Crawl)
 	}
 	FUN_0012adb4 0x0012adb4
 	{
@@ -6252,9 +6252,9 @@ text 0x00100000
 	{
 		* (i.EnBlkobj_SpawnDarkLink)
 	}
-	FUN_001a13a8 0x001a13a8
+	Player_Action_CrawlExit 0x001a13a8
 	{
-		* (i.FUN_001a13a8)
+		* (i.Player_Action_CrawlExit)
 	}
 	FUN_001a1438 0x001a1438
 	{
