@@ -5072,9 +5072,9 @@ text 0x00100000
 	{
 		* (i.FUN_00184ec8)
 	}
-	FUN_00184ff8 0x00184ff8
+	BgSpot15Rrbox_Idle 0x00184ff8
 	{
-		* (i.FUN_00184ff8)
+		* (i.BgSpot15Rrbox_Idle)
 	}
 	EnIceHono_CapturableFlame 0x001851b8
 	{
@@ -24332,9 +24332,9 @@ text 0x00100000
 	{
 		* (i.FUN_00315edc)
 	}
-	FUN_00315fd8 0x00315fd8
+	BgSpot15Rrbox_SetupIdle 0x00315fd8
 	{
-		* (i.FUN_00315fd8)
+		* (i.BgSpot15Rrbox_SetupIdle)
 	}
 	ObjOshihiki_SetupOnActor 0x00316000
 	{
@@ -33624,9 +33624,9 @@ text 0x00100000
 	{
 		* (i.ObjOshihiki_Push)
 	}
-	FUN_003bd528 0x003bd528
+	BgSpot15Rrbox_Push 0x003bd528
 	{
-		* (i.FUN_003bd528)
+		* (i.BgSpot15Rrbox_Push)
 	}
 	EnFish_Unique_SwimIdle 0x003bd8c4
 	{

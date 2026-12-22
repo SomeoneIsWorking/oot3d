@@ -228,7 +228,7 @@ GLOBAL_ASM("asm/FUN_00315d44.s")
 
 GLOBAL_ASM("asm/FUN_00315edc.s")
 
-GLOBAL_ASM("asm/FUN_00315fd8.s")
+GLOBAL_ASM("asm/BgSpot15Rrbox_SetupIdle.s")
 
 GLOBAL_ASM("asm/ObjOshihiki_SetupOnActor.s")
 

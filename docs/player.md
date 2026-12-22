@@ -34,6 +34,14 @@ here as there at 20, so a push or a climb takes the same number of frames and is
 One push: speeds 0.5, 1, 1.5, then 2 to 20 units, 12 frames; then 15 frames before the next.
 The constants are `PUSHBLOCK_PUSH_*` in `z_obj_oshihiki.hpp`.
 
+`Bg_Spot15_Rrbox` (actor 0x107) is Hyrule Castle's milk crates by the moat, an actor of its own with
+the same push. Its update (0x2AD484) counts `timer` (+0x1C0) down, takes the sine and cosine of the
+yaw and runs `actionFunc` (+0x1BC): `BgSpot15Rrbox_Idle` (0x184FF8) waits for a push,
+`BgSpot15Rrbox_Push` (0x3BD528) is `ObjOshihiki_Push`'s step (speed += 0.5, held to 2, to 20 units),
+one corner check at a time, and `BgSpot15Rrbox_SetupIdle` (0x315FD8) ends it with `timer` 15; over
+an edge the action becomes the fall (0x3BC294). Read in the code, and the two crates in a savestate
+of the castle: idle, `timer` 13 and `direction` 2 just after a push.
+
 ## Climbing
 
 Every climb is an animation that moves Link, run by `SkelAnime_Update` (0x36B4EC, `skelAnime`,

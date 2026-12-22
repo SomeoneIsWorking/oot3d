@@ -1253,7 +1253,7 @@
 --keep=FUN_00184a70
 --keep=ObjOshihiki_OnActor
 --keep=FUN_00184ec8
---keep=FUN_00184ff8
+--keep=BgSpot15Rrbox_Idle
 --keep=EnIceHono_CapturableFlame
 --keep=FUN_00185384
 --keep=FUN_001853ac
@@ -6003,7 +6003,7 @@
 --keep=FUN_00315d44
 --keep=FUN_00315d54
 --keep=FUN_00315edc
---keep=FUN_00315fd8
+--keep=BgSpot15Rrbox_SetupIdle
 --keep=ObjOshihiki_SetupOnActor
 --keep=FUN_00316040
 --keep=ObjKibako_WaterBreak
@@ -8278,7 +8278,7 @@
 --keep=FUN_003bd188
 --keep=FUN_003bd1ec
 --keep=ObjOshihiki_Push
---keep=FUN_003bd528
+--keep=BgSpot15Rrbox_Push
 --keep=EnFish_Unique_SwimIdle
 --keep=EnIshi_Wait
 --keep=FUN_003bde20

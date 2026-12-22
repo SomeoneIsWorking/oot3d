@@ -144,7 +144,7 @@ GLOBAL_ASM("asm/FUN_00184a70.s")
 
 GLOBAL_ASM("asm/FUN_00184ec8.s")
 
-GLOBAL_ASM("asm/FUN_00184ff8.s")
+GLOBAL_ASM("asm/BgSpot15Rrbox_Idle.s")
 
 
 GLOBAL_ASM("asm/FUN_00185384.s")

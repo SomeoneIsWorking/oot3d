@@ -190,7 +190,7 @@ Statuses: ✅ re-verified · 🟡 re-partial (honest gap) · 🔬 in-progress ·
 - deps: 
 - evidence: ObjOshihiki_Push, its setups and checks, Player_Action_PushBlock/PullBlock, DynaPolyActor_AddPush, Player_Action_Climb, Player_Action_ClimbOntoTop, Player_Action_HangFromLedge and Player_Action_ClimbOntoLedge decompiled; climb speed and the actions read live on the Deku Tree's first vine wall (skelAnime.playSpeed, actionFunc, Link's height a tick); z3d-mods' ObjOshihiki_Push override moves blocks with the game's pace
 - where: docs/player.md, include/z3Dactor.hpp, src/game/actors/Obj_Oshihiki/z_obj_oshihiki.hpp
-- gap: ObjOshihiki +0x1C0 and +0x1DC..0x1EF unnamed; the other pushable actors (Bg_Spot15_Rrbox, Bg_Jya_Cobra, Bg_Haka) not read; FUN_00250AD0's use of Player_Action_ClimbOntoLedge not read
+- gap: ObjOshihiki +0x1C0 and +0x1DC..0x1EF unnamed; the other pushable actors (Bg_Jya_Cobra, Bg_Haka) not read; BgSpot15Rrbox +0x1DC unnamed; FUN_00250AD0's use of Player_Action_ClimbOntoLedge not read
 - notes: 
 
 ## file-select
