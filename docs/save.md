@@ -102,5 +102,5 @@ Deku Tree's room 5 (oot-rs5) resume at the saved place, room and `shape.rot.y`, 
 after a restart from a state taken before the game read its files, health kept; a void out there
 returns Link to the same place with the usual heart lost (oot-rs3); a save in Gohma's room loads
 at the Deku Tree's entrance, the game's rule (oot-rs7).
-`unk_13D0` is not unused: +0x13D0, +0x13D4 and +0x13D8 are read and written (0x10B6F4, 0x138EF8,
+`unk_13D0` is not unused: +0x13D0, +0x13D4 and +0x13D8 (`lookInvertY`, docs/motion.md) are read and written (0x10B6F4, 0x138EF8,
 0x3F4BEC, 0x45CB94, ...).

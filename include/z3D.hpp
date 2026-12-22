@@ -1176,6 +1176,7 @@ typedef struct MotionState {
 #define GYRO_READER_DRIFT_RADIUS 0x85C // f32: samples this near the newest are averaged with it; negative, none is
 #define GYRO_READER_SCALE 0x888 // f64[3]: the HID sample times this, rounded, is the reader's raw unit
 #define GYRO_READER_DRIFT_BIAS 0x8A0 // f32[3], raw units
+#define GYRO_READER_HISTORY_INDEX 0x8AC // u32: the next of its 256 kept samples; ReadLocal moves it by what it read
 
 #define gStaticContext (*(StaticContext*)0x08080010)
 #define gObjectTable ((ObjectFile*)0x53CCF4)

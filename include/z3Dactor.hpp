@@ -41,6 +41,7 @@ struct LightMapper;
 
 // Player.lookFlags
 #define PLAYER_VIEW_FIRST_PERSON 1 // Player.viewMode in the first-person look: the view icon reads BACK
+#define LOOK_INVERT_Y 0xFF // SaveContext.lookInvertY: any value but 0 turns the stick around
 #define PLAYER_LOOK_GYRO 0x1 // the gyroscope sets focus.rot; stays set after the look ends
 #define PLAYER_LOOK_FIRST_PERSON 0x2 // set each frame the view is first person
 
@@ -294,7 +295,11 @@ typedef struct {
     /* 0x172B */ s8     exchangeItemId;
     /* 0x172C */ char   unk_172C[0x001D];
     /* 0x1749 */ u8     viewMode; // PLAYER_VIEW_*
-    /* 0x174A */ char   unk_174A[0x0AD2];
+    /* 0x174A */ u16    limbRotFlags; // N64's unk_6AE_rotFlags: which of focus.rot, headLimbRot and upperLimbRot hold this tick
+    /* 0x174C */ char   unk_174C[0x0004];
+    /* 0x1750 */ Vec3s  headLimbRot; // the draw's limb callback (0x325640) turns the head by it
+    /* 0x1756 */ Vec3s  upperLimbRot; // and the upper body by this: x is focus.rot.x while an item is aimed (0x2BF67C)
+    /* 0x175C */ char   unk_175C[0x0AC0];
     /* 0x221C */ float  xzSpeed; // Player_Action_PushBlock holds it at 2 while the block moves
     /* 0x2220 */ char   unk_2220[0x0007];
     /* 0x2227 */ u8     isg;

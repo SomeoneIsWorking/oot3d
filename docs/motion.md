@@ -39,7 +39,7 @@ callers copy `focus.rot` to `Player.lookBase`. It runs when the look becomes act
 frame where the circle pad is off centre (`Player.pad`: direction bits 0xF0000000 of its first
 word, or stick x and y at +0x28 and +0x2C with a squared length of 5.2 or more). The pad's own
 step is (1 - cos(stick * 200 binary angle units)) * 725 (pitch) or 715 (yaw) units a frame, with
-the stick's sign; `gSaveContext` + 0x13D8 at 0 flips the pitch stick.
+the stick's sign; `SaveContext.lookInvertY` (+0x13D8) at 0 flips the pitch stick, so that up looks up.
 
 ## The reader's settings
 
@@ -62,6 +62,20 @@ doc has the arithmetic; the offsets and the numbers below are the same here.
 the first-person view (the low byte reads 3) and while the Slingshot is aimed (0x43). A room
 with a fixed camera (Link's house) has no first-person view. `focus.rot` is the base plus the
 angle times the scale in 65536ths of a turn, cut to whole units, held at +-14000 units of pitch.
+
+## The aimed item's pitch
+
+While an item is aimed the upper body leans with the look: `Player.upperLimbRot.x` (0x2BF67C) takes `focus.rot.x` in the
+player's update, and his draw's limb callback adds it to the skeleton's upper body, so the item in
+hand stays still on the screen. A draw between two ticks must blend this turn with the view's, or
+the item shakes against the view (the app's run `aim2-before`: 2.9 pixels to and fro at 800 wide
+for a pitch of 0.6 degrees a tick in OoT3D, 1.7 to 2.0 in MM3D; yaw is steady, as the whole actor
+turns with it). The head's turn (`Player.headLimbRot`) is read the same way.
+
+## When the reader has read
+
+`GYRO_READER_HISTORY_INDEX` (+0x8AC) moves only in `ReadLocal`, by one a sample, so a change of it
+says that the game has just taken its samples. A tick holds three samples or four.
 
 ## Seen in the running game
 
