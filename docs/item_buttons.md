@@ -72,7 +72,7 @@ With the item screen up, the circle pad moves its cursor and Start closes it (ct
 
 ## The item in hand
 `Player.heldItemButton` (+0x1A8) is the index in `buttonItems` of the item in hand,
-`heldItemId` (+0x1AA) its item (0xFF with none), `itemAction` (+0x1A9) and `heldItemAction`
+`heldItemId` (+0x1AA) its item (0xFF with none, 0xFE with none once a Bomb has been used), `itemAction` (+0x1A9) and `heldItemAction`
 (+0x1AC) what it is doing, 0 (`PLAYER_IA_NONE`) with empty hands (z3d-mods run ctl-held1: watched
 through taking out and putting away Bombs, the Slingshot and the ocarina).
 
