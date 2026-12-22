@@ -822,6 +822,15 @@ typedef struct {
     /* 0x16 */ u8 drawGlow;
 } LightInfo; // size = 0x18
 
+// The same settings for a directional light, the sun's and the moon's in the scene's own two (docs/frame.md
+// "Lights").
+#define LIGHT_DIRECTIONAL 1 // LightInfo.type
+typedef struct {
+    /* 0x00 */ u8 type; // LIGHT_DIRECTIONAL
+    /* 0x04 */ s8 dir[3];
+    /* 0x07 */ u8 color[3];
+} DirectionalLightInfo;
+
 // A node of the play state's light list, from a pool of 32 (LightContext_InsertLight, 0x34FAA8).
 typedef struct LightNode {
     /* 0x00 */ LightInfo* info;

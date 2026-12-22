@@ -232,6 +232,10 @@ the functions it calls.
   `Rand_ZeroOne` (`Lights_PointSetColorAndRadius`), so the flames' glow and the light on the
   stairs flicker at the tick rate.
 
+- The scene's two directional lights close the list (`LightInfo.type` `LIGHT_DIRECTIONAL`), read live in Hyrule
+  Field: the first bytes of a point light's place hold a signed byte direction (+0x4) and a colour
+  (+0x7). The clock moves them a unit at a time, some ticks apart, each the other's opposite.
+
 ## The target arrow
 
 - The yellow arrow that spins over a targetable actor (over a Stalchild in Hyrule Field at night,
