@@ -72,6 +72,7 @@ extern s32 gGearMenuCellItems[27]; //0x00504e5c
 // writes from SaveContext.equips.equipment each frame.
 extern s32 gGearMenuEquipped[3]; //0x0055b518
 extern struct Touch gTouch; //0x0050bb38
+extern struct TouchPoint gTouchPoint; //0x005043d4
 // Audio_PlaySoundGeneral's usual frequency and volume scale (1.0) and reverb (0).
 extern f32 gSfxDefaultFreqAndVolScale; //0x0054ac20
 extern s8 gSfxDefaultReverb; //0x0054ac24
@@ -92,6 +93,12 @@ extern f32 gFileChooseQuadSizes[184][2]; //0x005055b8
 extern s32 gOcarinaScreenState; //0x005093f8
 #define OCARINA_SCREEN_CLOSED 0
 #define OCARINA_SCREEN_SONG_LIST 4
+// The stylus down on a page's two buttons, until it lifts: the one that puts the ocarina away and
+// the one that turns to the other page.
+#define OCARINA_SCREEN_SONG_LIST_LEAVE 6
+#define OCARINA_SCREEN_SONG_LIST_TURN 7
+#define OCARINA_SCREEN_PLAY_LEAVE 8
+#define OCARINA_SCREEN_PLAY_TURN 9
 #define OCARINA_SCREEN_PLAY 12
 extern s32 gOcarinaSongListShown; //0x00509404
 // The song list's entries in grid order, four to a row: each an ITEM_SONG_*.

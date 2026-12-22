@@ -470,6 +470,14 @@ typedef struct Touch {
     /* 0x10 */ u16 phase3;
 } Touch;
 
+// The stylus's point alone (gTouchPoint), which TouchPoint_Get (0x2F9484) hands out by field.
+typedef struct TouchPoint {
+    /* 0x00 */ u8 held;
+    /* 0x01 */ char unk_01[0x01];
+    /* 0x02 */ u16 x; // in the touch screen's pixels
+    /* 0x04 */ u16 y;
+} TouchPoint;
+
 // The pause screens' BACK as their updates hit-test it, at x 4, 52 by 32 (its y 202 or 204).
 #define PAUSE_BACK_TOUCH_X 4
 #define PAUSE_BACK_TOUCH_WIDTH 52
