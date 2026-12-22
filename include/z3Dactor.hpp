@@ -5,6 +5,14 @@
 #include "graphics.hpp"
 #include "z3Danimation.hpp"
 
+// En_Owl's params: which talk, by where he waits (EnOwl_Init's table; the N64's names). 0xFFF, a
+// scene's own spawn, is OWL_OUTSIDE_KOKIRI. The rides carry Link and are not talks alone. The low
+// six bits are the switch a finished talk sets, none from 0x20 on.
+#define OWL_TYPE_SHIFT 6
+#define OWL_TYPE_MASK 0xFC0
+#define OWL_LAKE_HYLIA_RIDE 7
+#define OWL_DEATH_MOUNTAIN_RIDE 8
+#define OWL_DEATH_MOUNTAIN_RIDE_2 9
 #define MASS_IMMOVABLE 0xFF // Cannot be pushed by OC collisions
 #define MASS_HEAVY 0xFE // Can only be pushed by OC collisions with IMMOVABLE and HEAVY objects.
 
