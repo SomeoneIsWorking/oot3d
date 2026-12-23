@@ -158,7 +158,11 @@ A `HudItemButtons` of the screen's own kind can be made and drawn by a patch: `H
 pixels over the batch's `textureSize`) for any sheet; `HudItemButtons_SetRect2D` (0x2F8D40, ints: `HudItemButtons_SetRect`, 0x2E6CD4, with its z, a float in s0, at 0),
 `HudItemButtons_SetAlpha` (0x2F8CE0, the alpha in s0), `HudItemButtons_UpdateAmmo` and
 `HudItemButtons_Draw` each frame. With noCounts 1 its quads draw as plain white in their shape;
-with 0 they draw the texture (z3d-mods runs oi40, oi41). A quad whose z is NaN, as a call that
+with 0 they draw the texture (z3d-mods runs oi40, oi41). `HudItemButtons_Init` tests it twice: for 1
+the blend is the plain white one, and for 0 each quad gets a `HudCount`, a batch and a model of its
+own, about 2 KB of the model heap (docs/notes/arena.md). With any other value the quads draw the
+texture and have no counts, which `SetIcon`, `SetRect`, `SetAlpha`, `UpdateAmmo` and `Draw` all
+check for. A quad whose z is NaN, as a call that
 leaves s0 unset can make it, is not drawn on the touch screen's layers but is on the top screen's
 HUD (oi53). A node's `HudCount` sizes its digits for
 a 42 pixel icon at the icon's x + 18; `QuadBatch_SetRects` (0x2FC534, its z in s0) on the count's batch after

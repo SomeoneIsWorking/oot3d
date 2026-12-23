@@ -432,7 +432,7 @@ typedef struct HudItemButtons {
     /* 0x00C */ HudCount* counts[HUD_ITEM_BUTTONS_MAX]; // one an icon, none with noCounts
     /* 0x10C */ QuadBatch* quads; // one an icon
     /* 0x110 */ char unk_110[0x110];
-    /* 0x220 */ s32 noCounts; // HudItemButtons_Init's last argument
+    /* 0x220 */ s32 noCounts; // HudItemButtons_Init's last argument: 0 counts, 1 none and plain white quads, else none
     /* 0x224 */ s32 count;
     /* 0x228 */ s32 items[HUD_ITEM_BUTTONS_MAX]; // HudItemButtons_SetIcon's
     /* 0x328 */ s32 amounts[HUD_ITEM_BUTTONS_MAX]; // the count each shows, -1 for none
