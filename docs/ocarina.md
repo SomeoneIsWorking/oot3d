@@ -12,6 +12,8 @@ The ocarina screen is the object at 0x5093E4. `gOcarinaScreenState` (+0x14, 0x50
 | 0 `OCARINA_SCREEN_CLOSED` | not up | live |
 | 4 `OCARINA_SCREEN_SONG_LIST` | the song list page | live |
 | 12 `OCARINA_SCREEN_PLAY` | free play, waiting for notes | live |
+| 6, 7 `OCARINA_SCREEN_SONG_LIST_LEAVE`, `_TURN` | the stylus down on the list's buttons | read |
+| 8, 9 `OCARINA_SCREEN_PLAY_LEAVE`, `_TURN` | the stylus down on the play page's | read |
 | 1, 3, 11, 16 | opening and page changes | read (jump table 0x425B18 in the update 0x425AB4) |
 | 2, 15 | closing | read |
 
@@ -29,6 +31,31 @@ list (z3d-mods run oi40); one drawn inside `OcarinaScreen_Draw` does not show.
 (width - 320 * 0.85) / 2, the width loaded by `vldr s6` at 0x610EB0 (`ED9F3A27`) from the literal
 400.0 at 0x610F54, which the play page's branch (0x610E8C) shares. A different width there centres
 the list in that many pixels from the left edge (z3d-mods run centre1).
+
+The touch screen's own targets (read, `Touch_InRect` in the update 0x425AB4 and, for the notes, in
+0x2F5CD4, which the play page runs): x, y, width, height in touch pixels.
+
+| Page | Rect | What it does |
+|---|---|---|
+| play | 52, 61, 56, 32 | L's note |
+| play | 216, 61, 56, 32 | R's note |
+| play | 88, 145, 46, 46 | Y's note |
+| play | 186, 145, 46, 46 | A's note |
+| play | 137, 91, 46, 46 | X's note |
+| both | 0, 202, 64, 64 | puts the ocarina away |
+| both | 262, 202, 56, 38 | goes to the other page |
+| song list | 16, 62, 300, 134 | the entry, by `TouchPoint_Get`'s point: 72 by 44 each |
+
+A note lasts from the touch down until the point leaves its rect or lifts: +0x48 of the screen holds
+the note's pad bit, copied to `gOcarinaScreenNote` (+0x2C, 0x509410) at the update's end, and
+`gOcarinaScreenNoteTouched` (+0x4C, 0x509430) whether the stylus holds it. The audio's mapping takes
+`gOcarinaScreenNote` (0x4258FC) in place of the pad's word at 0x41A8F0 (read), but The One Screen's
+`Bridge_OcarinaMask`, called at 0x41A904, puts the pad's own history in its place, so under it a
+touched note lights up and does not sound (z3d-mods touch-ocarina).
+
+The One Screen's copy is each page's quads moved and scaled as a whole: the play page at 0.35 from
+(280, 8), the song list at 0.85 from (64, 18) (its `config/layout.json`), so a point on the copy
+is the page's point with that undone; X's and Y's notes change places on the copy.
 
 ## The song list
 Twelve entries, four to a row. The cursor's column and row are the words at 0x5093FC and
