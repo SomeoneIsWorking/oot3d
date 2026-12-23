@@ -46,8 +46,12 @@ The touch screen's own targets (read, `Touch_InRect` in the update 0x425AB4 and,
 | both | 262, 202, 56, 38 | goes to the other page |
 | song list | 16, 62, 300, 134 | the entry, by `TouchPoint_Get`'s point: 72 by 44 each |
 
-A note sounds from the touch down until the point leaves its rect or lifts: +0x48 of the screen
-holds the note's pad bit, +0x4C whether the stylus holds it.
+A note lasts from the touch down until the point leaves its rect or lifts: +0x48 of the screen holds
+the note's pad bit, copied to `gOcarinaScreenNote` (+0x2C, 0x509410) at the update's end, and
+`gOcarinaScreenNoteTouched` (+0x4C, 0x509430) whether the stylus holds it. The audio's mapping takes
+`gOcarinaScreenNote` (0x4258FC) in place of the pad's word at 0x41A8F0 (read), but The One Screen's
+`Bridge_OcarinaMask`, called at 0x41A904, puts the pad's own history in its place, so under it a
+touched note lights up and does not sound (z3d-mods touch-ocarina).
 
 The One Screen's copy is each page's quads moved and scaled as a whole: the play page at 0.35 from
 (280, 8), the song list at 0.85 from (64, 18) (its `config/layout.json`), so a point on the copy

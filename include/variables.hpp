@@ -91,6 +91,8 @@ extern f32 gFileChooseQuadSizes[184][2]; //0x005055b8
 #define MENU_SCREEN_UP 2
 // The ocarina screen (docs/ocarina.md): its state, and the entry of its song list on show, -1 for none.
 extern s32 gOcarinaScreenState; //0x005093f8
+extern u32 gOcarinaScreenNote; //0x00509410
+extern s32 gOcarinaScreenNoteTouched; //0x00509430
 #define OCARINA_SCREEN_CLOSED 0
 #define OCARINA_SCREEN_SONG_LIST 4
 // The stylus down on a page's two buttons, until it lifts: the one that puts the ocarina away and
