@@ -23,6 +23,15 @@ while the screen is up (a write watch on BACK's for a second, fsprobe).
 Found from the corners (four x, y, z vertices a quad) in the heap at file select, a write watch on
 them while the screen opened (0x46B128), and the call at 0x46B144.
 
+## The dialog's quads
+
+What is said over a screen ("Save completed.", a question with its answers) is one object at
+0x5077F0, not file select's: its update (0x427CC0) runs by the state at +4, and state 1, each time a
+dialog opens, calls `Dialog_InitQuads` (0x43DA14). That makes two batches, `gDialogBatches` (0x50785C):
+one quad, and `DIALOG_QUADS` of them, each `gDialogQuadSizes[i]` (0x507A54) at
+`gDialogQuadPositions[i]` (0x507864). It has a BACK of its own: quads 60 and 61, 40x36 at (0, 206) and
+16x36 at (40, 206), and lit 57 to 59, placed as file select's.
+
 ## The touch screen's projection
 
 Graph_DrawFrame draws the touch screen in four 2D layers, `TouchScreen2D_BeginLayer0` to `3`

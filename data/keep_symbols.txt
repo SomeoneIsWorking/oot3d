@@ -10344,7 +10344,7 @@
 --keep=FUN_0043c7d0
 --keep=FUN_0043c8b8
 --keep=FUN_0043d458
---keep=FUN_0043da14
+--keep=Dialog_InitQuads
 --keep=FUN_0043dd94
 --keep=FUN_0043df30
 --keep=FUN_0043e068

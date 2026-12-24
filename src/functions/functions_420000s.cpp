@@ -484,7 +484,7 @@ GLOBAL_ASM("asm/FUN_0043c8b8.s")
 
 GLOBAL_ASM("asm/FUN_0043d458.s")
 
-GLOBAL_ASM("asm/FUN_0043da14.s")
+GLOBAL_ASM("asm/Dialog_InitQuads.s")
 
 GLOBAL_ASM("asm/FUN_0043dd94.s")
 

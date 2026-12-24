@@ -41932,9 +41932,9 @@ text 0x00100000
 	{
 		* (i.FUN_0043d458)
 	}
-	FUN_0043da14 0x0043da14
+	Dialog_InitQuads 0x0043da14
 	{
-		* (i.FUN_0043da14)
+		* (i.Dialog_InitQuads)
 	}
 	FUN_0043dd94 0x0043dd94
 	{

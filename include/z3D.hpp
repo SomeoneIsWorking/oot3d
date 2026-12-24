@@ -400,6 +400,10 @@ typedef struct FileChoose {
 #define FILE_CHOOSE_QUAD_BACK_LIT 118 // to 120: the BACK button lit
 #define FILE_CHOOSE_QUAD_BACK 173 // and 174: the BACK button
 
+#define DIALOG_QUADS 62
+#define DIALOG_QUAD_BACK_LIT 57 // to 59: the BACK button lit
+#define DIALOG_QUAD_BACK 60 // and 61: the BACK button
+
 // A touch screen layout's quads (docs/pause.md, "Quad batches"). Each frame the drawn corners are
 // rebuilt as the base corners plus each quad's offset (QuadBatch_ApplyOffsets), so an offset moves a quad.
 typedef struct QuadBatch {
