@@ -20,6 +20,11 @@ while the screen is up (a write watch on BACK's for a second, fsprobe).
 | 173, 174 | BACK | 40x36 at (0, 204), 16x36 at (40, 204) |
 | 118 to 120 | BACK lit | 50x38 and 8x38 at (0, 202) and (50, 202); 56x36 at (0, 204) |
 
+Their cells in the sheet are `gFileChooseQuadUvs` and `gFileChooseQuadUvSizes`, set by `QuadBatch_SetUvs` in the same
+function. A panel is an end, a one-texel middle stretched and the end again, mirrored by a width below 0
+or drawn from its own cell. The ends' cells reach the very edge of the art, so a larger picture's filtering takes
+in the cell beside it at each join. The dialog's (`gDialogQuadUvs`, `gDialogQuadUvSizes`) are laid out alike.
+
 Found from the corners (four x, y, z vertices a quad) in the heap at file select, a write watch on
 them while the screen opened (0x46B128), and the call at 0x46B144.
 

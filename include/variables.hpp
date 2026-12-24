@@ -87,10 +87,15 @@ extern f32 gSaveMenuQuadSizes[78][2]; //0x0050a7bc
 extern struct SaveMenu gSaveMenu; //0x0050a508
 // File select's quads' widths and heights (FileChoose_InitQuads).
 extern f32 gFileChooseQuadSizes[184][2]; //0x005055b8
+// Their cells in the sheet, in its pixels: a corner, and a size whose width is below 0 for a mirrored cell.
+extern f32 gFileChooseQuadUvSizes[184][2]; //0x00505b78
+extern f32 gFileChooseQuadUvs[184][2]; //0x00506138
 // The dialog over a screen (docs/file_select.md): its two batches, the second of DIALOG_QUADS quads, and theirs.
 extern void* gDialogBatches[2]; //0x0050785c
 extern f32 gDialogQuadPositions[62][2]; //0x00507864
 extern f32 gDialogQuadSizes[62][2]; //0x00507a54
+extern f32 gDialogQuadUvSizes[62][2]; //0x00507c44
+extern f32 gDialogQuadUvs[62][2]; //0x00507e34
 #define MENU_SCREEN_CLOSED 0
 #define MENU_SCREEN_UP 2
 // The ocarina screen (docs/ocarina.md): its state, and the entry of its song list on show, -1 for none.
