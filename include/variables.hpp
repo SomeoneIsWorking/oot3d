@@ -102,6 +102,9 @@ extern f32 gDialogQuadUvs[62][2]; //0x00507e34
 extern s32 gOcarinaScreenState; //0x005093f8
 extern u32 gOcarinaScreenNote; //0x00509410
 extern s32 gOcarinaScreenNoteTouched; //0x00509430
+// 1 while the page's button that turns to the other page works, and while the page takes the stylus.
+extern s32 gOcarinaScreenCanTurn; //0x00509424
+extern s32 gOcarinaScreenTakesStylus; //0x00509428
 #define OCARINA_SCREEN_CLOSED 0
 #define OCARINA_SCREEN_SONG_LIST 4
 // The stylus down on a page's two buttons, until it lifts: the one that puts the ocarina away and

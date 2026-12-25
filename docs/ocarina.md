@@ -18,7 +18,15 @@ The ocarina screen is the object at 0x5093E4. `gOcarinaScreenState` (+0x14, 0x50
 | 2, 15 | closing | read |
 
 Under The One Screen the ocarina comes out on D-pad Right, ZR goes from the play page to the song
-list, and A on the list puts the ocarina away (live, runs ctl-oca1, ctl-song2).
+list, and A on the list puts the ocarina away (live, runs ctl-oca1, ctl-song2): the game puts it away
+on B, and The One Screen's `Tos_Before` (0x615538, 891b60e's payload) exchanges A and B in the play
+input while the ocarina is out.
+
+A `_TURN` state is the stylus held on the button for the other page: the page turns when `Touch_InRect` says
+it was lifted there (phase 2), and goes back to 3 when it was lifted elsewhere. So 7 written on the song
+list without a stylus only closes and opens the list (live), and with that test answered it turns (live).
+The update takes the button only while `gOcarinaScreenCanTurn` (+0x40, 0x509424) is 1, and the
+stylus while `gOcarinaScreenTakesStylus` (+0x44, 0x509428) is set (read).
 
 `OcarinaScreen_Draw` (0x426748) runs from `TouchScreen2D_BeginLayer0` (0x41EE74), so its models
 reach the touch screen only. The One Screen's top screen copy is its own: its `Hud_Draw` (0x6145F4,
