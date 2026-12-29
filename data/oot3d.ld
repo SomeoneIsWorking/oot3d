@@ -42212,9 +42212,9 @@ text 0x00100000
 	{
 		* (i.FUN_00447128)
 	}
-	FUN_00447150 0x00447150
+	FileSelect_ReadSlots 0x00447150
 	{
-		* (i.FUN_00447150)
+		* (i.FileSelect_ReadSlots)
 	}
 	FileSelect_LoadSlot 0x0044735c
 	{

@@ -38,6 +38,11 @@ Called from play with `fileSelect` 0, outside the pause screen, it writes a file
 a restart (z3d-mods' autosave: runs oot-as2, oot-as3).
 
 ## Loading a file
+`FileSelect_ReadSlots` (0x447150, called at 0x42FAE8 as file select opens) reads the three files
+of the quest into `gSaveSlots` (0x55BEC0, 0x15C4 bytes each; the master quest's follow the
+others), sets `gSaveSlotsUsed` (0x55BEA8, a word each) for those that are there and right, and
+returns once all are read. It takes no arguments and needs nothing of file select.
+
 File select's load (0x44735C, `FileSelect_LoadSlot`) copies the slot's buffer, 0x14DC bytes, into `gSaveContext`
 (`__aeabi_memcpy4`), checks the sum and tail-branches (0x4474F4) to `FileSelect_LoadGame`
 (0x449DEC). That calls `Sram_OpenSave` (0x44FBD4, its only caller: 0x449E04) and then sets

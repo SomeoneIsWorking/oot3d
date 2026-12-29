@@ -112,7 +112,7 @@ GLOBAL_ASM("asm/FUN_00447050.s")
 
 GLOBAL_ASM("asm/FUN_00447128.s")
 
-GLOBAL_ASM("asm/FUN_00447150.s")
+GLOBAL_ASM("asm/FileSelect_ReadSlots.s")
 
 GLOBAL_ASM("asm/FileSelect_LoadSlot.s")
 

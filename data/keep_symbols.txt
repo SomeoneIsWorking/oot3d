@@ -10414,7 +10414,7 @@
 --keep=FUN_00446fc4
 --keep=FUN_00447050
 --keep=FUN_00447128
---keep=FUN_00447150
+--keep=FileSelect_ReadSlots
 --keep=FileSelect_LoadSlot
 --keep=FUN_00447534
 --keep=FUN_00447550
