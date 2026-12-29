@@ -849,6 +849,6 @@ GLOBAL_ASM("asm/FUN_0041f024.s")
 
 GLOBAL_ASM("asm/FUN_0041f0b4.s")
 
-GLOBAL_ASM("asm/FUN_0041f2e4.s")
+GLOBAL_ASM("asm/FileChoose_Draw.s")
 
 GLOBAL_ASM("asm/FUN_0041f348.s")

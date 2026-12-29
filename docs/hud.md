@@ -60,6 +60,13 @@ ends by itself):
   bottom middle, not identified. The batch is drawn by the object at `gTopHud` +0x20 (0x42BC30),
   so a `nop` there takes the markers too, and so does mode 0 for 5 at 0x444628
   (car9-42BC30, car10).
+- `Minimap_Draw` (0x441F08) draws the map's model and two layouts of icons. Its place is the map's own:
+  an overworld map's from a table (0x4D3B38), a dungeon room's added to its corners as it loads. The
+  right edge of its art there is `gMinimapWidths` by `Minimap.map`, or `gMinimapRoomWidths` by map
+  and room (read: the game turns a mirrored map and its markers about it). The A button's ring is
+  `TopHud.node78`, drawn while `drawNode78`; quads 0 and 1 are its letter and word.
+- `PadMgr_FoldSelect` (0x437AF0), the last step of reading the pad, turns Select into Start in the held,
+  pressed and released buttons, so nothing after it sees Select (read).
 
 ## The B button in a minigame
 `TopHud.bButtonMode` (`B_BUTTON_*`) says what the top screen's B button holds; `buttonItems[0]`
@@ -133,6 +140,23 @@ while a text box is up (0 in play, 6 and 7 in the bed's text); `PlayState.csCtx.
 +0x22A0) is not 0 in a cutscene (2 in the Deku Tree's); `InterfaceContext.topHudAlpha` (play
 +0x2E30) is 0 in a cutscene and 0xFF in play and text. These three sit behind `gPlayState` except
 the first.
+
+## The touch screen's buttons
+`Hud_Update` (0x41E944; its state machine at 0x42DD84, jump table 0x42E56C) opens the screens (read). In
+`HUD_STATE_GAMEPLAY` a stylus come down (`Touch_InRect` phase 1) on a button goes to the button's held state, if
+the game allows the screen then; in that state the stylus lifted inside the rect (phase 2) opens it, and lifted
+elsewhere goes back:
+
+| Button | Rect | Held state |
+|---|---|---|
+| Items | 192, 202, 64, 38 | 7 `HUD_STATE_ITEMS_HELD` |
+| Gear | 64, 202, 64, 38 | 8 `HUD_STATE_GEAR_HELD` |
+| Map | 128, 202, 64, 38 | 9 `HUD_STATE_MAP_HELD` |
+| the ocarina | 0, 186, 52, 52 | 10 `HUD_STATE_OCARINA_HELD` |
+| View | 0, 0, 52, 52 | 11 `HUD_STATE_VIEW` |
+
+START opens the system screen there (`Pad_Pressed`, 0x42EC04). A press of the D-pad switches the minimap
+(0x42E668), in a dungeon Down held for 30 updates does (0x42E624).
 
 ## Item icons
 `rom:/menu/<language>/icon_item_menu00.ctxb` (USA English: `menu/01_US_ENGLISH/`), 512x512, slot

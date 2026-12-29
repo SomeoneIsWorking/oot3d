@@ -20,10 +20,16 @@ while the screen is up (a write watch on BACK's for a second, fsprobe).
 | 173, 174 | BACK | 40x36 at (0, 204), 16x36 at (40, 204) |
 | 118 to 120 | BACK lit | 50x38 and 8x38 at (0, 202) and (50, 202); 56x36 at (0, 204) |
 
+At rest 118 to 120 are the ones on the screen, 120 the word and the arrow with its B, and 173 and 174 wait 400 to
+the right of their places (their drawn corners, live).
+
 Their cells in the sheet are `gFileChooseQuadUvs` and `gFileChooseQuadUvSizes`, set by `QuadBatch_SetUvs` in the same
 function. A panel is an end, a one-texel middle stretched and the end again, mirrored by a width below 0
 or drawn from its own cell. The ends' cells reach the very edge of the art, so a larger picture's filtering takes
 in the cell beside it at each join. The dialog's (`gDialogQuadUvs`, `gDialogQuadUvSizes`) are laid out alike.
+
+`FileChoose_Draw` (0x41F2E4) draws the batch, after the ocarina's, the save menu's and the dialog's draws in the
+touch screen's layer 0 (read).
 
 Found from the corners (four x, y, z vertices a quad) in the heap at file select, a write watch on
 them while the screen opened (0x46B128), and the call at 0x46B144.
@@ -35,7 +41,7 @@ What is said over a screen ("Save completed.", a question with its answers) is o
 dialog opens, calls `Dialog_InitQuads` (0x43DA14). That makes two batches, `gDialogBatches` (0x50785C):
 one quad, and `DIALOG_QUADS` of them, each `gDialogQuadSizes[i]` (0x507A54) at
 `gDialogQuadPositions[i]` (0x507864). It has a BACK of its own: quads 60 and 61, 40x36 at (0, 206) and
-16x36 at (40, 206), and lit 57 to 59, placed as file select's.
+16x36 at (40, 206), and lit 57 to 59, placed as file select's. `Dialog_Draw` (0x428924) draws both batches (read).
 
 ## The touch screen's projection
 

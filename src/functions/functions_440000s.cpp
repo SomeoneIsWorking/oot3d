@@ -28,7 +28,7 @@ GLOBAL_ASM("asm/FUN_004416c4.s")
 
 GLOBAL_ASM("asm/FUN_00441a88.s")
 
-GLOBAL_ASM("asm/FUN_00441f08.s")
+GLOBAL_ASM("asm/Minimap_Draw.s")
 
 GLOBAL_ASM("asm/FUN_00441f74.s")
 
@@ -584,7 +584,7 @@ GLOBAL_ASM("asm/FUN_00456294.s")
 
 GLOBAL_ASM("asm/FUN_004562c8.s")
 
-GLOBAL_ASM("asm/FUN_00456344.s")
+GLOBAL_ASM("asm/MessageBox_Init.s")
 
 GLOBAL_ASM("asm/FUN_004563d4.s")
 

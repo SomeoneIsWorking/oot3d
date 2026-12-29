@@ -333,6 +333,10 @@ typedef struct TopHud {
 #define B_BUTTON_MOUNTED 5 // the bow with the save's arrows; nothing without a bow
 // TopHud.quads' B button ring and the offset TopHud_UpdateButtons gives it with no B button, off
 // the screen (QuadBatch_SetOffsets).
+#define TOP_HUD_QUAD_A 0 // the A button's letter; TopHud.node78 is its ring
+#define TOP_HUD_QUAD_A_LABEL 1
+#define TOP_HUD_QUAD_PLAYER 2 // the map's marker of the player
+#define TOP_HUD_QUAD_ENTRANCE 3 // and of where they came in
 #define TOP_HUD_QUAD_B_RING 7
 #define TOP_HUD_B_RING_HIDDEN_X 420.0f
 #define TOP_HUD_B_RING_HIDDEN_Y 240.0f
@@ -354,10 +358,19 @@ typedef struct ArenaNode {
 
 // The minimap (gMinimap).
 typedef struct Minimap {
-    /* 0x00 */ char unk_00[0x18];
+    /* 0x00 */ char unk_00[0x08];
+    /* 0x08 */ void* model; // the map's: drawn, with the icons, by Minimap_Draw; its transform at +0xC
+    /* 0x0C */ char unk_0C[0x0C];
     /* 0x18 */ void* layout; // NULL in a scene without a map
-    /* 0x1C */ char unk_1C[0x14];
+    /* 0x1C */ char unk_1C[0x04];
+    /* 0x20 */ void* icons; // two sets of icons on the map, each one's model at +4
+    /* 0x24 */ char unk_24[0x04];
+    /* 0x28 */ void* otherIcons;
+    /* 0x2C */ char unk_2C[0x04];
     /* 0x30 */ s32 sceneNum;
+    /* 0x34 */ s32 map; // the dungeon's, or the overworld map's from SCENE_SPOT00 on (gMinimapWidths)
+    /* 0x38 */ char unk_38[0x08];
+    /* 0x40 */ s32 room; // the dungeon's room on show
 } Minimap;
 
 // The message file as the message manager holds it (QmFile_Find, QmFile_At; docs/message.md).
@@ -480,7 +493,46 @@ typedef struct TouchPoint {
     /* 0x01 */ char unk_01[0x01];
     /* 0x02 */ u16 x; // in the touch screen's pixels
     /* 0x04 */ u16 y;
+    /* 0x06 */ char unk_06[0x0A];
+    /* 0x10 */ struct MenuBackdrop* backdrop;
+    /* 0x14 */ char unk_14[0x0C];
+    /* 0x20 */ s32 backdropHidden; // TouchScreen2D_BeginLayer0 leaves the backdrop out while not 0
+    /* 0x24 */ s32 drawsTouchScreen; // TouchScreen2D_BeginLayer0 draws nothing while 0
 } TouchPoint;
+
+// The two screens' renderer (docs/frame.md "The screens"): the one Graph_DrawFrame draws with.
+typedef struct Renderer {
+    /* 0x00 */ void* vtable;
+    /* 0x04 */ u8 ready;
+    /* 0x05 */ char unk_05[0x1F];
+    /* 0x24 */ u32 target; // RENDERER_TARGET_*, as Renderer_BindTarget last bound it
+    /* 0x28 */ char unk_28[0x10];
+    /* 0x38 */ u32 topFramebuffer; // 480x400 at 2x across the rows, or 240x400 an eye in 3D
+    /* 0x3C */ u32 touchFramebuffer; // 240x320
+    /* 0x40 */ char unk_40[0x35];
+    /* 0x75 */ u8 stereo;
+} Renderer;
+#define RENDERER_TARGET_TOP 0x400
+#define RENDERER_TARGET_TOUCH 0x401
+#define RENDERER_TARGET_TOP_RIGHT_EYE 0x410
+
+// The fill queue's lanes: from this one on the touch screen's, below it the top screen's (docs/frame.md "Fades").
+#define SCREEN_FILL_TOUCH_LANE 6
+
+// The screen the title's PRESS START leads to, on the touch screen: which quest, and its records.
+typedef struct ModeSelect {
+    /* 0x00 */ char unk_00[0x09];
+    /* 0x09 */ u8 drawn; // its layer draws nothing while 0
+    /* 0x0A */ char unk_0A[0x12];
+    /* 0x1C */ char background[0x3C]; // the first sprite ModeSelect_QueueSprite is given
+} ModeSelect;
+
+// MovieScreen (Sheikah Stone visions, the credits' films): its state picks both screens' draws.
+typedef struct MovieScreen {
+    /* 0x000 */ char unk_000[0x104];
+    /* 0x104 */ u32 state; // MOVIE_SCREEN_*
+} MovieScreen;
+#define MOVIE_SCREEN_SELECTING 1 // 0 and 1: the list is up on the touch screen
 
 // The pause screens' BACK as their updates hit-test it, at x 4, 52 by 32 (its y 202 or 204).
 #define PAUSE_BACK_TOUCH_X 4
@@ -529,6 +581,15 @@ typedef struct GearMenu {
 #define GEAR_MENU_CELL_HEART_PIECES 26
 #define GEAR_MENU_CELLS 27
 #define GEAR_MENU_EQUIP_KINDS 3
+
+// The pad as PadMgr_RequestPadData read it last, before the game state's input (GameState.buttonsHeld).
+typedef struct PadMgr {
+    /* 0x00 */ void* reader;
+    /* 0x04 */ u32 held;
+} PadMgr;
+// PadMgr_RequestPadData + 0x78: its call of OcarinaScreen_IsNoteTouched that takes OcarinaScreen_GetNote's notes
+// in place of the pad's word (docs/ocarina.md "Notes").
+#define PAD_MGR_NOTE_TOUCHED_CALL 0x78
 
 // The pad as the menus read it (Pad_Pressed, Pad_Repeated): each word the second of its pair when
 // the first is 0.
@@ -728,7 +789,8 @@ typedef struct Hud {
     /* 0x14 */ void* itemButtons; // the layout Hud_SetItemButton draws an item's icon into
     /* 0x18 */ char unk_18[0x1C];
     /* 0x34 */ u32 state; // HUD_STATE_*
-    /* 0x38 */ char unk_38[0x2C];
+    /* 0x38 */ u32 viewPress; // View lifted, for one update: 1 look in first person, 2 leave the look (read by 0x3518BC)
+    /* 0x3C */ char unk_3C[0x28];
     /* 0x64 */ u32 statusLayout; // HUD_STATUS_*: what Hud_UpdateStatusLayout last laid out
     /* 0x68 */ u32 flags; // HUD_FLAG_*
 } Hud;
@@ -736,8 +798,24 @@ typedef struct Hud {
 #define HUD_FLAG_VIEW_DIM 0x10000000 // Hud_UpdateGameplay: the view icon takes no press; Hud_UpdateDimming draws it at 0.3
 
 #define HUD_STATE_COVERED 0 // the items, gear, map or system screen is up
+#define HUD_STATE_RELEASE 1 // until the stylus is up, then HUD_STATE_GAMEPLAY
 #define HUD_STATE_GAMEPLAY 2
-#define HUD_STATE_VIEW 11 // the touch screen's View held: Link looks in first person
+// A button of the touch screen's bar held; lifted inside its rect its screen opens (Hud_Update 0x42E7F4).
+#define HUD_STATE_ITEMS_HELD 7
+#define HUD_STATE_GEAR_HELD 8
+#define HUD_STATE_MAP_HELD 9
+#define HUD_STATE_OCARINA_HELD 10
+#define HUD_STATE_VIEW 11 // the touch screen's View held; lifted inside its rect it sets Hud.viewPress
+// Those buttons' rects: Gear, Map and Items side by side, the ocarina and View in the left corners.
+#define HUD_TAB_TOUCH_Y 202
+#define HUD_TAB_TOUCH_WIDTH 64
+#define HUD_TAB_TOUCH_HEIGHT 38
+#define HUD_GEAR_TOUCH_X 64
+#define HUD_MAP_TOUCH_X 128
+#define HUD_ITEMS_TOUCH_X 192
+#define HUD_CORNER_TOUCH_SIDE 52
+#define HUD_OCARINA_TOUCH_Y 186
+#define HUD_VIEW_TOUCH_Y 0
 
 #define HUD_STATUS_PLAY 0 // hearts and the magic meter
 #define HUD_STATUS_MINIGAME 1 // a shooting gallery, bowling or a timed minigame

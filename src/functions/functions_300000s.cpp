@@ -2,11 +2,11 @@
 
 GLOBAL_ASM("asm/nngxValidateState.s")
 
-GLOBAL_ASM("asm/FUN_00300240.s")
+GLOBAL_ASM("asm/Renderer_TransferTarget.s")
 
 GLOBAL_ASM("asm/FUN_00300328.s")
 
-GLOBAL_ASM("asm/FUN_00300588.s")
+GLOBAL_ASM("asm/Renderer_BindTarget.s")
 
 GLOBAL_ASM("asm/FUN_00300620.s")
 

@@ -512,7 +512,7 @@ GLOBAL_ASM("asm/FUN_002d3d44.s")
 
 GLOBAL_ASM("asm/FUN_002d3d60.s")
 
-GLOBAL_ASM("asm/FUN_002d3f2c.s")
+GLOBAL_ASM("asm/ScreenFill_Queue.s")
 
 GLOBAL_ASM("asm/FUN_002d4094.s")
 
@@ -676,7 +676,7 @@ GLOBAL_ASM("asm/TextRenderer_Init.s")
 
 GLOBAL_ASM("asm/FUN_002dadd8.s")
 
-GLOBAL_ASM("asm/FUN_002dae70.s")
+GLOBAL_ASM("asm/Sprite_SetQuad.s")
 
 GLOBAL_ASM("asm/FUN_002db010.s")
 

@@ -654,7 +654,7 @@ GLOBAL_ASM("asm/FUN_00494ce0.s")
 
 GLOBAL_ASM("asm/FUN_00494dc0.s")
 
-GLOBAL_ASM("asm/FUN_00494e80.s")
+GLOBAL_ASM("asm/MessageElement_Update.s")
 
 GLOBAL_ASM("asm/FUN_004955c4.s")
 

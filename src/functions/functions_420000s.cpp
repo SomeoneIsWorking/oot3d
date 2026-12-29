@@ -140,7 +140,7 @@ GLOBAL_ASM("asm/FUN_00425300.s")
 
 GLOBAL_ASM("asm/FUN_004258ec.s")
 
-GLOBAL_ASM("asm/FUN_004258fc.s")
+GLOBAL_ASM("asm/OcarinaScreen_GetNote.s")
 
 GLOBAL_ASM("asm/FUN_0042590c.s")
 
@@ -182,7 +182,7 @@ GLOBAL_ASM("asm/FUN_00427ca8.s")
 
 GLOBAL_ASM("asm/FUN_00427cc0.s")
 
-GLOBAL_ASM("asm/FUN_00428924.s")
+GLOBAL_ASM("asm/Dialog_Draw.s")
 
 GLOBAL_ASM("asm/FUN_004289b8.s")
 
@@ -268,7 +268,7 @@ GLOBAL_ASM("asm/FUN_0042dd84.s")
 
 GLOBAL_ASM("asm/Hud_UpdateGameplay.s")
 
-GLOBAL_ASM("asm/FUN_0042f584.s")
+GLOBAL_ASM("asm/Hud_Draw.s")
 
 GLOBAL_ASM("asm/FUN_0042f794.s")
 
@@ -402,7 +402,7 @@ GLOBAL_ASM("asm/FUN_0043786c.s")
 
 GLOBAL_ASM("asm/FUN_0043794c.s")
 
-GLOBAL_ASM("asm/FUN_00437af0.s")
+GLOBAL_ASM("asm/PadMgr_FoldSelect.s")
 
 GLOBAL_ASM("asm/FUN_00437b98.s")
 

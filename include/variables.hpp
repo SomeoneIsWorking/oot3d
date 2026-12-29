@@ -40,6 +40,7 @@ extern TargetRangeParams sTargetRanges[10]; //0x0050ca34
 
 extern Hud gHud; //0x0050af34
 extern MenuPad gMenuPad; //0x0050af0c
+extern PadMgr gPadMgr; //0x0056559c
 extern FileChoose gFileChoose; //0x00504fa0
 // The items, gear and map screens' state words: MENU_SCREEN_CLOSED, or MENU_SCREEN_UP while theirs is up.
 extern struct ItemMenu gItemMenu; //0x005066f8
@@ -72,6 +73,11 @@ extern s32 gGearMenuCellItems[27]; //0x00504e5c
 // writes from SaveContext.equips.equipment each frame.
 extern s32 gGearMenuEquipped[3]; //0x0055b518
 extern struct Touch gTouch; //0x0050bb38
+extern struct ModeSelect* gModeSelect; //0x0050bb50
+// Not 0 while the keyboard or a dialog is up on the touch screen.
+extern s32 gDialogState; //0x005077f4
+// The movie screen's draws of the touch screen by its state.
+extern void* gMovieScreenTouchDraws[5]; //0x00534c94
 extern struct TouchPoint gTouchPoint; //0x005043d4
 // Audio_PlaySoundGeneral's usual frequency and volume scale (1.0) and reverb (0).
 extern f32 gSfxDefaultFreqAndVolScale; //0x0054ac20
@@ -99,12 +105,36 @@ extern f32 gDialogQuadUvs[62][2]; //0x00507e34
 #define MENU_SCREEN_CLOSED 0
 #define MENU_SCREEN_UP 2
 // The ocarina screen (docs/ocarina.md): its state, and the entry of its song list on show, -1 for none.
+extern struct OcarinaScreen gOcarinaScreen; //0x005093e4
 extern s32 gOcarinaScreenState; //0x005093f8
 extern u32 gOcarinaScreenNote; //0x00509410
 extern s32 gOcarinaScreenNoteTouched; //0x00509430
 // 1 while the page's button that turns to the other page works, and while the page takes the stylus.
 extern s32 gOcarinaScreenCanTurn; //0x00509424
 extern s32 gOcarinaScreenTakesStylus; //0x00509428
+// The screen's one batch of quads, both pages' (docs/ocarina.md "Its quads"), and what builds it.
+extern struct QuadBatch* gOcarinaScreenQuads; //0x005093ec
+#define OCARINA_SCREEN_QUADS 108
+extern f32 gOcarinaScreenQuadPositions[108][2]; //0x0050944c
+extern f32 gOcarinaScreenQuadSizes[108][2]; //0x005097ac
+extern f32 gOcarinaScreenQuadUvSizes[108][2]; //0x00509b0c
+extern f32 gOcarinaScreenQuadUvs[108][2]; //0x00509e6c
+// The song list's entries' notes, by entry (docs/ocarina.md "The song list"): how many, their numbers
+// from 0 (L) to 4 (A), and each number's height on the page. OcarinaScreen_PlaceSongNotes draws the
+// shown entry's at x 82, 24 apart, 16 by 16, with quads 39 to 46.
+extern s32 gOcarinaListNoteCounts[12]; //0x004d53c8
+extern s32* gOcarinaListNotes[12]; //0x004d541c
+extern f32 gOcarinaListNoteRows[5]; //0x0050a1cc
+#define OCARINA_LIST_NOTES 8
+#define OCARINA_LIST_NOTES_X 82
+#define OCARINA_LIST_NOTES_PITCH 24
+#define OCARINA_SCREEN_QUAD_LIST_NOTES 39
+// The letters on the play page's five notes, 19 by 22.
+#define OCARINA_SCREEN_QUAD_LETTER_L 67
+#define OCARINA_SCREEN_QUAD_LETTER_R 72
+#define OCARINA_SCREEN_QUAD_LETTER_X 76
+#define OCARINA_SCREEN_QUAD_LETTER_Y 80
+#define OCARINA_SCREEN_QUAD_LETTER_A 84
 #define OCARINA_SCREEN_CLOSED 0
 #define OCARINA_SCREEN_SONG_LIST 4
 // The stylus down on a page's two buttons, until it lifts: the one that puts the ocarina away and
@@ -114,6 +144,9 @@ extern s32 gOcarinaScreenTakesStylus; //0x00509428
 #define OCARINA_SCREEN_PLAY_LEAVE 8
 #define OCARINA_SCREEN_PLAY_TURN 9
 #define OCARINA_SCREEN_PLAY 12
+// The states that show the page notes are played on, a bit each: the rest show the song list. The list turns to it by
+// 7, 10, 11, 12 and it turns to the list by 9, 13, 14, 3, 4; 16 and 15 open and close it, 1 and 2 the list.
+#define OCARINA_SCREEN_PLAY_STATES ((1 << 5) | (1 << 8) | (1 << 9) | (1 << 11) | (1 << 12) | (1 << 13) | (1 << 15) | (1 << 16))
 extern s32 gOcarinaSongListShown; //0x00509404
 // The song list's entries in grid order, four to a row: each an ITEM_SONG_*.
 extern u32 gOcarinaSongListItems[12]; //0x0050a3b0
@@ -124,6 +157,11 @@ extern u8 gOcarinaSongButtons[14][9]; //0x0054c222
 extern u8 gAudioOcarinaInputEnabled; //0x0054ac5c
 extern TopHud gTopHud; //0x004fc648
 extern Minimap gMinimap; //0x004fda6c
+// The right edge of each map's art as Minimap_Update places it, near enough: what a mirrored map
+// and its markers are turned about (x becomes the edge + 10 - x, 0x42AE04). Overworld maps by
+// Minimap.map; dungeons' by map, then room.
+extern f32 gMinimapWidths[24]; //0x004fd02c
+extern s8* gMinimapRoomWidths[10]; //0x004fd004
 extern void* gMenuTextures[26]; //0x0055b490
 // The allocator of graphics objects (menu textures, models): its vtable[2] is alloc(self, size).
 extern void* gGfxAllocator; //0x0055a1f4

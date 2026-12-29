@@ -153,6 +153,26 @@ the functions it calls.
   Forest, z3d-mods' lawn grass).
 - `Gameplay_Draw` calls `Actor_DrawAll` once, at `GAMEPLAY_DRAW_ACTORS_CALL`.
 
+## The screens
+`Graph_DrawFrame` draws both screens with one `Renderer`, top first (read):
+
+| Call | At | What |
+|---|---|---|
+| `Renderer_BindTarget` (0x300588) with `RENDERER_TARGET_TOP` | | the top screen's framebuffer, 240x400 on its side, 480 across its rows with 3D off |
+| the top screen's draws | | |
+| `Renderer_TransferTarget` (0x300240), top | 0x41952C | the display transfer |
+| `Renderer_BindTarget`, `RENDERER_TARGET_TOUCH` | 0x4197EC | the touch screen's, 240x320 |
+| `Renderer_FillBlack` (0x2FFF7C) | 0x419820 | |
+| `TouchScreen2D_BeginLayer0` (0x41EC2C), then 0x41D184, 0x41C4DC, 0x41AF88 | | its layers: the backdrop, the HUD and the pause screens, the ocarina, dialogs |
+| 0x41C3C8 | | the touch screen's fills |
+| `Renderer_TransferTarget`, touch | 0x4198B0 | |
+
+- `TouchScreen2D_BeginLayer0` leaves the backdrop out while `gTouchPoint.backdropHidden` is not 0.
+- `ScreenFill_Queue` (0x2D3F2C) queues every fill by lane: from `SCREEN_FILL_TOUCH_LANE` (6) on they are the
+  touch screen's.
+- So the touch screen's pass can be put on the top screen's framebuffer by binding that at its binding, once the
+  top screen's draws are in it, and moving the transfer after it (z3d-mods `patch/oot3d/one_screen.cpp`).
+
 ## Fades
 
 - A scene's fade-in is the transition's screen fill, not the scene's lights. `PlayState.transitionCtx`

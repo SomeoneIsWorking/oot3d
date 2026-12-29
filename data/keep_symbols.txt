@@ -4883,7 +4883,7 @@
 --keep=FUN_002d3d38
 --keep=FUN_002d3d44
 --keep=FUN_002d3d60
---keep=FUN_002d3f2c
+--keep=ScreenFill_Queue
 --keep=FUN_002d4094
 --keep=FUN_002d4258
 --keep=FUN_002d44a4
@@ -4965,7 +4965,7 @@
 --keep=FUN_002dabe0
 --keep=TextRenderer_Init
 --keep=FUN_002dadd8
---keep=FUN_002dae70
+--keep=Sprite_SetQuad
 --keep=FUN_002db010
 --keep=FUN_002db07c
 --keep=FUN_002db0d8
@@ -5148,7 +5148,7 @@
 --keep=TextObject_Init
 --keep=FUN_002e77e8
 --keep=FUN_002e7818
---keep=FUN_002e78f8
+--keep=ModeSelect_QueueSprite
 --keep=FUN_002e7ae0
 --keep=FUN_002e7ca4
 --keep=FUN_002e7cf4
@@ -5295,7 +5295,7 @@
 --keep=FUN_002f5cd4
 --keep=FUN_002f650c
 --keep=FUN_002f663c
---keep=FUN_002f67d4
+--keep=OcarinaScreen_PlaceSongNotes
 --keep=FUN_002f6944
 --keep=FUN_002f6958
 --keep=FUN_002f6bb4
@@ -5429,7 +5429,7 @@
 --keep=glViewport
 --keep=nngxTransferRenderImage
 --keep=FUN_002ff258
---keep=FUN_002ff26c
+--keep=OcarinaScreen_IsNoteTouched
 --keep=FUN_002ff290
 --keep=FUN_002ff314
 --keep=FUN_002ff488
@@ -5438,7 +5438,7 @@
 --keep=ScopedLock
 --keep=FUN_002ff5d4
 --keep=Allocate
---keep=FUN_002ff8e0
+--keep=Texture_Load
 --keep=FUN_002ffa20
 --keep=FUN_002ffa48
 --keep=FUN_002ffa98
@@ -5446,11 +5446,11 @@
 --keep=Initialize_002ffb10
 --keep=FUN_002ffb3c
 --keep=nngxUpdateState
---keep=FUN_002fff7c
+--keep=Renderer_FillBlack
 --keep=nngxValidateState
---keep=FUN_00300240
+--keep=Renderer_TransferTarget
 --keep=FUN_00300328
---keep=FUN_00300588
+--keep=Renderer_BindTarget
 --keep=FUN_00300620
 --keep=FUN_003006d4
 --keep=MTX44Identity
@@ -10094,7 +10094,7 @@
 --keep=FUN_0041ef94
 --keep=FUN_0041f024
 --keep=FUN_0041f0b4
---keep=FUN_0041f2e4
+--keep=FileChoose_Draw
 --keep=FUN_0041f348
 --keep=glCreateProgram
 --keep=glCreateShader
@@ -10169,7 +10169,7 @@
 --keep=SaveMenu_Draw
 --keep=FUN_00425300
 --keep=FUN_004258ec
---keep=FUN_004258fc
+--keep=OcarinaScreen_GetNote
 --keep=FUN_0042590c
 --keep=FUN_00425ab4
 --keep=OcarinaScreen_Draw
@@ -10190,7 +10190,7 @@
 --keep=FUN_00427c80
 --keep=FUN_00427ca8
 --keep=FUN_00427cc0
---keep=FUN_00428924
+--keep=Dialog_Draw
 --keep=FUN_004289b8
 --keep=FUN_00428ad0
 --keep=FUN_00428c8c
@@ -10233,7 +10233,7 @@
 --keep=FUN_0042dac8
 --keep=FUN_0042dd84
 --keep=Hud_UpdateGameplay
---keep=FUN_0042f584
+--keep=Hud_Draw
 --keep=FUN_0042f794
 --keep=FUN_0042f96c
 --keep=FUN_0042f984
@@ -10303,7 +10303,7 @@
 --keep=FUN_00437764
 --keep=FUN_0043786c
 --keep=FUN_0043794c
---keep=FUN_00437af0
+--keep=PadMgr_FoldSelect
 --keep=FUN_00437b98
 --keep=FUN_00437d30
 --keep=FUN_00437dcc
@@ -10372,7 +10372,7 @@
 --keep=FUN_00441668
 --keep=FUN_004416c4
 --keep=FUN_00441a88
---keep=FUN_00441f08
+--keep=Minimap_Draw
 --keep=FUN_00441f74
 --keep=FUN_00441f84
 --keep=FUN_00441fcc
@@ -10650,7 +10650,7 @@
 --keep=FUN_00456280
 --keep=FUN_00456294
 --keep=FUN_004562c8
---keep=FUN_00456344
+--keep=MessageBox_Init
 --keep=FUN_004563d4
 --keep=FUN_004568fc
 --keep=FUN_00456974
@@ -10842,7 +10842,7 @@
 --keep=FUN_004673c0
 --keep=SaveMenu_Init
 --keep=FUN_00467c20
---keep=FUN_00467ce0
+--keep=OcarinaScreen_Init
 --keep=FUN_00467fa8
 --keep=FUN_00468280
 --keep=FUN_00468328
@@ -10915,7 +10915,7 @@
 --keep=FUN_00477c70
 --keep=FUN_00477cd0
 --keep=Heap_Alloc
---keep=FUN_00477e10
+--keep=MovieScreen_DrawTouch
 --keep=FUN_00477e24
 --keep=Quake_Calc
 --keep=FUN_00478a78
@@ -11340,7 +11340,7 @@
 --keep=FUN_00494cdc
 --keep=FUN_00494ce0
 --keep=FUN_00494dc0
---keep=FUN_00494e80
+--keep=MessageElement_Update
 --keep=FUN_004955c4
 --keep=FUN_004955f8
 --keep=FUN_00495624

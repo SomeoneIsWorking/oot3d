@@ -244,7 +244,7 @@ GLOBAL_ASM("asm/SaveMenu_Init.s")
 
 GLOBAL_ASM("asm/FUN_00467c20.s")
 
-GLOBAL_ASM("asm/FUN_00467ce0.s")
+GLOBAL_ASM("asm/OcarinaScreen_Init.s")
 
 GLOBAL_ASM("asm/FUN_00467fa8.s")
 
@@ -390,7 +390,7 @@ GLOBAL_ASM("asm/FUN_00477cd0.s")
 
 GLOBAL_ASM("asm/Heap_Alloc.s")
 
-GLOBAL_ASM("asm/FUN_00477e10.s")
+GLOBAL_ASM("asm/MovieScreen_DrawTouch.s")
 
 GLOBAL_ASM("asm/FUN_00477e24.s")
 

@@ -91,4 +91,16 @@ typedef struct {
     /* 0x3E4 */ s32 glyphTextureHeight;
 } TextRenderer;
 
+// The message box's own sprites (docs/message.md, "The box's sprites"): the prompt icons a text
+// names and the ocarina's staff are quads of its two sheets, each a Texture.
+typedef struct MessageBox {
+    /* 0x000 */ char unk_000[0x74];
+    /* 0x074 */ char plateSheet[0x54];
+    /* 0x0C8 */ char partsSheet[0x54]; // message/parts.ctxb
+    /* 0x11C */ s32 iconCount;
+    /* 0x120 */ char unk_120[0x04];
+    /* 0x124 */ void* sprites[256]; // by message/sprite.qsp's numbers
+    /* 0x524 */ void* elements[256]; // by message/layout.qly's: 100 the text's icons, 150 the staff's notes
+} MessageBox;
+
 #endif //_Z3DMESSAGE_H_

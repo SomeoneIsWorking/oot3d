@@ -80,6 +80,33 @@ makes one for each piece of text on screen, and the message manager has its own
   + 0x150 (its `patch/oot3d/font_atlas.cpp`). The texture is then a function of the font file
   alone, which a texture pack can replace.
 
+## The box's sprites
+The box (0x44 into `gMessageManager`) draws its plate, a text's prompt icons and the ocarina's staff as quads of
+two sheets, from five files `0x41EF94` reads: `message/plate.ctxb` and `parts.ctxb` (the sheets), `sprite.qsp`,
+`layout.qly`, `anim.qan` and `color.qcl`. All read from the code.
+
+`MessageBox_Init` (0x456344) loads the sheets into the box's two `Texture`s (`Texture_Load`, 0x2FF8E0), then makes
+a sprite for each used record of `sprite.qsp` (0x46A49C) and an element for each of `layout.qly` (0x46A2E4). A record is 40 bytes:
+
+| At | Is |
+|---|---|
+| +0 | u8: used |
+| +1 | u8: its sheet, 1 the plate, 2 the parts |
+| +4 | f32: its middle's x and y in the quad, the quad's width and height |
+| +0x14 | f32: its cell's u, v, width and height, in the sheet's pixels |
+| +0x24 | its colour, RGBA bytes |
+
+Sprites 100 to 134 are the icons and 150 to 154 the staff's notes L, R, Y, X and A, all 16 by 16 of the parts and white.
+`Sprite_SetQuad` (0x2DAE70; r0 the sprite, r1 its texture, r3 its corners' colours, s0 to s7 the middle, the size
+and the cell's two corners as shares of the sheet) gives a sprite its mesh and binds the texture; called again it makes
+the mesh anew in place, so what draws the sprite follows.
+
+An element plays a series of `anim.qan`, which picks its sprite, colour and alpha a frame. `0x4C7F58` sets a text: its
+icon k is element 100 + k, playing series 100 + the icon's number (`0x305980` finds a series, `0x305950` starts it). `0x494DC8`
+sets the staff's note at a place: element 150 + the place, series 150 + the note played and 170 + the note still to play,
+the same sprite in grey. `MessageElement_Update` (0x494E80; r0 the element, s0 the time) steps the series and hands its sprite's mesh to the
+element's models, each frame the element is drawn, just before.
+
 ## The message file
 `romfs:/message/us/us.qm` (`QM`), read from the USA file and written back byte for byte by
 z3d-mods' `tools/z3dmods/qm.py`:

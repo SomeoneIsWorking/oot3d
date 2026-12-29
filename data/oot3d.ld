@@ -19820,9 +19820,9 @@ text 0x00100000
 	{
 		* (i.FUN_002d3d60)
 	}
-	FUN_002d3f2c 0x002d3f2c
+	ScreenFill_Queue 0x002d3f2c
 	{
-		* (i.FUN_002d3f2c)
+		* (i.ScreenFill_Queue)
 	}
 	FUN_002d4094 0x002d4094
 	{
@@ -20148,9 +20148,9 @@ text 0x00100000
 	{
 		* (i.FUN_002dadd8)
 	}
-	FUN_002dae70 0x002dae70
+	Sprite_SetQuad 0x002dae70
 	{
-		* (i.FUN_002dae70)
+		* (i.Sprite_SetQuad)
 	}
 	FUN_002db010 0x002db010
 	{
@@ -20904,9 +20904,9 @@ text 0x00100000
 	{
 		* (i.FUN_002e7818)
 	}
-	FUN_002e78f8 0x002e78f8
+	ModeSelect_QueueSprite 0x002e78f8
 	{
-		* (i.FUN_002e78f8)
+		* (i.ModeSelect_QueueSprite)
 	}
 	FUN_002e7ae0 0x002e7ae0
 	{
@@ -21496,9 +21496,9 @@ text 0x00100000
 	{
 		* (i.FUN_002f663c)
 	}
-	FUN_002f67d4 0x002f67d4
+	OcarinaScreen_PlaceSongNotes 0x002f67d4
 	{
-		* (i.FUN_002f67d4)
+		* (i.OcarinaScreen_PlaceSongNotes)
 	}
 	FUN_002f6944 0x002f6944
 	{
@@ -22036,9 +22036,9 @@ text 0x00100000
 	{
 		* (i.FUN_002ff258)
 	}
-	FUN_002ff26c 0x002ff26c
+	OcarinaScreen_IsNoteTouched 0x002ff26c
 	{
-		* (i.FUN_002ff26c)
+		* (i.OcarinaScreen_IsNoteTouched)
 	}
 	FUN_002ff290 0x002ff290
 	{
@@ -22072,9 +22072,9 @@ text 0x00100000
 	{
 		* (i.Allocate)
 	}
-	FUN_002ff8e0 0x002ff8e0
+	Texture_Load 0x002ff8e0
 	{
-		* (i.FUN_002ff8e0)
+		* (i.Texture_Load)
 	}
 	FUN_002ffa20 0x002ffa20
 	{
@@ -22104,25 +22104,25 @@ text 0x00100000
 	{
 		* (i.nngxUpdateState)
 	}
-	FUN_002fff7c 0x002fff7c
+	Renderer_FillBlack 0x002fff7c
 	{
-		* (i.FUN_002fff7c)
+		* (i.Renderer_FillBlack)
 	}
 	nngxValidateState 0x00300084
 	{
 		* (i.nngxValidateState)
 	}
-	FUN_00300240 0x00300240
+	Renderer_TransferTarget 0x00300240
 	{
-		* (i.FUN_00300240)
+		* (i.Renderer_TransferTarget)
 	}
 	FUN_00300328 0x00300328
 	{
 		* (i.FUN_00300328)
 	}
-	FUN_00300588 0x00300588
+	Renderer_BindTarget 0x00300588
 	{
-		* (i.FUN_00300588)
+		* (i.Renderer_BindTarget)
 	}
 	FUN_00300620 0x00300620
 	{
@@ -40920,9 +40920,9 @@ text 0x00100000
 	{
 		* (i.FUN_0041f0b4)
 	}
-	FUN_0041f2e4 0x0041f2e4
+	FileChoose_Draw 0x0041f2e4
 	{
-		* (i.FUN_0041f2e4)
+		* (i.FileChoose_Draw)
 	}
 	FUN_0041f348 0x0041f348
 	{
@@ -41224,9 +41224,9 @@ text 0x00100000
 	{
 		* (i.FUN_004258ec)
 	}
-	FUN_004258fc 0x004258fc
+	OcarinaScreen_GetNote 0x004258fc
 	{
-		* (i.FUN_004258fc)
+		* (i.OcarinaScreen_GetNote)
 	}
 	FUN_0042590c 0x0042590c
 	{
@@ -41308,9 +41308,9 @@ text 0x00100000
 	{
 		* (i.FUN_00427cc0)
 	}
-	FUN_00428924 0x00428924
+	Dialog_Draw 0x00428924
 	{
-		* (i.FUN_00428924)
+		* (i.Dialog_Draw)
 	}
 	FUN_004289b8 0x004289b8
 	{
@@ -41480,9 +41480,9 @@ text 0x00100000
 	{
 		* (i.Hud_UpdateGameplay)
 	}
-	FUN_0042f584 0x0042f584
+	Hud_Draw 0x0042f584
 	{
-		* (i.FUN_0042f584)
+		* (i.Hud_Draw)
 	}
 	FUN_0042f794 0x0042f794
 	{
@@ -41768,9 +41768,9 @@ text 0x00100000
 	{
 		* (i.FUN_0043794c)
 	}
-	FUN_00437af0 0x00437af0
+	PadMgr_FoldSelect 0x00437af0
 	{
-		* (i.FUN_00437af0)
+		* (i.PadMgr_FoldSelect)
 	}
 	FUN_00437b98 0x00437b98
 	{
@@ -42044,9 +42044,9 @@ text 0x00100000
 	{
 		* (i.FUN_00441a88)
 	}
-	FUN_00441f08 0x00441f08
+	Minimap_Draw 0x00441f08
 	{
-		* (i.FUN_00441f08)
+		* (i.Minimap_Draw)
 	}
 	FUN_00441f74 0x00441f74
 	{
@@ -43172,9 +43172,9 @@ text 0x00100000
 	{
 		* (i.FUN_004562c8)
 	}
-	FUN_00456344 0x00456344
+	MessageBox_Init 0x00456344
 	{
-		* (i.FUN_00456344)
+		* (i.MessageBox_Init)
 	}
 	FUN_004563d4 0x004563d4
 	{
@@ -43940,9 +43940,9 @@ text 0x00100000
 	{
 		* (i.FUN_00467c20)
 	}
-	FUN_00467ce0 0x00467ce0
+	OcarinaScreen_Init 0x00467ce0
 	{
-		* (i.FUN_00467ce0)
+		* (i.OcarinaScreen_Init)
 	}
 	FUN_00467fa8 0x00467fa8
 	{
@@ -44232,9 +44232,9 @@ text 0x00100000
 	{
 		* (i.Heap_Alloc)
 	}
-	FUN_00477e10 0x00477e10
+	MovieScreen_DrawTouch 0x00477e10
 	{
-		* (i.FUN_00477e10)
+		* (i.MovieScreen_DrawTouch)
 	}
 	FUN_00477e24 0x00477e24
 	{
@@ -45936,9 +45936,9 @@ text 0x00100000
 	{
 		* (i.FUN_00494dc0)
 	}
-	FUN_00494e80 0x00494e80
+	MessageElement_Update 0x00494e80
 	{
-		* (i.FUN_00494e80)
+		* (i.MessageElement_Update)
 	}
 	FUN_004955c4 0x004955c4
 	{

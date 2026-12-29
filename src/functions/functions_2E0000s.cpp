@@ -194,7 +194,7 @@ GLOBAL_ASM("asm/FUN_002e77e8.s")
 
 GLOBAL_ASM("asm/FUN_002e7818.s")
 
-GLOBAL_ASM("asm/FUN_002e78f8.s")
+GLOBAL_ASM("asm/ModeSelect_QueueSprite.s")
 
 GLOBAL_ASM("asm/FUN_002e7ae0.s")
 
@@ -488,7 +488,7 @@ GLOBAL_ASM("asm/FUN_002f650c.s")
 
 GLOBAL_ASM("asm/FUN_002f663c.s")
 
-GLOBAL_ASM("asm/FUN_002f67d4.s")
+GLOBAL_ASM("asm/OcarinaScreen_PlaceSongNotes.s")
 
 GLOBAL_ASM("asm/FUN_002f6944.s")
 
@@ -752,7 +752,7 @@ GLOBAL_ASM("asm/nngxTransferRenderImage.s")
 
 GLOBAL_ASM("asm/FUN_002ff258.s")
 
-GLOBAL_ASM("asm/FUN_002ff26c.s")
+GLOBAL_ASM("asm/OcarinaScreen_IsNoteTouched.s")
 
 GLOBAL_ASM("asm/FUN_002ff290.s")
 
@@ -770,7 +770,7 @@ GLOBAL_ASM("asm/FUN_002ff5d4.s")
 
 GLOBAL_ASM("asm/Allocate.s")
 
-GLOBAL_ASM("asm/FUN_002ff8e0.s")
+GLOBAL_ASM("asm/Texture_Load.s")
 
 GLOBAL_ASM("asm/FUN_002ffa20.s")
 
@@ -786,4 +786,4 @@ GLOBAL_ASM("asm/FUN_002ffb3c.s")
 
 GLOBAL_ASM("asm/nngxUpdateState.s")
 
-GLOBAL_ASM("asm/FUN_002fff7c.s")
+GLOBAL_ASM("asm/Renderer_FillBlack.s")

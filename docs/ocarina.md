@@ -65,6 +65,23 @@ The One Screen's copy is each page's quads moved and scaled as a whole: the play
 (280, 8), the song list at 0.85 from (64, 18) (its `config/layout.json`), so a point on the copy
 is the page's point with that undone; X's and Y's notes change places on the copy.
 
+## Its quads
+Both pages are one batch of 108 quads, `gOcarinaScreenQuads` (0x5093EC), built by `OcarinaScreen_Init` (0x467CE0)
+from `gOcarinaScreenQuadPositions` and the tables after it; each page's update shows its own and hides the rest
+(read, and the tables dumped):
+
+| Quads | What |
+|---|---|
+| 32 to 34, 48, 49, 51 to 57, 86, 87 | the bars, the title and BACK with its lit form |
+| 73 to 76, 97, 98, 105 | X's note: its rim, light and press |
+| 77 to 80, 99, 100, 106 | Y's note, the same |
+| 67, 72, 76, 80, 84 | the five notes' letters: L, R, X, Y, A (read) |
+| 39 to 46 | the song list's row of notes, the shown song's (read; see below) |
+
+X's note is 49 right and 54 above Y's.
+
+`OcarinaScreen_Init` reads r6 as its caller left it: an override has to call it with r6 untouched.
+
 ## The song list
 Twelve entries, four to a row. The cursor's column and row are the words at 0x5093FC and
 0x509400, and `gOcarinaSongListShown` (0x509404) is the entry on show, column + row * 4 (live:
@@ -81,6 +98,11 @@ A song is learned when its bit is set in `inventory.questItems`: `QUEST_SONG_MIN
 `QUEST_SONG_STORMS` (17), the same order as `ITEM_SONG_MINUET` to `ITEM_SONG_STORMS`. Live: bits
 12 to 17 written, the six non-warp entries show their tablets and the warp songs a bare note.
 
+`OcarinaScreen_PlaceSongNotes` (0x2F67D4) lays out the shown song's notes: `gOcarinaListNoteCounts` (0x4D53C8)
+and `gOcarinaListNotes` (0x4D541C) give each entry its count and its list, a note is a 16x16 quad at
+x 82 + 24 * i and the row of `gOcarinaListNoteRows` (0x50A1CC) for its button; a hidden one is moved off the screen
+(read).
+
 Not seen: `gOcarinaSongListShown` on an entry that is not learned (read: -1).
 
 ## Notes
@@ -96,6 +118,11 @@ takes them (read: 0x43C1EC returns 2 and the object's +0x44 is set):
 | A4 | Y (`PAD_Y`) | 2 |
 | B4 | X (`PAD_X`) | 3 |
 | D5 | A (`PAD_A`) | 4 |
+
+Before it, `PadMgr_RequestPadData` asks `OcarinaScreen_IsNoteTouched` (0x2FF26C, its call at +0x78) and, told yes,
+takes `OcarinaScreen_GetNote` (0x4258FC) in place of the pad's word (`gPadMgr.held`, 0x5655A0). It asks again at
++0x104 and only then lets the stick bend the note. The screen's own note comes from the stylus and from
+`gMenuPad`, one at a time, once an update (0x2F5CD4) (read).
 
 `gAudioOcarinaInputEnabled` (0x54AC5C) reads 1 on the play page (live).
 
