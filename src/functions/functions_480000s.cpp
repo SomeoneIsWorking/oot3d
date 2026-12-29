@@ -100,7 +100,7 @@ GLOBAL_ASM("asm/FUN_00484d94.s")
 
 GLOBAL_ASM("asm/FUN_00484e10.s")
 
-GLOBAL_ASM("asm/FUN_00484f3c.s")
+GLOBAL_ASM("asm/LensFlare_DrawPiece.s")
 
 GLOBAL_ASM("asm/FUN_00484fec.s")
 

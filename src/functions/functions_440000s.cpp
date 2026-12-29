@@ -114,7 +114,7 @@ GLOBAL_ASM("asm/FUN_00447128.s")
 
 GLOBAL_ASM("asm/FUN_00447150.s")
 
-GLOBAL_ASM("asm/FUN_0044735c.s")
+GLOBAL_ASM("asm/FileSelect_LoadSlot.s")
 
 GLOBAL_ASM("asm/FUN_00447534.s")
 

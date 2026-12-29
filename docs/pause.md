@@ -218,3 +218,11 @@ and SELECT from the play input and turns their press into B and `Frontend_Reques
 Read each tick, a screen's state word opening is 13 13 13 13 1 2 (13 while the top screen dims)
 and closing 14 14 14 14 0 (z3d-mods run st1); the gear and map screens' words read 10 while they
 close, 10 10 10 10 0 (runs gst, mst).
+
+## The boss gallery's page
+
+`BossRush_Init` (0x44F630) and the pages like it draw sprites of `gScreenSprites` (0x5C3F58): two lists of 256 pointers,
+the top screen's at +0xD30 and the touch screen's at +0x1130 (0x307840 reads sprite `n` of list `l` there). A
+`ScreenSprite` is shown while its +0x6C is not 0 and stands at +0x80, with its animation's place at +0x30. Quit is the
+touch screen's sprites 55 to 58 (a button's sprites are hit-tested by their shown place, +0x3C of what +0x64
+points to: `BossGallery_Update`, 0x41D3F8, 0x2FD7D4 to 0x2FD82C), at (0, 202): with sprite 58 hidden in the running game its plate goes.

@@ -149,6 +149,10 @@ the functions it calls.
   calls `Lights_DrawRoom(lights, room model's lights)` (0x340F44; the model's lights are its +0x14,
   then +0x10). No light scale, no `modelEnv` step. A model lit this way matches the ground under it
   (z3d-mods' lawn grass, Kokiri Forest).
+- `Gameplay_Draw` draws the rooms with `Room_Draw(play, room)` (0x2D9560), once for the current and once for the
+  previous: every model of the room goes to `ModelQueue_Add`, none culled. `FUN_00317e30` (0x317E30) makes a
+  room's models as it loads, one a model of a mesh entry, moved to the entry's centre; the entry's radius is not
+  read. A model's parts (`MODEL_PARTS`) keep its CMB manager, and the manager its CMB's data, the room file's own.
 - A model made but not drawn by an actor showed only once its `MODEL_DRAWN` byte was 1 (Kokiri
   Forest, z3d-mods' lawn grass).
 - `Gameplay_Draw` calls `Actor_DrawAll` once, at `GAMEPLAY_DRAW_ACTORS_CALL`.
@@ -167,6 +171,14 @@ the functions it calls.
 | 0x41C3C8 | | the touch screen's fills |
 | `Renderer_TransferTarget`, touch | 0x4198B0 | |
 
+- The top screen's draws (0x300328) go in five passes of `Renderer_Begin2D(renderer, camera, view)` (0x2FC258:
+  the calls at 0x3003C8, 0x300438, 0x300478, 0x3004B8, 0x300504) and five of `Renderer_Begin3D` (0x2FC300).
+  Both hand the camera's matrices to `Camera2D_SetMatrices`; the 2D one's projection is x 0 to 400, y 0
+  to 240, kept from frame to frame; for the screen on its side its first row is clip x, from y, and its
+  second clip y, from x.
+- The lens flare (0x2D97E4) puts the sun on the screen with `FUN_00484d94`, reads the depth buffer
+  there, and draws its 13 pieces along the line through (200, 120) with `LensFlare_DrawPiece(flare,
+  place, piece, size, alpha)` (0x484F3C, its one call at 0x2D9B24), in the 2D pass's pixels.
 - `TouchScreen2D_BeginLayer0` leaves the backdrop out while `gTouchPoint.backdropHidden` is not 0.
 - `ScreenFill_Queue` (0x2D3F2C) queues every fill by lane: from `SCREEN_FILL_TOUCH_LANE` (6) on they are the
   touch screen's.

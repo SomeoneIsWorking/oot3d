@@ -180,7 +180,7 @@ GLOBAL_ASM("asm/FUN_00427c80.s")
 
 GLOBAL_ASM("asm/FUN_00427ca8.s")
 
-GLOBAL_ASM("asm/FUN_00427cc0.s")
+GLOBAL_ASM("asm/Dialog_Update.s")
 
 GLOBAL_ASM("asm/Dialog_Draw.s")
 

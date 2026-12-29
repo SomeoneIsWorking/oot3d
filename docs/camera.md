@@ -32,6 +32,21 @@ Findings from z3d-mods (its right-stick free camera), checked on the USA build i
   `pos` becomes the hit point plus the polygon's normal, `poly` and `bgId` name the polygon and
   the result is `bgId + 1`. Otherwise `pos` moves one unit back toward `from` and the result is 0.
 
+## The view's projections
+- `View_ApplyPerspective(view, flags)` (0x478DEC, N64 `View_ApplyPerspective`) sets the viewport and the
+  letterbox's scissor from the view's four sides, then builds three projections in the view: +0x54 from
+  `fovy`, `zNear`, `zFar` (its first store at 0x478F2C), +0x94 with a zFar of 56000 and the fovy at +0x20
+  while the byte at +0x1DB is set (0x478FD4), +0xD4 with a fovy of 45.4 (0x479058). Its aspect is the
+  sides' (400 / 240), kept at +0x24. The function at 0x471B84 (N64 `View_Apply`: the flags are
+  `view->flags & mask | mask >> 4`, 0x471B88) tail-calls it unless flag 8 asks for the orthographic one
+  at 0x471B9C.
+- `View_ApplyTo(view, mask)` (0x463CF8, N64 `View_ApplyTo`) does the same for the view that a scene
+  transition's draw gets, on `Gameplay_Draw`'s stack: its one call is 0x2E2750. Flag 1 the viewing
+  matrix, 2 the viewport, 4 the perspective, 8 the orthographic one.
+- Scaling the first two rows of the three matrices after either widens what the view shows and nothing
+  else: culling, the lights and `FUN_00368cc0` read the product `Gameplay_Draw` stores at play +0x5BB4
+  after the call (0x2E26E0). z3d-mods, five window shapes from 4:3 to 632x1364.
+
 ## The view's distortion
 - The N64 game's view distortion (hot rooms, under water) keeps its fields in `View` +0x1A4 to
   +0x1D7: `distortionOrientation` and `distortionScale` (the target), `curDistortionOrientation`

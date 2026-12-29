@@ -20040,9 +20040,9 @@ text 0x00100000
 	{
 		* (i.FUN_002d9490)
 	}
-	FUN_002d9560 0x002d9560
+	Room_Draw 0x002d9560
 	{
-		* (i.FUN_002d9560)
+		* (i.Room_Draw)
 	}
 	FUN_002d960c 0x002d960c
 	{
@@ -20784,9 +20784,9 @@ text 0x00100000
 	{
 		* (i.FUN_002e6344)
 	}
-	FUN_002e63c8 0x002e63c8
+	FileSelect_IsMasterQuest 0x002e63c8
 	{
-		* (i.FUN_002e63c8)
+		* (i.FileSelect_IsMasterQuest)
 	}
 	FUN_002e63e4 0x002e63e4
 	{
@@ -21844,13 +21844,13 @@ text 0x00100000
 	{
 		* (i.FUN_002fc1dc)
 	}
-	FUN_002fc258 0x002fc258
+	Renderer_Begin2D 0x002fc258
 	{
-		* (i.FUN_002fc258)
+		* (i.Renderer_Begin2D)
 	}
-	FUN_002fc300 0x002fc300
+	Renderer_Begin3D 0x002fc300
 	{
-		* (i.FUN_002fc300)
+		* (i.Renderer_Begin3D)
 	}
 	sprintf 0x002fc3a8
 	{
@@ -40872,9 +40872,9 @@ text 0x00100000
 	{
 		* (i.FUN_0041d3c4)
 	}
-	FUN_0041d3f8 0x0041d3f8
+	BossGallery_Update 0x0041d3f8
 	{
-		* (i.FUN_0041d3f8)
+		* (i.BossGallery_Update)
 	}
 	TopHud_Update 0x0041decc
 	{
@@ -41304,9 +41304,9 @@ text 0x00100000
 	{
 		* (i.FUN_00427ca8)
 	}
-	FUN_00427cc0 0x00427cc0
+	Dialog_Update 0x00427cc0
 	{
-		* (i.FUN_00427cc0)
+		* (i.Dialog_Update)
 	}
 	Dialog_Draw 0x00428924
 	{
@@ -42216,9 +42216,9 @@ text 0x00100000
 	{
 		* (i.FUN_00447150)
 	}
-	FUN_0044735c 0x0044735c
+	FileSelect_LoadSlot 0x0044735c
 	{
-		* (i.FUN_0044735c)
+		* (i.FileSelect_LoadSlot)
 	}
 	FUN_00447534 0x00447534
 	{
@@ -43648,9 +43648,9 @@ text 0x00100000
 	{
 		* (i.FUN_00463524)
 	}
-	FUN_00463cf8 0x00463cf8
+	View_ApplyTo 0x00463cf8
 	{
-		* (i.FUN_00463cf8)
+		* (i.View_ApplyTo)
 	}
 	FUN_0046421c 0x0046421c
 	{
@@ -44256,9 +44256,9 @@ text 0x00100000
 	{
 		* (i.FUN_00478d94)
 	}
-	FUN_00478dec 0x00478dec
+	View_ApplyPerspective 0x00478dec
 	{
-		* (i.FUN_00478dec)
+		* (i.View_ApplyPerspective)
 	}
 	FUN_004792a4 0x004792a4
 	{
@@ -44824,9 +44824,9 @@ text 0x00100000
 	{
 		* (i.FUN_00484e10)
 	}
-	FUN_00484f3c 0x00484f3c
+	LensFlare_DrawPiece 0x00484f3c
 	{
-		* (i.FUN_00484f3c)
+		* (i.LensFlare_DrawPiece)
 	}
 	FUN_00484fec 0x00484fec
 	{

@@ -134,7 +134,7 @@ GLOBAL_ASM("asm/FUN_002e631c.s")
 
 GLOBAL_ASM("asm/FUN_002e6344.s")
 
-GLOBAL_ASM("asm/FUN_002e63c8.s")
+GLOBAL_ASM("asm/FileSelect_IsMasterQuest.s")
 
 GLOBAL_ASM("asm/FUN_002e63e4.s")
 
@@ -656,9 +656,9 @@ GLOBAL_ASM("asm/FUN_002fc114.s")
 
 GLOBAL_ASM("asm/FUN_002fc1dc.s")
 
-GLOBAL_ASM("asm/FUN_002fc258.s")
+GLOBAL_ASM("asm/Renderer_Begin2D.s")
 
-GLOBAL_ASM("asm/FUN_002fc300.s")
+GLOBAL_ASM("asm/Renderer_Begin3D.s")
 
 GLOBAL_ASM("asm/sprintf.s")
 

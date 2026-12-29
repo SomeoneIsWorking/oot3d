@@ -38,7 +38,7 @@ Called from play with `fileSelect` 0, outside the pause screen, it writes a file
 a restart (z3d-mods' autosave: runs oot-as2, oot-as3).
 
 ## Loading a file
-File select's load (0x44735C) copies the slot's buffer, 0x14DC bytes, into `gSaveContext`
+File select's load (0x44735C, `FileSelect_LoadSlot`) copies the slot's buffer, 0x14DC bytes, into `gSaveContext`
 (`__aeabi_memcpy4`), checks the sum and tail-branches (0x4474F4) to `FileSelect_LoadGame`
 (0x449DEC). That calls `Sram_OpenSave` (0x44FBD4, its only caller: 0x449E04) and then sets
 `gameMode` 0, the next state `Gameplay_Init` (0x4352F0, 0x8038 bytes), `respawnFlag` 0 and

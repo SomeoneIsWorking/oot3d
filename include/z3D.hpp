@@ -39,7 +39,13 @@ typedef struct {
     /* 0x030 */ Vec3f  eye;
     /* 0x03C */ Vec3f  lookAt;
     /* 0x048 */ Vec3f  up;
-    /* 0x054 */ char   unk_54[0x150];
+    // The projections View_ApplyPerspective builds from fovy and the screen's sides, row major, for
+    // the screen turned on its side: the first row is clip x, from the view's across, the second clip
+    // y, from its up.
+    /* 0x054 */ f32    projection[4][4];
+    /* 0x094 */ f32    farProjection[4][4];   // zFar 56000, and its own fovy while +0x1DB is set
+    /* 0x0D4 */ f32    fixedProjection[4][4]; // fovy 45.4, always
+    /* 0x114 */ char   unk_114[0x090];
     // The view's distortion (hot rooms, under water; docs/camera.md "The view's distortion"): the
     // camera's update sets the target, View_StepDistortion steps the current one toward it in
     // the draw.
@@ -337,6 +343,9 @@ typedef struct TopHud {
 #define TOP_HUD_QUAD_A_LABEL 1
 #define TOP_HUD_QUAD_PLAYER 2 // the map's marker of the player
 #define TOP_HUD_QUAD_ENTRANCE 3 // and of where they came in
+// A word that blinks near the foot, eight frames on and eight off, 64 by 18; while it is not shown
+// FUN_0042bf00 puts its corners at x 400, just past the screen.
+#define TOP_HUD_QUAD_BLINKING 4
 #define TOP_HUD_QUAD_B_RING 7
 #define TOP_HUD_B_RING_HIDDEN_X 420.0f
 #define TOP_HUD_B_RING_HIDDEN_Y 240.0f
@@ -413,6 +422,8 @@ typedef struct FileChoose {
 #define FILE_CHOOSE_QUAD_BACK_LIT 118 // to 120: the BACK button lit
 #define FILE_CHOOSE_QUAD_BACK 173 // and 174: the BACK button
 
+// Dialog_Update's call that copies Link into the name being entered (outside Japanese, which copies its own).
+#define DIALOG_UPDATE_DEFAULT_NAME 0x1F8
 #define DIALOG_QUADS 62
 #define DIALOG_QUAD_BACK_LIT 57 // to 59: the BACK button lit
 #define DIALOG_QUAD_BACK 60 // and 61: the BACK button
@@ -538,6 +549,39 @@ typedef struct MovieScreen {
 #define PAUSE_BACK_TOUCH_X 4
 #define PAUSE_BACK_TOUCH_WIDTH 52
 #define PAUSE_BACK_TOUCH_HEIGHT 32
+
+// A sprite as it is shown; a button is hit-tested by its place here (0x2FD7D4 to 0x2FD82C).
+typedef struct ScreenSpriteShown {
+    /* 0x00 */ char unk_00[0x3C];
+    /* 0x3C */ f32 place[2];
+} ScreenSpriteShown;
+
+// A sprite of gScreenSprites, by the touch screen's pixels.
+typedef struct ScreenSprite {
+    /* 0x00 */ char unk_00[0x30];
+    /* 0x30 */ f32 animated[2]; // its place as its animation has it
+    /* 0x38 */ char unk_38[0x2C];
+    /* 0x64 */ ScreenSpriteShown* shown;
+    /* 0x68 */ char unk_68[0x04];
+    /* 0x6C */ u8 visible;
+    /* 0x6D */ char unk_6D[0x13];
+    /* 0x80 */ f32 place[2];
+    /* 0x88 */ char unk_88[0x2C];
+} ScreenSprite; // size 0xB4
+
+// The sprites the boss gallery's page and others are made of, each screen's by number, NULL where
+// there is none (0x468E90 and 0x307840 read them so).
+typedef struct ScreenSprites {
+    /* 0x0000 */ char unk_0000[0xD30];
+    /* 0x0D30 */ ScreenSprite* top[256];
+    /* 0x1130 */ ScreenSprite* touch[256];
+} ScreenSprites;
+
+// The boss gallery's Quit: its plate's and word's sprites, 58 by 38 at (0, 202).
+#define SCREEN_SPRITE_BOSS_QUIT 55
+#define SCREEN_SPRITES_BOSS_QUIT 4
+// BossGallery_Update keeps the stylus's y at +8 of what is at +0x3F4 of its page, x at +4 before it.
+#define BOSS_GALLERY_UPDATE_STYLUS 0x114
 
 // The gear screen (gGearMenu): built once with the pause menus (PauseMenus_Init calls
 // GearMenu_Init); gGearMenuState is its +0x18.
@@ -1130,6 +1174,15 @@ extern PlayState* gPlayState; //0x0050AF34
 #define CMB_MANAGER_OWNER 0x38
 // The GPU address of a CMB manager's uploaded vertex arrays, the positions first.
 #define CMB_MANAGER_VERTICES 0x2C
+// The CMB a manager was made with, and a CMB's name, 16 bytes.
+#define CMB_MANAGER_CMB 0x0
+#define CMB_NAME 0x10
+// A model's parts (a pointer), and in them the CMB manager they were made from.
+#define MODEL_PARTS 0x4
+#define MODEL_PARTS_CMB_MANAGER 0x0
+// Room_Draw's call of ModelQueue_Add on each of a room's models, from its start; made when the
+// model is there (blne).
+#define ROOM_DRAW_QUEUE_CALL 0x7C
 // The model factory: its context for a model made with `shared` set, and its vtable's create.
 #define MODEL_FACTORY_SHARED_CONTEXT 0x8
 #define MODEL_FACTORY_CREATE_ENTRY 0x8

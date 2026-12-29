@@ -98,7 +98,7 @@ GLOBAL_ASM("asm/FUN_00463510.s")
 
 GLOBAL_ASM("asm/FUN_00463524.s")
 
-GLOBAL_ASM("asm/FUN_00463cf8.s")
+GLOBAL_ASM("asm/View_ApplyTo.s")
 
 GLOBAL_ASM("asm/FUN_0046421c.s")
 
@@ -402,7 +402,7 @@ GLOBAL_ASM("asm/FUN_00478ab4.s")
 
 GLOBAL_ASM("asm/FUN_00478d94.s")
 
-GLOBAL_ASM("asm/FUN_00478dec.s")
+GLOBAL_ASM("asm/View_ApplyPerspective.s")
 
 GLOBAL_ASM("asm/FUN_004792a4.s")
 

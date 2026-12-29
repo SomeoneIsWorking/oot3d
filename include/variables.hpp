@@ -76,6 +76,11 @@ extern struct Touch gTouch; //0x0050bb38
 extern struct ModeSelect* gModeSelect; //0x0050bb50
 // Not 0 while the keyboard or a dialog is up on the touch screen.
 extern s32 gDialogState; //0x005077f4
+// File select's files, three of the game and three of Master Quest: not 0 for one that is there, and each as
+// it is on the card (a SaveContext up to its checksum), SAVE_SLOT_SIZE apart.
+extern u8 gQuest[0x20]; //0x00587934 // the quest chosen at the title: FileSelect_IsMasterQuest
+extern s32 gSaveSlotsUsed[2 * SAVE_SLOTS]; //0x0055bea8
+extern u8 gSaveSlots[2 * SAVE_SLOTS][SAVE_SLOT_SIZE]; //0x0055bec0
 // The movie screen's draws of the touch screen by its state.
 extern void* gMovieScreenTouchDraws[5]; //0x00534c94
 extern struct TouchPoint gTouchPoint; //0x005043d4
@@ -174,6 +179,7 @@ extern u8 gModelSystem[]; //0x005be5b8
 // The allocator ModelFactory_Create makes a model's lights with: vtable[3] as gResourceAllocator's.
 extern void* gModelLightsAllocator; //0x0055a1a8
 extern MessageManager gMessageManager; //0x005c1878
+extern ScreenSprites gScreenSprites; //0x005c3f58
 
 extern GameInfo* gGameInfo;
 

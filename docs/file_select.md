@@ -34,6 +34,16 @@ touch screen's layer 0 (read).
 Found from the corners (four x, y, z vertices a quad) in the heap at file select, a write watch on
 them while the screen opened (0x46B128), and the call at 0x46B144.
 
+## The files, and a new one's name
+
+`gSaveSlots` (0x55BEC0) holds the six files as they are on the card, 0x15C4 apart, and `gSaveSlotsUsed` (0x55BEA8) a word
+for each that is not 0 when it is there: three of the game, then three of Master Quest. `FileSelect_LoadSlot`
+(0x44735C) adds three to its slot when `FileSelect_IsMasterQuest(gQuest)`, and copies one into `gSaveContext`.
+
+The keyboard is the dialog's: `Dialog_Update` (0x427CC0) fills the name being entered (0x55BE4C, UTF-16) with the
+language's own Link as it opens, four letters by the call at `DIALOG_UPDATE_DEFAULT_NAME` or three in Japanese, and
+draws a letter for each.
+
 ## The dialog's quads
 
 What is said over a screen ("Save completed.", a question with its answers) is one object at
@@ -51,7 +61,7 @@ Graph_DrawFrame draws the touch screen in four 2D layers, `TouchScreen2D_BeginLa
 +0x1C4, +0x1F0 and +0x1B8, always on `gTouchCamera2D` (0x5C58D8), as `TouchScreen2D_Begin` and
 `FUN_0042a300` do. That camera is not the touch screen's alone: it is the renderer's one 2D
 camera (+0x7320 of the object at 0x5BE5B8), and the top screen's draws set it too, through
-`FUN_002fc258` and `FUN_002fc300` (calls at 0x2FC2A8 and 0x2FC34C), each handing it a projection
+`Renderer_Begin2D` and `Renderer_Begin3D` (calls at 0x2FC2A8 and 0x2FC34C), each handing it a projection
 kept from frame to frame (+0 of the matrices in r1): the top screen's 2D one (clip y = 1 - x / 200)
 and its 3D perspective, several times a frame (a ring of every call's camera, matrix, caller and
 clip y scale, z3d-mods pauseframe 2026-12-08). Only the four layers' (and those two functions')

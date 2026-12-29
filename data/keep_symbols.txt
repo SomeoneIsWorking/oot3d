@@ -4938,7 +4938,7 @@
 --keep=FUN_002d8408
 --keep=Camera_Update
 --keep=FUN_002d9490
---keep=FUN_002d9560
+--keep=Room_Draw
 --keep=FUN_002d960c
 --keep=FUN_002d9664
 --keep=FUN_002d9688
@@ -5118,7 +5118,7 @@
 --keep=FUN_002e62dc
 --keep=FUN_002e631c
 --keep=FUN_002e6344
---keep=FUN_002e63c8
+--keep=FileSelect_IsMasterQuest
 --keep=FUN_002e63e4
 --keep=FUN_002e63ec
 --keep=FUN_002e63f8
@@ -5381,8 +5381,8 @@
 --keep=MountSaveData
 --keep=FUN_002fc114
 --keep=FUN_002fc1dc
---keep=FUN_002fc258
---keep=FUN_002fc300
+--keep=Renderer_Begin2D
+--keep=Renderer_Begin3D
 --keep=sprintf
 --keep=FUN_002fc3e4
 --keep=FUN_002fc3f0
@@ -10082,7 +10082,7 @@
 --keep=FUN_0041d0e4
 --keep=TouchScreen2D_BeginLayer1
 --keep=FUN_0041d3c4
---keep=FUN_0041d3f8
+--keep=BossGallery_Update
 --keep=TopHud_Update
 --keep=FUN_0041e2ac
 --keep=FUN_0041e61c
@@ -10189,7 +10189,7 @@
 --keep=FUN_00427a70
 --keep=FUN_00427c80
 --keep=FUN_00427ca8
---keep=FUN_00427cc0
+--keep=Dialog_Update
 --keep=Dialog_Draw
 --keep=FUN_004289b8
 --keep=FUN_00428ad0
@@ -10415,7 +10415,7 @@
 --keep=FUN_00447050
 --keep=FUN_00447128
 --keep=FUN_00447150
---keep=FUN_0044735c
+--keep=FileSelect_LoadSlot
 --keep=FUN_00447534
 --keep=FUN_00447550
 --keep=FUN_004476b8
@@ -10769,7 +10769,7 @@
 --keep=HealthMeter_Init
 --keep=FUN_00463510
 --keep=FUN_00463524
---keep=FUN_00463cf8
+--keep=View_ApplyTo
 --keep=FUN_0046421c
 --keep=FUN_00464488
 --keep=FUN_00464730
@@ -10921,7 +10921,7 @@
 --keep=FUN_00478a78
 --keep=FUN_00478ab4
 --keep=FUN_00478d94
---keep=FUN_00478dec
+--keep=View_ApplyPerspective
 --keep=FUN_004792a4
 --keep=TitleCard_Update
 --keep=FUN_0047969c
@@ -11063,7 +11063,7 @@
 --keep=FUN_00484c98
 --keep=FUN_00484d94
 --keep=FUN_00484e10
---keep=FUN_00484f3c
+--keep=LensFlare_DrawPiece
 --keep=FUN_00484fec
 --keep=FUN_00485174
 --keep=FUN_00485390

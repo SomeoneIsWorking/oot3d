@@ -622,7 +622,7 @@ GLOBAL_ASM("asm/Camera_Update.s")
 
 GLOBAL_ASM("asm/FUN_002d9490.s")
 
-GLOBAL_ASM("asm/FUN_002d9560.s")
+GLOBAL_ASM("asm/Room_Draw.s")
 
 GLOBAL_ASM("asm/FUN_002d960c.s")
 

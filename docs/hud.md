@@ -46,6 +46,9 @@ ends by itself):
   (play +0x5C74 at least 2), 2 for bowling (scene 75 with switch 0x38), 3 for play +0x2E40 not 0,
   4 for the u16 at 0x588EEC being 1, 5 when mounted, 0 otherwise. Modes 1 to 4 set
   `statusLayout` to `HUD_STATUS_MINIGAME`.
+- Quad 4 of `gTopHud.quads` is a word, 64x18 (seen as "Navi"), that blinks, eight frames on and eight off
+  (0x42BF00, from `TopHud_Update`): shown with its corner at (168, 215) or (23, 215), and while it is not, at x 400,
+  just past the screen (read, and its corners seen in memory).
 - The top screen then shows a ring with the B glyph and, with a bow, its icon and the arrows left.
   The ring with its glyph is quad 7 of `gTopHud.quads` (48x47 at 312, 192; ring1 to ring3: the
   batch's positions and per-quad offsets read on foot and mounted). `TopHud_UpdateButtons`

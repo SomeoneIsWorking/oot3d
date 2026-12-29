@@ -825,7 +825,7 @@ GLOBAL_ASM("asm/TouchScreen2D_BeginLayer1.s")
 
 GLOBAL_ASM("asm/FUN_0041d3c4.s")
 
-GLOBAL_ASM("asm/FUN_0041d3f8.s")
+GLOBAL_ASM("asm/BossGallery_Update.s")
 
 GLOBAL_ASM("asm/TopHud_Update.s")
 

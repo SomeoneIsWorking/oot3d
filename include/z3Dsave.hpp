@@ -102,6 +102,9 @@ typedef struct {
 // FileSelect_LoadGame's return (pop {r4-r6, pc}), after it has cleared respawnFlag and the down
 // point's entrance.
 #define FILE_SELECT_LOAD_GAME_RETURN 0x114
+// The files of one quest, and how far apart file select's copies of them are (gSaveSlots).
+#define SAVE_SLOTS 3
+#define SAVE_SLOT_SIZE 0x15C4
 
 typedef struct {
     /* 0x0000 */ s32          entranceIndex;
