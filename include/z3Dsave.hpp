@@ -105,6 +105,12 @@ typedef struct {
 // The files of one quest, and how far apart file select's copies of them are (gSaveSlots).
 #define SAVE_SLOTS 3
 #define SAVE_SLOT_SIZE 0x15C4
+// What of a SaveContext is the file: summed by Save_Checksum and written whole.
+#define SAVE_FILE_SIZE 0x14DC
+// gQuest's two bytes that make the quest chosen Master Quest (FileSelect_IsMasterQuest).
+#define QUEST_MASTER_BYTE_0 0xBE
+#define QUEST_MASTER_BYTE_31 0xEF
+#define RESPAWN_MODES 3
 
 typedef struct {
     /* 0x0000 */ s32          entranceIndex;

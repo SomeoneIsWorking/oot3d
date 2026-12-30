@@ -128,7 +128,7 @@ GLOBAL_ASM("asm/FUN_002e6224.s")
 
 GLOBAL_ASM("asm/FUN_002e6280.s")
 
-GLOBAL_ASM("asm/FUN_002e62dc.s")
+GLOBAL_ASM("asm/Play_SaveSceneFlags.s")
 
 GLOBAL_ASM("asm/FUN_002e631c.s")
 
@@ -624,7 +624,7 @@ GLOBAL_ASM("asm/FUN_002fae10.s")
 
 GLOBAL_ASM("asm/FUN_002faee4.s")
 
-GLOBAL_ASM("asm/FUN_002faf90.s")
+GLOBAL_ASM("asm/Save_Checksum.s")
 
 GLOBAL_ASM("asm/FUN_002fb074.s")
 

@@ -10,11 +10,11 @@ a tail call at 0x43E120 (`fileSelect` 1).
 With `fileSelect` 0 and the state a play state (the byte at `GameState +0x100` is 3) it:
 - sets `gSaveContext.sceneIndex` to `play->sceneNum`,
 - copies the scene's chest, switch, clear and collect flags into `gSaveContext.sceneFlags`
-  (0x2E62DC, the N64's `Play_SaveSceneFlags`),
+  (`Play_SaveSceneFlags`, 0x2E62DC),
 - adds one to `gSaveContext.saveCount`.
 
 Then, for either argument, it stamps the date (save +0x13BC..+0x13CC), zeroes the checksum at
-+0x14D8, sums the first 0x14DC bytes with 0x2FAF90 and stores the result there, copies those bytes
++0x14D8, sums the first 0x14DC bytes with `Save_Checksum` (0x2FAF90) and stores the result there, copies those bytes
 into the file's buffer and queues the write.
 
 The queued write is a request object: `Sram_WriteSave` allocates 0x118 bytes from the system
@@ -109,3 +109,7 @@ returns Link to the same place with the usual heart lost (oot-rs3); a save in Go
 at the Deku Tree's entrance, the game's rule (oot-rs7).
 `unk_13D0` is not unused: +0x13D0, +0x13D4 and +0x13D8 (`lookInvertY`, docs/motion.md) are read and written (0x10B6F4, 0x138EF8,
 0x3F4BEC, 0x45CB94, ...).
+
+A play state's end sets the file's age from `PlayState.linkAgeOnLoad`. The title's play state is an adult's, so a file
+loaded over the title by hand needs that field set to the file's own age first, or a child's file goes on as an adult's
+(seen live in zelda3d-revamped).

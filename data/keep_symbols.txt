@@ -5115,7 +5115,7 @@
 --keep=FUN_002e61c8
 --keep=FUN_002e6224
 --keep=FUN_002e6280
---keep=FUN_002e62dc
+--keep=Play_SaveSceneFlags
 --keep=FUN_002e631c
 --keep=FUN_002e6344
 --keep=FileSelect_IsMasterQuest
@@ -5364,7 +5364,7 @@
 --keep=FUN_002fae00
 --keep=FUN_002fae10
 --keep=FUN_002faee4
---keep=FUN_002faf90
+--keep=Save_Checksum
 --keep=FUN_002fb074
 --keep=FUN_002fb8e8
 --keep=Break

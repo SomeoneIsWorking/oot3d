@@ -20772,9 +20772,9 @@ text 0x00100000
 	{
 		* (i.FUN_002e6280)
 	}
-	FUN_002e62dc 0x002e62dc
+	Play_SaveSceneFlags 0x002e62dc
 	{
-		* (i.FUN_002e62dc)
+		* (i.Play_SaveSceneFlags)
 	}
 	FUN_002e631c 0x002e631c
 	{
@@ -21776,9 +21776,9 @@ text 0x00100000
 	{
 		* (i.FUN_002faee4)
 	}
-	FUN_002faf90 0x002faf90
+	Save_Checksum 0x002faf90
 	{
-		* (i.FUN_002faf90)
+		* (i.Save_Checksum)
 	}
 	FUN_002fb074 0x002fb074
 	{
