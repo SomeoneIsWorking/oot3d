@@ -30,7 +30,7 @@ GLOBAL_ASM("asm/FUN_002e1814.s")
 
 GLOBAL_ASM("asm/FUN_002e181c.s")
 
-GLOBAL_ASM("asm/FUN_002e1844.s")
+GLOBAL_ASM("asm/DialogName_ShowLetter.s")
 
 GLOBAL_ASM("asm/FUN_002e18c4.s")
 
@@ -200,7 +200,7 @@ GLOBAL_ASM("asm/FUN_002e7ae0.s")
 
 GLOBAL_ASM("asm/FUN_002e7ca4.s")
 
-GLOBAL_ASM("asm/FUN_002e7cf4.s")
+GLOBAL_ASM("asm/DialogName_Erase.s")
 
 GLOBAL_ASM("asm/FUN_002e7d80.s")
 

@@ -5066,7 +5066,7 @@
 --keep=FUN_002e1814
 --keep=thunk_FUN_002e181c
 --keep=FUN_002e181c
---keep=FUN_002e1844
+--keep=DialogName_ShowLetter
 --keep=FUN_002e18c4
 --keep=FUN_002e1a5c
 --keep=FUN_002e1adc
@@ -5151,7 +5151,7 @@
 --keep=ModeSelect_QueueSprite
 --keep=FUN_002e7ae0
 --keep=FUN_002e7ca4
---keep=FUN_002e7cf4
+--keep=DialogName_Erase
 --keep=FUN_002e7d80
 --keep=FUN_002e7dc4
 --keep=FUN_002e7ed4

@@ -66,6 +66,12 @@ with a letter there, and makes the file with 0x2FDAC8.
 The name's letters are drawn one by one: `DialogLetter_Init`(letter, its UTF-16, x, y) on `Heap_New`(0x4C), kept in
 `gDialogLetters`; `Dialog_PlaceLetters`(away) moves them, off the screen or into the boxes at the kind's height.
 
+The keyboard's own update (0x43C8B8 for kind 2, 0x43E3C0 for 3) takes the stylus (0x2E83EC), then a press: L or R turn the page, A
+types the key at `gDialogKeyRow` and `gDialogKeyColumn` (0x2E7ED4), B is `DialogName_Erase` (0x2E7CF4), or CANCEL with no letter
+left, X is Shift, Y Caps, and Start puts the cursor on OK, which wants a letter that is no space (0x2E7DC4). The first letter typed empties
+the name it opened with (`gDialogNameTouched`); each then goes in `gDialogName` at `gDialogNameLast`, `DialogName_ShowLetter`
+(0x2E1844) draws it there, and the place moves on, to 7 at most.
+
 ## The dialog's quads
 
 What is said over a screen ("Save completed.", a question with its answers) is one object at

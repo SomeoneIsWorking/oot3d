@@ -433,6 +433,11 @@ typedef struct FileChoose {
 #define DIALOG_STATE_OPENS 1
 #define DIALOG_STATE_RUNS 4
 #define DIALOG_STATE_WRITES 10 // the question moves off, then DIALOG_KIND_WRITES
+// gDialogKind.
+#define DIALOG_KIND_LETTERS_LAST 3 // 0 to 3 take letters
+#define DIALOG_KIND_QUESTION 4
+#define DIALOG_KIND_MADE 6 // says the file is made, until a button
+#define DIALOG_ROW_BUTTONS 5
 #define DIALOG_QUAD_BACK_LIT 57 // to 59: the BACK button lit
 #define DIALOG_QUAD_BACK 60 // and 61: the BACK button
 
@@ -731,6 +736,7 @@ typedef struct ItemMenu {
 #define SFX_MENU_DECIDE 0x100048D
 #define SFX_MENU_CURSOR 0x100048E
 #define SFX_MENU_CANCEL 0x100048F
+#define SFX_DIALOG_KEY 0x10004BF // a letter goes in at the name's keyboard, or out
 
 #define ITEM_MENU_COLUMNS 6
 // The grid's top left and pitch, 11, 7 and 48 pixels, are three copies of float literals:

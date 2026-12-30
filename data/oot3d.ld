@@ -20552,9 +20552,9 @@ text 0x00100000
 	{
 		* (i.FUN_002e181c)
 	}
-	FUN_002e1844 0x002e1844
+	DialogName_ShowLetter 0x002e1844
 	{
-		* (i.FUN_002e1844)
+		* (i.DialogName_ShowLetter)
 	}
 	FUN_002e18c4 0x002e18c4
 	{
@@ -20916,9 +20916,9 @@ text 0x00100000
 	{
 		* (i.FUN_002e7ca4)
 	}
-	FUN_002e7cf4 0x002e7cf4
+	DialogName_Erase 0x002e7cf4
 	{
-		* (i.FUN_002e7cf4)
+		* (i.DialogName_Erase)
 	}
 	FUN_002e7d80 0x002e7d80
 	{

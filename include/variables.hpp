@@ -77,8 +77,13 @@ extern struct ModeSelect* gModeSelect; //0x0050bb50
 // Not 0 while the keyboard or a dialog is up on the touch screen.
 extern s32 gDialogState; //0x005077f4 // DIALOG_STATE_*
 extern s32 gDialogKind; //0x005077f8 // what it does in DIALOG_STATE_RUNS: DIALOG_KIND_*
+extern s32 gDialogKeyColumn; //0x00507800 // the key the pad's cursor is on
+extern s32 gDialogKeyRow; //0x00507804 // -1 the pages' names, 0 to 4 the keys, DIALOG_ROW_BUTTONS CANCEL and OK
 extern s32 gDialogNameLast; //0x00507814 // the letter of the name being entered the cursor is on, 7 once all are there
+extern s32 gDialogOnOk; //0x00507818 // on DIALOG_ROW_BUTTONS: 1 OK, 0 CANCEL
+extern s32 gDialogOnYes; //0x0050781c // the question's: 1 Yes, 0 No
 extern s32 gDialogTimer; //0x00507834 // updates since a moving state began; each lasts 7
+extern s32 gDialogNameTouched; //0x0050783c // 0 while the name is the one it opened with, which the first letter replaces
 extern u16 gDialogName[8]; //0x0055be4c // the name being entered, UTF-16
 extern void* gDialogLetters[8]; //0x0055be60 // its letters drawn, each DIALOG_LETTER_SIZE bytes
 // File select's files, three of the game and three of Master Quest: not 0 for one that is there, and each as
