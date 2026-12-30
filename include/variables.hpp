@@ -75,7 +75,12 @@ extern s32 gGearMenuEquipped[3]; //0x0055b518
 extern struct Touch gTouch; //0x0050bb38
 extern struct ModeSelect* gModeSelect; //0x0050bb50
 // Not 0 while the keyboard or a dialog is up on the touch screen.
-extern s32 gDialogState; //0x005077f4
+extern s32 gDialogState; //0x005077f4 // DIALOG_STATE_*
+extern s32 gDialogKind; //0x005077f8 // what it does in DIALOG_STATE_RUNS: DIALOG_KIND_*
+extern s32 gDialogNameLast; //0x00507814 // the letter of the name being entered the cursor is on, 7 once all are there
+extern s32 gDialogTimer; //0x00507834 // updates since a moving state began; each lasts 7
+extern u16 gDialogName[8]; //0x0055be4c // the name being entered, UTF-16
+extern void* gDialogLetters[8]; //0x0055be60 // its letters drawn, each DIALOG_LETTER_SIZE bytes
 // File select's files, three of the game and three of Master Quest: not 0 for one that is there, and each as
 // it is on the card (a SaveContext up to its checksum), SAVE_SLOT_SIZE apart.
 extern u8 gQuest[0x20]; //0x00587934 // the quest chosen at the title: FileSelect_IsMasterQuest

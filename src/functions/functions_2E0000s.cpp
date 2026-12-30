@@ -448,13 +448,13 @@ GLOBAL_ASM("asm/FUN_002f43e8.s")
 
 GLOBAL_ASM("asm/FUN_002f43f8.s")
 
-GLOBAL_ASM("asm/FUN_002f4700.s")
+GLOBAL_ASM("asm/Dialog_PlaceLetters.s")
 
-GLOBAL_ASM("asm/FUN_002f4794.s")
+GLOBAL_ASM("asm/Dialog_Close.s")
 
 GLOBAL_ASM("asm/FUN_002f48d4.s")
 
-GLOBAL_ASM("asm/FUN_002f48f8.s")
+GLOBAL_ASM("asm/DialogLetter_Init.s")
 
 GLOBAL_ASM("asm/FUN_002f4b64.s")
 

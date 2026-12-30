@@ -21416,21 +21416,21 @@ text 0x00100000
 	{
 		* (i.FUN_002f43f8)
 	}
-	FUN_002f4700 0x002f4700
+	Dialog_PlaceLetters 0x002f4700
 	{
-		* (i.FUN_002f4700)
+		* (i.Dialog_PlaceLetters)
 	}
-	FUN_002f4794 0x002f4794
+	Dialog_Close 0x002f4794
 	{
-		* (i.FUN_002f4794)
+		* (i.Dialog_Close)
 	}
 	FUN_002f48d4 0x002f48d4
 	{
 		* (i.FUN_002f48d4)
 	}
-	FUN_002f48f8 0x002f48f8
+	DialogLetter_Init 0x002f48f8
 	{
-		* (i.FUN_002f48f8)
+		* (i.DialogLetter_Init)
 	}
 	FUN_002f4b64 0x002f4b64
 	{
@@ -41948,9 +41948,9 @@ text 0x00100000
 	{
 		* (i.FUN_0043e068)
 	}
-	FUN_0043e200 0x0043e200
+	Dialog_OpenName 0x0043e200
 	{
-		* (i.FUN_0043e200)
+		* (i.Dialog_OpenName)
 	}
 	FUN_0043e220 0x0043e220
 	{

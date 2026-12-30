@@ -44,6 +44,28 @@ The keyboard is the dialog's: `Dialog_Update` (0x427CC0) fills the name being en
 language's own Link as it opens, four letters by the call at `DIALOG_UPDATE_DEFAULT_NAME` or three in Japanese, and
 draws a letter for each.
 
+### The dialog's states
+
+`Dialog_OpenName` (0x43E200, file select's one call at 0x4302A8, for the empty file chosen) only sets `gDialogState` to 1. Each
+of the moving states lasts seven updates (`gDialogTimer`):
+
+| `gDialogState` | What |
+|---|---|
+| 1 | opens: `Dialog_InitQuads`, the name emptied, `gDialogKind` 0 in Japanese, 2 else |
+| 2 | the keyboard comes in; then the language's own Link is filled in |
+| 3 | the keyboard goes; then `Dialog_Close` (0x2F4794), which frees all and sets 0 (CANCEL, BACK) |
+| 4 | runs what `gDialogKind` says |
+| 5, 6 | the keyboard goes, the question about the name (0x95A) comes in; then kind 4 |
+| 7, 8 | No: back to the keyboard |
+| 9, 10 | Yes: the question goes, "being written" (0x95B and 0x96A) comes in; then kind 5 |
+
+`gDialogKind`: 0, 1 the Japanese keyboards, 2 and 3 the others, 4 the question, 5 writes the file, 6 says it is made (0x95C) until
+a button or a touch, then closes. Kind 5 puts `gDialogName` in the save with its length, `gDialogNameLast` and one more when it is 7
+with a letter there, and makes the file with 0x2FDAC8.
+
+The name's letters are drawn one by one: `DialogLetter_Init`(letter, its UTF-16, x, y) on `Heap_New`(0x4C), kept in
+`gDialogLetters`; `Dialog_PlaceLetters`(away) moves them, off the screen or into the boxes at the kind's height.
+
 ## The dialog's quads
 
 What is said over a screen ("Save completed.", a question with its answers) is one object at

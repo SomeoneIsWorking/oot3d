@@ -492,7 +492,7 @@ GLOBAL_ASM("asm/FUN_0043df30.s")
 
 GLOBAL_ASM("asm/FUN_0043e068.s")
 
-GLOBAL_ASM("asm/FUN_0043e200.s")
+GLOBAL_ASM("asm/Dialog_OpenName.s")
 
 GLOBAL_ASM("asm/FUN_0043e220.s")
 

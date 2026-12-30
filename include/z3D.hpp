@@ -425,6 +425,14 @@ typedef struct FileChoose {
 // Dialog_Update's call that copies Link into the name being entered (outside Japanese, which copies its own).
 #define DIALOG_UPDATE_DEFAULT_NAME 0x1F8
 #define DIALOG_QUADS 62
+#define DIALOG_LETTER_SIZE 0x4C
+#define DIALOG_LETTER_X 75 // the first's, in the touch screen's pixels; each next one's 22 on
+#define DIALOG_LETTER_PITCH 22
+#define DIALOG_LETTER_Y 10
+// gDialogState (docs/file_select.md "The dialog's states").
+#define DIALOG_STATE_OPENS 1
+#define DIALOG_STATE_RUNS 4
+#define DIALOG_STATE_WRITES 10 // the question moves off, then DIALOG_KIND_WRITES
 #define DIALOG_QUAD_BACK_LIT 57 // to 59: the BACK button lit
 #define DIALOG_QUAD_BACK 60 // and 61: the BACK button
 

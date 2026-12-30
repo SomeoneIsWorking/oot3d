@@ -5275,10 +5275,10 @@
 --keep=FUN_002f43d8
 --keep=FUN_002f43e8
 --keep=FUN_002f43f8
---keep=FUN_002f4700
---keep=FUN_002f4794
+--keep=Dialog_PlaceLetters
+--keep=Dialog_Close
 --keep=FUN_002f48d4
---keep=FUN_002f48f8
+--keep=DialogLetter_Init
 --keep=FUN_002f4b64
 --keep=FUN_002f4d60
 --keep=FUN_002f4d98
@@ -10348,7 +10348,7 @@
 --keep=FUN_0043dd94
 --keep=FUN_0043df30
 --keep=FUN_0043e068
---keep=FUN_0043e200
+--keep=Dialog_OpenName
 --keep=FUN_0043e220
 --keep=FUN_0043e3c0
 --keep=FUN_0043e994
