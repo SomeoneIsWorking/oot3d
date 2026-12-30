@@ -539,11 +539,28 @@ typedef struct Renderer {
 #define SCREEN_FILL_TOUCH_LANE 6
 
 // The screen the title's PRESS START leads to, on the touch screen: which quest, and its records.
+// A sprite of it. Its edges are drawn about x + pivotX, y + pivotY, `scale` times as far from there.
+typedef struct ModeSelectSprite {
+    /* 0x00 */ f32 x; // in the touch screen's pixels, from its top left
+    /* 0x04 */ f32 y;
+    /* 0x08 */ f32 width;
+    /* 0x0C */ f32 height;
+    /* 0x10 */ char unk_10[0x10]; // its cell
+    /* 0x20 */ f32 pivotX;
+    /* 0x24 */ f32 pivotY;
+    /* 0x28 */ f32 scale;
+    /* 0x2C */ char unk_2C[0x10];
+} ModeSelectSprite; // size = 0x3C
+
 typedef struct ModeSelect {
-    /* 0x00 */ char unk_00[0x09];
+    /* 0x00 */ char unk_00[0x06];
+    /* 0x06 */ u8 choosing; // 1 while the quests are up; before it only the background and the prompt are drawn
+    /* 0x07 */ char unk_07[0x02];
     /* 0x09 */ u8 drawn; // its layer draws nothing while 0
     /* 0x0A */ char unk_0A[0x12];
-    /* 0x1C */ char background[0x3C]; // the first sprite ModeSelect_QueueSprite is given
+    /* 0x1C */ ModeSelectSprite background; // the first sprite ModeSelect_QueueSprite is given
+    /* 0x58 */ char unk_58[0xB4];
+    /* 0x10C */ ModeSelectSprite prompt; // PRESS START
 } ModeSelect;
 
 // MovieScreen (Sheikah Stone visions, the credits' films): its state picks both screens' draws.
