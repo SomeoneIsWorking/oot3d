@@ -101,8 +101,9 @@ Sprites 100 to 134 are the icons and 150 to 154 the staff's notes L, R, Y, X and
 and the cell's two corners as shares of the sheet) gives a sprite its mesh and binds the texture; called again it makes
 the mesh anew in place, so what draws the sprite follows.
 
-An element plays a series of `anim.qan`, which picks its sprite, colour and alpha a frame. `0x4C7F58` sets a text: its
-icon k is element 100 + k, playing series 100 + the icon's number (`0x305980` finds a series, `0x305950` starts it). `0x494DC8`
+An element plays a series of `anim.qan`, which picks its sprite, colour and alpha a frame. `MessageBox_SetText` (0x4C7F58) sets a text: its
+icon k is element 100 + k, playing series 100 + the icon's number (`QanFile_Find`, 0x305980, gives a series and its size from
+`anim.qan`'s table of 256 offsets and sizes, null for none; `0x305950` starts it). `0x494DC8`
 sets the staff's note at a place: element 150 + the place, series 150 + the note played and 170 + the note still to play,
 the same sprite in grey. `MessageElement_Update` (0x494E80; r0 the element, s0 the time) steps the series and hands its sprite's mesh to the
 element's models, each frame the element is drawn, just before.
@@ -142,12 +143,17 @@ copy in the cell to the right.
 | 0x1C, 0x1D | the I and II item buttons (seen) | 192, 48 and 224, 48 |
 | 0x1E, 0x1F | the X and Y item buttons (seen) | 128, 80 and 160, 80 |
 | 0x0E | a 3DS with its touch screen lit (seen; no message uses it) | 208, 0 |
-| 0x10, 0x12, 0x13 | the Circle Pad's right, left and up cells (seen; no message uses them) | |
+| 0x10, 0x12 | the Circle Pad's right and left cells (seen; no message uses them) | 160 and 192, 0 |
+| 0x13 | the Circle Pad's up cell again, the one 0x0F draws (no message uses it) | 144, 0 |
 | 0x21 | the target arrow (seen) | 240, 0 |
 | 0x22 | the map's marker | |
 
 0x0D, 0x15, 0x20 and 0x23 to 0x31 draw nothing (z3d-mods runs `gap-ic1`, `gap-ic2`: the codes
 put into a message).
+
+An icon's series is 0xFC bytes (`MessageIconSeries`), the same for every icon of one picture but for the sprite's
+number, at +0xBC and +0xCC as a float and at +0xC0 and +0xD0 as an integer. Past series 154 are the staff's, so a
+message's icon codes of a mod's own (from 0x40) are found apart (z3d-mods `patch/oot3d/message_prompts.cpp`).
 
 A message can be shown on demand by writing its number to a sign's `Actor.textId` (+0x116)
 before reading it: Kokiri Forest's sign at (49, -80, 966), by Link's house, read from the

@@ -4966,7 +4966,7 @@
 --keep=TextRenderer_Init
 --keep=FUN_002dadd8
 --keep=Sprite_SetQuad
---keep=FUN_002db010
+--keep=Sprite_Init
 --keep=FUN_002db07c
 --keep=FUN_002db0d8
 --keep=FUN_002db1f0
@@ -5578,7 +5578,7 @@
 --keep=FUN_00305830
 --keep=FUN_00305940
 --keep=FUN_00305950
---keep=FUN_00305980
+--keep=QanFile_Find
 --keep=FUN_003059b0
 --keep=wcscpy
 --keep=FUN_00305a3c
@@ -11799,7 +11799,7 @@
 --keep=FUN_004c7e18
 --keep=FUN_004c7eb8
 --keep=FUN_004c7f08
---keep=FUN_004c7f58
+--keep=MessageBox_SetText
 --keep=FUN_004c8118
 --keep=FUN_004c8138
 --keep=Player_Action_ClimbOntoLedge

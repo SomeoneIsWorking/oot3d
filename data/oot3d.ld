@@ -20152,9 +20152,9 @@ text 0x00100000
 	{
 		* (i.Sprite_SetQuad)
 	}
-	FUN_002db010 0x002db010
+	Sprite_Init 0x002db010
 	{
-		* (i.FUN_002db010)
+		* (i.Sprite_Init)
 	}
 	FUN_002db07c 0x002db07c
 	{
@@ -22632,9 +22632,9 @@ text 0x00100000
 	{
 		* (i.FUN_00305950)
 	}
-	FUN_00305980 0x00305980
+	QanFile_Find 0x00305980
 	{
-		* (i.FUN_00305980)
+		* (i.QanFile_Find)
 	}
 	FUN_003059b0 0x003059b0
 	{
@@ -47772,9 +47772,9 @@ text 0x00100000
 	{
 		* (i.FUN_004c7f08)
 	}
-	FUN_004c7f58 0x004c7f58
+	MessageBox_SetText 0x004c7f58
 	{
-		* (i.FUN_004c7f58)
+		* (i.MessageBox_SetText)
 	}
 	FUN_004c8118 0x004c8118
 	{

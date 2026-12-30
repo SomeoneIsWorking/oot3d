@@ -27,6 +27,8 @@ typedef struct {
 #define MESSAGE_ICON_CELL 16
 #define MESSAGE_ICON_A 0x06 // to MESSAGE_ICON_R: A, B, X, Y, L, R from x 128, 16 apart, at y 32
 #define MESSAGE_ICON_R 0x0B
+#define MESSAGE_ICON_SERIES 100 // icon n plays the box's series 100 + n, which shows its sprite 100 + n
+#define MESSAGE_BOX_SET_TEXT_FIND_SERIES 0x170 // MessageBox_SetText's bl QanFile_Find, for an icon's series
 #define MESSAGE_ICON_BUTTONS_X 128
 #define MESSAGE_ICON_BUTTONS_Y 32
 
@@ -102,5 +104,21 @@ typedef struct MessageBox {
     /* 0x124 */ void* sprites[256]; // by message/sprite.qsp's numbers
     /* 0x524 */ void* elements[256]; // by message/layout.qly's: 100 the text's icons, 150 the staff's notes
 } MessageBox;
+
+// What makes the box's sprites: its class's third function, given a size.
+#define MESSAGE_BOX_ALLOC 0x8
+#define SPRITE_SIZE 0x394
+#define MESSAGE_ICON_SERIES_SIZE 0xFC
+
+// The series of an icon of one picture, all of them alike but for these (docs/message.md).
+typedef struct MessageIconSeries {
+    /* 0x00 */ char unk_00[0xBC];
+    /* 0xBC */ f32 firstSpriteValue;
+    /* 0xC0 */ s32 firstSprite;
+    /* 0xC4 */ char unk_C4[0x08];
+    /* 0xCC */ f32 lastSpriteValue;
+    /* 0xD0 */ s32 lastSprite;
+    /* 0xD4 */ char unk_D4[0x28];
+} MessageIconSeries; // size = 0xFC
 
 #endif //_Z3DMESSAGE_H_

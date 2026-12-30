@@ -177,7 +177,7 @@ GLOBAL_ASM("asm/FUN_004c7eb8.s")
 
 GLOBAL_ASM("asm/FUN_004c7f08.s")
 
-GLOBAL_ASM("asm/FUN_004c7f58.s")
+GLOBAL_ASM("asm/MessageBox_SetText.s")
 
 GLOBAL_ASM("asm/FUN_004c8118.s")
 

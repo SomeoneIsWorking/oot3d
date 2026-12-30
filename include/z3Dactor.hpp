@@ -22,6 +22,11 @@ struct LightMapper;
 
 // Player.itemAction and heldItemAction with empty hands.
 #define PLAYER_IA_NONE 0
+#define PLAYER_IA_BOW 8 // to PLAYER_IA_LONGSHOT, all that aim in first person
+#define PLAYER_IA_SLINGSHOT 15
+#define PLAYER_IA_HOOKSHOT 16
+#define PLAYER_IA_LONGSHOT 17
+#define PLAYER_IA_BOOMERANG 20
 
 // Player.stateFlags1
 #define PLAYER_STATE1_ITEM_AIMED 0x8 // an item is aimed (the Slingshot); clear in the plain look

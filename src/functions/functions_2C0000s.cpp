@@ -678,7 +678,7 @@ GLOBAL_ASM("asm/FUN_002dadd8.s")
 
 GLOBAL_ASM("asm/Sprite_SetQuad.s")
 
-GLOBAL_ASM("asm/FUN_002db010.s")
+GLOBAL_ASM("asm/Sprite_Init.s")
 
 GLOBAL_ASM("asm/FUN_002db07c.s")
 
