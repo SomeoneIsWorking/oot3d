@@ -33,6 +33,8 @@ struct LightMapper;
 #define PLAYER_STATE1_DEAD 0x80 // Player_InBlockingCsMode (0x35DB20) tests 0x20000080 with csMode
 #define PLAYER_STATE1_GETTING_ITEM 0x400 // from a chest's opening until the item is put away
 #define PLAYER_STATE1_FIRST_PERSON 0x100000 // first person, aimed or not
+#define PLAYER_STATE1_BOOMERANG 0x1000000 // the boomerang is in hand; aimed, with PLAYER_STATE1_FIRST_PERSON's bit
+#define PLAYER_STATE1_BOOMERANG_THROWN 0x2000000 // from its throw until it is caught
 #define PLAYER_STATE1_IN_CUTSCENE 0x20000000 // N64's PLAYER_STATE1_29: held in a chest's opening or a door
 
 // Actor.bgCheckFlags: the N64's bit for standing on a floor (docs/save.md "Recording a resume point").

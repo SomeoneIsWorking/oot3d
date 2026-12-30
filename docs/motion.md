@@ -102,8 +102,12 @@ frame time, so the degrees are read back from the reader and `gMotionState`):
 with the Slingshot aimed (z3d-mods run `pol-flags-oot`, Kokiri Forest;
 `PLAYER_STATE1_ITEM_AIMED`). The Slingshot fires on its button; R does not fire it.
 
+The boomerang (`Player.heldItemAction` 0x14) has 0x1000000 in hand and 0x1100000 while its button is held, 24 frames before
+bit 0 of `lookFlags`: aimed over the shoulder, with bit 1 clear. Let go, it is thrown (0x3020000) until it is caught; A while the
+button is held puts it down in hand, B throws it.
+
 ## Not known
 
-- The bow, hookshot and boomerang were not run.
+- The bow and hookshot were not run.
 - Zero play and zero drift were switched live one at a time only in MM3D.
 - What sets bit 1 of `lookFlags`.
