@@ -405,7 +405,16 @@ typedef struct MessageManager {
     /* 0xF38 */ u8 boxMode; // 0 with no text box up
     /* 0xF39 */ char unk_F39[0x03];
     /* 0xF3C */ s32 language; // the text pair of a QM entry each message is read from
+    /* 0xF40 */ char unk_F40[0x70];
+    /* 0xFB0 */ s32 answers; // how many the text asks for, on its last lines
+    /* 0xFB4 */ s32 answerTexts[4]; // the text each goes on to, -1 none
+    /* 0xFC4 */ s32 answer; // the one the cursor is on, 0 the first
 } MessageManager;
+
+// The manager's laid-out text, the number of its lines, and the box that draws it.
+#define MESSAGE_MANAGER_TEXT 0xAC4
+#define MESSAGE_MANAGER_LINES 0xBD8 // s32
+#define MESSAGE_MANAGER_BOX 0x44 // MessageBox
 
 // File select (gFileChoose, docs/file_select.md). Its quads are made once when the screen opens:
 // quad i is quadSizes[i] at quadPositions[i], in the touch screen's pixels from the top left.
