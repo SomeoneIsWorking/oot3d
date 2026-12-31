@@ -97,6 +97,8 @@ extern struct TouchPoint gTouchPoint; //0x005043d4
 // Audio_PlaySoundGeneral's usual frequency and volume scale (1.0) and reverb (0).
 extern f32 gSfxDefaultFreqAndVolScale; //0x0054ac20
 extern s8 gSfxDefaultReverb; //0x0054ac24
+// What plays as the scene's ambience: with 10, Audio_FadeOutScene leaves one of its players as it is.
+extern u8 gAmbienceKind; //0x0055a155
 // The screen being drawn: 0 the first, 1 the second (MENU_BACKDROP_ONLY_*).
 extern u8 gDrawnScreen; //0x0054c8c8
 // The map screen's two layouts: the overworld map's, and one not drawn on it.

@@ -68,7 +68,7 @@ GLOBAL_ASM("asm/FUN_0046238c.s")
 
 GLOBAL_ASM("asm/FUN_004623b0.s")
 
-GLOBAL_ASM("asm/FUN_004623f0.s")
+GLOBAL_ASM("asm/Audio_FadeOutScene.s")
 
 GLOBAL_ASM("asm/FUN_0046245c.s")
 

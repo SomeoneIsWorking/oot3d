@@ -43588,9 +43588,9 @@ text 0x00100000
 	{
 		* (i.FUN_004623b0)
 	}
-	FUN_004623f0 0x004623f0
+	Audio_FadeOutScene 0x004623f0
 	{
-		* (i.FUN_004623f0)
+		* (i.Audio_FadeOutScene)
 	}
 	FUN_0046245c 0x0046245c
 	{

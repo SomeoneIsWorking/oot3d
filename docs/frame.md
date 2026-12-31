@@ -280,3 +280,15 @@ the functions it calls.
   (`TARGET_DRAW_ARROW_TURN_CALL`), as in MM3D. Found by write watches on the `TargetContext`'s model pointers in
   z3d-mods (`field` state): the models' rotation words, and nothing else of the arrow, change
   each tick.
+
+## The scene transition's length
+
+- `Play_Update` (0x2E2E60) runs it by `transitionMode` (+0x7F12): 1 sets the instance up, 2 starts it,
+  3 calls `transitionCtx.update` (+0x7EF4) with the update rate (`REG(0x110 / 2)` of gRegEditor) each
+  tick until `isDone` (+0x7F0C) says so. A fill lasts `gSaveContext` +0x5A6 (42; 20 for types 4 and
+  5, 150 for 6 and 7) counted in that rate, a wipe moves by +0x5A7 (14).
+- Going out to a scene with other music, mode 1 also calls `Audio_FadeOutScene` (0x4623F0): the
+  sequences, the ambience and the sound effects fade over 21 ticks, and `transitionWait` (+0x7F10)
+  holds the scene for as many, however short the fill is.
+- Then `running` is 0, `init` is Play_Init, and the state is torn down and made again; nothing is
+  drawn meanwhile.

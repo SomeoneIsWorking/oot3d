@@ -10754,7 +10754,7 @@
 --keep=FUN_00462384
 --keep=FUN_0046238c
 --keep=FUN_004623b0
---keep=FUN_004623f0
+--keep=Audio_FadeOutScene
 --keep=FUN_0046245c
 --keep=FUN_004625a8
 --keep=FUN_00462930

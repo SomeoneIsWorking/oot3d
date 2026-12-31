@@ -961,10 +961,13 @@ typedef struct {
         char data[0x1E0];
     } instanceData;
     /* 0x1E0 */ s32 type;
-    /* 0x1E4 */ char unk_1E4[0xC];
+    /* 0x1E4 */ char unk_1E4[0x8];
+    /* 0x1EC */ void* update; // void (*)(void* instance, s32 rate)
     /* 0x1F0 */ void* draw; // void (*)(void* instance, s32)
     /* 0x1F4 */ void* start; // void (*)(void* instance)
-    /* 0x1F8 */ char unk_1F8[0x10];
+    /* 0x1F8 */ char unk_1F8[0x8];
+    /* 0x200 */ void* unk_200;
+    /* 0x204 */ void* isDone; // s32 (*)(void* instance)
 } TransitionContext; // size = 0x208
 
 // The loaded rooms: the current and the previous, each 0x3DC bytes, its number first and its
@@ -1146,7 +1149,7 @@ typedef struct PlayState {
     /* 0x5FCC */ subPlayState_5FCC unk_5FCC;
     /* 0x600C */ char unk_600C[0x1CFC];
     /* 0x7D08 */ TransitionContext transitionCtx;
-    /* 0x7F10 */ char unk_7F10[0x2];
+    /* 0x7F10 */ u16 transitionWait; // ticks a transition still runs for once its fill is done: the music's fade out
     /* 0x7F12 */ u8 transitionMode; // Gameplay_Draw draws transitionCtx in 3 and 0xB, or when its type is 0x38 or more
     /* 0x7F14 */ TransitionFade transitionFadeFlash;
     //TODO
