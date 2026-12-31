@@ -85,7 +85,10 @@ typedef struct {
     /* 0x01A */ char unk_01A[0xDE];
     /* 0x0F8 */ void* cachedGlyphs; // 0x10 each: font, character, x, y in the texture
     /* 0x0FC */ u32 cachedGlyphCount;
-    /* 0x100 */ char unk_100[0xA8];
+    /* 0x100 */ char unk_100[0x9C];
+    /* 0x19C */ s32 penX;
+    /* 0x1A0 */ s32 penY;
+    /* 0x1A4 */ char unk_1A4[0x4];
     /* 0x1A8 */ u32 quadCount;
     /* 0x1AC */ char unk_1AC[0x230];
     /* 0x3DC */ void* glyphTexture;
