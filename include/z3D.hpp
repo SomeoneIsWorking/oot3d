@@ -372,10 +372,10 @@ typedef struct Minimap {
     /* 0x0C */ char unk_0C[0x0C];
     /* 0x18 */ void* layout; // NULL in a scene without a map
     /* 0x1C */ char unk_1C[0x04];
-    /* 0x20 */ void* icons; // two sets of icons on the map, each one's model at +4
-    /* 0x24 */ char unk_24[0x04];
+    /* 0x20 */ void* icons; // two sets of icons on the map, each one's model at +4, its QuadBatch at +8
+    /* 0x24 */ void* pageIcons; // the same on the pause screens' dungeon map (0x2F013C, from MapMenu_Draw)
     /* 0x28 */ void* otherIcons;
-    /* 0x2C */ char unk_2C[0x04];
+    /* 0x2C */ void* otherPageIcons;
     /* 0x30 */ s32 sceneNum;
     /* 0x34 */ s32 map; // the dungeon's, or the overworld map's from SCENE_SPOT00 on (gMinimapWidths)
     /* 0x38 */ char unk_38[0x08];
