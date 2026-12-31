@@ -445,7 +445,7 @@ GLOBAL_ASM("asm/FUN_003f9588.s")
 
 GLOBAL_ASM("asm/FUN_003f95c8.s")
 
-GLOBAL_ASM("asm/FUN_003f9680.s")
+GLOBAL_ASM("asm/MenuBackdrop_Draw.s")
 
 GLOBAL_ASM("asm/FUN_003f96bc.s")
 

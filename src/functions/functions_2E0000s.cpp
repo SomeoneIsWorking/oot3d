@@ -222,9 +222,9 @@ GLOBAL_ASM("asm/FUN_002e9a00.s")
 
 GLOBAL_ASM("asm/FUN_002e9a1c.s")
 
-GLOBAL_ASM("asm/FUN_002e9a3c.s")
+GLOBAL_ASM("asm/MessageManager_OpenMenuText.s")
 
-GLOBAL_ASM("asm/FUN_002e9b00.s")
+GLOBAL_ASM("asm/TopHud_SetMenuModel.s")
 
 GLOBAL_ASM("asm/FUN_002e9b4c.s")
 

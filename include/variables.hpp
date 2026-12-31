@@ -97,6 +97,8 @@ extern struct TouchPoint gTouchPoint; //0x005043d4
 // Audio_PlaySoundGeneral's usual frequency and volume scale (1.0) and reverb (0).
 extern f32 gSfxDefaultFreqAndVolScale; //0x0054ac20
 extern s8 gSfxDefaultReverb; //0x0054ac24
+// The screen being drawn: 0 the first, 1 the second (MENU_BACKDROP_ONLY_*).
+extern u8 gDrawnScreen; //0x0054c8c8
 // The map screen's two layouts: the overworld map's, and one not drawn on it.
 extern f32 gMapMenuQuadPositions[30][2]; //0x005073a0
 extern f32 gMapMenuOtherQuadPositions[50][2]; //0x00506d60

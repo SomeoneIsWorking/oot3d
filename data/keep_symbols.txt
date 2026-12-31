@@ -5162,8 +5162,8 @@
 --keep=FUN_002e9920
 --keep=FUN_002e9a00
 --keep=FUN_002e9a1c
---keep=FUN_002e9a3c
---keep=FUN_002e9b00
+--keep=MessageManager_OpenMenuText
+--keep=TopHud_SetMenuModel
 --keep=FUN_002e9b4c
 --keep=FUN_002e9d78
 --keep=FUN_002ea028
@@ -8851,7 +8851,7 @@
 --keep=FUN_003f9450
 --keep=FUN_003f9588
 --keep=FUN_003f95c8
---keep=FUN_003f9680
+--keep=MenuBackdrop_Draw
 --keep=FUN_003f96bc
 --keep=FUN_003f99fc
 --keep=FUN_003f9a30

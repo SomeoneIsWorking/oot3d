@@ -209,6 +209,21 @@ widening of that camera's projection must leave the top screen's matrices alone 
 z3d-mods 2026-12-08: the dim and name squeezed into x 94 to 258 and the scene's view narrowed when
 it did not).
 
+What the item, gear and map screens put on the top screen (read; each left out by an override, z3d-mods
+runs room and room2, and the scene alone remains):
+
+- The screen's name: quad layout +0x28 of `gTopHud`, drawn by `TopHud_Draw` while +0x44 is not 6. `FUN_002f74a4`
+  picks the name (its cells from 0x4D2E30 on); 6 takes it away.
+- The item at the cursor, spinning: `TopHud_SetMenuModel` (0x2E9B00) with a model's index, -1 for none, handed to the
+  object at `gTopHud` +0x34.
+- Its description: `MessageManager_OpenMenuText` (0x2E9A3C; `gMessageManager`, the text, 1) opens a box that takes no
+  button; `FUN_002e9a1c` closes it. The ocarina's song list opens its box with it too.
+- The dimmed scene: a fill of the top screen's lane, through `ScreenFill_Queue`.
+
+Everything these screens draw, layouts, cursors and models alike, is an object whose vtable's fourth entry is
+`MenuBackdrop_Draw` (0x3F9680): it queues the object's model with the transform at +0xC as its world matrix, so a
+transform changed before the call and put back after moves that object alone.
+
 The One Screen's statics (891b60e, `code.bin` after its patch): `closing` (`frontend/owner.c`) at
 0x635A5C; `foregroundFrame` (`presentation.c`) at 0x64B828, which set to 1 draws the touch pass
 over the top screen's own pass, as for file select; the bridge's `physical` pad

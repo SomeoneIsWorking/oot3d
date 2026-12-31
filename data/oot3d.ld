@@ -20960,13 +20960,13 @@ text 0x00100000
 	{
 		* (i.FUN_002e9a1c)
 	}
-	FUN_002e9a3c 0x002e9a3c
+	MessageManager_OpenMenuText 0x002e9a3c
 	{
-		* (i.FUN_002e9a3c)
+		* (i.MessageManager_OpenMenuText)
 	}
-	FUN_002e9b00 0x002e9b00
+	TopHud_SetMenuModel 0x002e9b00
 	{
-		* (i.FUN_002e9b00)
+		* (i.TopHud_SetMenuModel)
 	}
 	GearMenu_Equip 0x002e9b4c
 	{
@@ -35948,9 +35948,9 @@ text 0x00100000
 	{
 		* (i.FUN_003f95c8)
 	}
-	FUN_003f9680 0x003f9680
+	MenuBackdrop_Draw 0x003f9680
 	{
-		* (i.FUN_003f9680)
+		* (i.MenuBackdrop_Draw)
 	}
 	FUN_003f96bc 0x003f96bc
 	{

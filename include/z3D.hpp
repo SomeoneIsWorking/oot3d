@@ -850,11 +850,18 @@ typedef struct ItemMenu {
 
 // The touch screen's backdrop, the brown book behind the pause screens: a model that
 // TouchScreen2D_BeginLayer0 draws through its vtable's fourth entry (0x3F9680) before the screens.
+// Every quad layout, cursor and screen of the menus is drawn as one of these (HudItemButtons.drawn is
+// one): MenuBackdrop_Draw queues its model with its transform as the model's world matrix.
 typedef struct MenuBackdrop {
     /* 0x00 */ void* vtable; // 0x4EBD60
-    /* 0x04 */ char unk_04[0x8];
+    /* 0x04 */ char unk_04[0x4];
+    /* 0x08 */ void* model; // drawn by its own vtable's third entry
     /* 0x0C */ MTX34 transform; // identity: the book spans the touch screen's x 0 to 320
+    /* 0x3C */ char unk_3C[0x13C];
+    /* 0x178 */ u32 flags; // MENU_BACKDROP_*
 } MenuBackdrop;
+#define MENU_BACKDROP_ONLY_FIRST 0x20 // drawn while gDrawnScreen is 0 alone
+#define MENU_BACKDROP_ONLY_SECOND 0x40 // drawn while it is 1 alone
 
 // The gameplay HUD (gHud).
 typedef struct Hud {
