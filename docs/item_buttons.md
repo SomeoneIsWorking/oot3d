@@ -82,6 +82,18 @@ button pressed before `itemAction` is back at 0 is dropped: a press in the same 
 frame, or once `heldItemId` alone reads 0xFF does nothing (ctl-song6 to ctl-song8); pressed once
 `heldItemId` is 0xFF and `itemAction` is 0 the new item comes out (ctl-song11).
 
+## The Bow's arrows
+`ItemMenu_ApplyLayout` never gives items 4, 7, 8, 12 and 18 (the ocarinas and the magic arrows) a
+place on the item grid. The kind the Bow shoots is the item in the Bow's inventory slot: 3 plain,
+56 fire, 57 ice, 58 light. `gItemMenuDrawFlags` +4, +8 and +0xC say whether the fire, ice and light
+arrows are owned.
+
+`ItemMenu_SameBowSwap` (0x2EB210) is true when the item being moved and the place it is put down on
+are the same Bow, a magic arrow is owned and Link is an adult. The item screen then goes to its state
+12, the choice of arrows (sub-states from 0x445688); 0x446914 writes the chosen item to the save's
+`items[3]` and to the item slot's record, and lays the grid out again. Read from the code; the writes
+are what z3d-mods' own menus do.
+
 ## The pause screen's Save
 Start in play opens "Save your progress?" with the cursor on Save; A saves, and "Quit" on the
 prompt after it returns to the title screen (z3d-mods runs ctl-save2, ctl-save3).
