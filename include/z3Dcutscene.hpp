@@ -63,7 +63,10 @@ typedef struct {
 
 #define CS_TEXT_NORMAL 0
 #define CS_TEXT_CHOICE 1
-#define CS_TEXT_OCARINA_ACTION 2
+#define CS_TEXT_OCARINA_ACTION 2 // textId: the player plays a song after its teacher, or hears it
+// The songs' OCARINA_ACTION_*_PLAYBACK, Minuet to Storms.
+#define OCARINA_ACTION_PLAYBACK_FIRST 0xF
+#define OCARINA_ACTION_PLAYBACK_LAST 0x1A
 
 typedef enum {
     CS_STATE_IDLE,
