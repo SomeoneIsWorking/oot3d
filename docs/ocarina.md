@@ -80,6 +80,9 @@ from `gOcarinaScreenQuadPositions` and the tables after it; each page's update s
 
 X's note is 49 right and 54 above Y's.
 
+The ocarina behind the play page's notes is (231, 0, 274, 157) in `menu_okarina_parts00.ctxb` (512x256, one in each
+language's folder under `menu/`): the sheet has the one painting, and a small one of it beside the buttons (read from the file).
+
 `OcarinaScreen_Init` reads r6 as its caller left it: an override has to call it with r6 untouched.
 
 ## The song list
