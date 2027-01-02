@@ -24,12 +24,21 @@ button node.
 
 `ItemMenu_ApplyLayout` (0x33C25C) runs when the item screen opens and after an assignment:
 - For each inventory slot whose item differs from `itemSlotDataRecords[slot]`: a record of 0xFF
-  (an item just obtained) puts the slot in the first empty grid node; any other record is only
-  updated.
+  (an item just obtained) puts the slot in the first empty grid node, and with the grid full in the first empty one of nodes 5, 11, 17
+  and 23, in both ages' layouts; any other record is only updated.
 - For each node of the current age's layout (`linkAge == 0` reads `itemMenuAdult`) it draws the
   slot's item, and for a button node writes `equips` (the item is `inventory.items[slot]`; stores
   from 0x33C5F8, clears from 0x33C6A4) and calls `Hud_SetItemButton`: node 11 → `buttonItems[2]` and
   `buttonSlots[1]`, 17 → `[1]`/`[0]`, 5 → `[3]`/`[2]`, 23 → `[4]`/`[3]`.
+
+`ItemMenu_CanPlace` (0x2EB0D8) refuses an item Link's age cannot use, and `ITEM_SOLD_OUT`, a button's node. 0x4BE050 takes
+`ITEM_SOLD_OUT` off the button nodes: to an empty node, else in exchange with the Bombs' or the Bombchu's. It finds that one once for all
+four nodes, so a second exchange writes over the first and leaves a slot without a node and another with two. The same is left
+of a child's layout with both pairs of boots on button nodes after an area's start (live, zelda3d-revamped
+`whole-inventory-room`); the code that does that for an item of the other age was not found.
+
+The gear screen names cell 2 by the file (0x438964): message 0x77B with `bgsFlag` set, 0x755 with the equipment's bit 3 (a broken
+Giant's Knife), else the cell's item's.
 
 So `equips` written behind the layout's back is overwritten the next time the item screen opens
 (seen live: run oot-ch5, a write watch on `equips` while the screen opens).
