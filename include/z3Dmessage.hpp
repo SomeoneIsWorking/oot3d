@@ -108,6 +108,15 @@ typedef struct MessageBox {
     /* 0x524 */ void* elements[256]; // by message/layout.qly's: 100 the text's icons, 150 the staff's notes
 } MessageBox;
 
+// The sprite and the element of the box's text, and the element of the cursor beside its answers.
+#define MESSAGE_BOX_TEXT 255
+#define MESSAGE_BOX_CURSOR 3
+#define MESSAGE_ELEMENT_SHOWN 0x6C // u8
+// How many corners of a sprite's strip are drawn, and of its shadow's (s32): 6 a letter of the text
+// but the last, 4 for it.
+#define SPRITE_CORNERS 0x1C
+#define SPRITE_SHADOW_CORNERS 0x1D4
+
 // What makes the box's sprites: its class's third function, given a size.
 #define MESSAGE_BOX_ALLOC 0x8
 #define SPRITE_SIZE 0x394

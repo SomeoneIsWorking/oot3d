@@ -108,6 +108,11 @@ sets the staff's note at a place: element 150 + the place, series 150 + the note
 the same sprite in grey. `MessageElement_Update` (0x494E80; r0 the element, s0 the time) steps the series and hands its sprite's mesh to the
 element's models, each frame the element is drawn, just before.
 
+The text is sprite and element 255 of the box. A box of it is laid out at once, and the number of its strip's corners
+that are drawn (the sprite's +0x1C, its shadow's +0x1D4) grows as it is printed. The cursor beside a question's answers is
+element 3, shown by its byte at +0x6C (`0x3053FC` takes the pad and moves it). Written in the running game: the text ends
+there, and the cursor is gone.
+
 ## The message file
 `romfs:/message/us/us.qm` (`QM`), read from the USA file and written back byte for byte by
 z3d-mods' `tools/z3dmods/qm.py`:
